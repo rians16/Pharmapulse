@@ -1,6 +1,6 @@
 import streamlit as st
-import streamlit as st
 import yfinance as yf
+import pandas as pd
 
 st.set_page_config(
     page_title="PharmaPulse",
@@ -37,22 +37,43 @@ def get_company_metrics(ticker):
         "history": history
     }
 
-st.title("💊 PharmaPulse")
+st.title("PharmaPulse")
 st.subheader("Pharmaceutical market intelligence dashboard")
 
-company = st.selectbox(
-    "Select a company",
-    list(companies.keys())
+selected = st.multiselect(
+    "Compare companies",
+    list(companies.keys()),
+    default=["AstraZeneca", "Eli Lilly", "GSK"]
 )
 
-metrics = get_company_metrics(companies[company])
+rows = []
+chart_data = pd.DataFrame()
 
-st.write(f"Analyzing **{company}**")
+for company in selected:
+    metrics = get_company_metrics(companies[company])
 
-col1, col2, col3 = st.columns(3)
+    rows.append({
+        "Company": company,
+        "Return %": round(metrics["return"], 2),
+        "Volatility %": round(metrics["volatility"], 2),
+        "Risk Score": round(metrics["risk_score"], 2)
+    })
 
-col1.metric("1-Year Return", f"{metrics['return']:.2f}%")
-col2.metric("Volatility", f"{metrics['volatility']:.2f}%")
-col3.metric("Risk Score", f"{metrics['risk_score']:.2f}")
+    history = metrics["history"]
+    normalized = history["Close"] / history["Close"].iloc[0] * 100
+    chart_data[company] = normalized
 
-st.line_chart(metrics["history"]["Close"])
+df = pd.DataFrame(rows)
+
+st.dataframe(df, use_container_width=True)
+
+st.subheader("1-Year Relative Performance")
+st.line_chart(chart_data)
+
+if len(df) > 0:
+    best = df.loc[df["Risk Score"].idxmax()]
+
+    st.success(
+        f"Best risk-adjusted investment: **{best['Company']}** "
+        f"(Score: {best['Risk Score']:.2f})"
+    )

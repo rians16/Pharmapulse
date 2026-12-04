@@ -36,9 +36,9 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Prints rankings for return, volatility, risk-adjusted return, market cap,
-dividend yield and P/E. It also saves a chart of each stock's price indexed to
-100 at the start of the period, as `pharmapulse_comparison.png`, and opens it
+Prints rankings for total return (each split into price and dividend parts),
+volatility, risk-adjusted return, market cap, dividend yield and P/E. It also saves a chart of each stock's total return
+(price plus dividends) indexed to 100 at the start of the period, as `pharmapulse_comparison.png`, and opens it
 in a window. The CLI does not print the composite score.
 
 ### Dashboard: `dashboard.py`
@@ -69,9 +69,11 @@ All metrics use the trailing `LOOKBACK_PERIOD` (default 1 year) of daily data.
 
 | Metric | Definition |
 |--------|------------|
-| **Return %** | `(last close − first close) / first close × 100`. yfinance's default closes are adjusted for dividends and splits, so this is roughly a *total* return (price plus dividends), not a pure price return. |
-| **Volatility %** | Standard deviation of daily returns × √252 × 100 (annualised). |
-| **Risk Score** | Return % ÷ Volatility %: return per unit of volatility. It's like a Sharpe ratio, but with no risk-free rate subtracted. |
+| **Price Return %** | `(last close − first close) / first close × 100` on *unadjusted* closes: price movement only. |
+| **Total Return %** | The same calculation on dividend- and split-adjusted closes (Yahoo's "Adj Close"): price plus dividends. |
+| **Dividend Return %** | Total Return % − Price Return %: the part of the period's return that came from dividends. |
+| **Volatility %** | Standard deviation of daily returns on adjusted closes × √252 × 100 (annualised). Adjusted closes keep ex-dividend price drops from counting as losses. |
+| **Risk Score** | Total Return % ÷ Volatility %: return per unit of volatility. It's like a Sharpe ratio, but with no risk-free rate subtracted. |
 | **Market cap** | From yfinance `fast_info`, falling back to `info["marketCap"]`, then shares outstanding × last price. |
 | **Dividend Yield %** | Yahoo's `dividendYield`. In yfinance ≥ 0.2.54 this is already a percentage (1.72 means 1.72%). |
 | **P/E Ratio** | Yahoo's `trailingPE`. |
@@ -95,7 +97,7 @@ past year. It isn't a forecast, a valuation model or a buy/sell signal.
 
    | Component | Input | Better is | Weight |
    |-----------|-------|-----------|--------|
-   | Return Score | Return % | higher | 40% |
+   | Price Return Score | Price Return % | higher | 40% |
    | Low Volatility Score | Volatility % | lower | 30% |
    | Dividend Score | Dividend Yield % | higher | 15% |
    | P/E Score | P/E Ratio | lower | 15% |
@@ -113,6 +115,9 @@ Design choices:
 - **Return is counted once.** An earlier version also included return ÷
   volatility as a "risk" component, which counted return twice. The risk
   component is now volatility alone.
+- **Dividends are counted once.** The return component uses *price* return, so
+  dividends affect the score only through the Dividend Score. Using total
+  return there would reward dividends twice.
 - **Missing data means no score.** A company missing any component isn't
   ranked. A zero or negative P/E counts as missing, because P/E has no meaning
   for a loss-making company.
@@ -127,9 +132,9 @@ Design choices:
   five over the past year", not "good" in any absolute sense. Adding or removing
   a company changes everyone's scores. With only five companies, one outlier can
   stretch the scale and squeeze the rest together.
-- **Dividends partly count twice.** Return % is computed from dividend-adjusted
-  closes, so it already includes dividends, and the Dividend Score rewards them
-  again.
+- **Dividend Score uses Yahoo's current indicated yield** (annual dividend
+  rate ÷ price), not the dividends actually paid during the period. Those are
+  shown separately as Dividend Return %.
 - **The weights are a judgement call.** 40/30/15/15 has no empirical basis.
   Change them in `config.py` to see how sensitive the rankings are.
 - **The inputs are crude.** Trailing P/E ignores growth and one-off items, and

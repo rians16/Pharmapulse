@@ -24,7 +24,9 @@ import config
 class CompanyData:
     ticker: str
     name: str
-    close: pd.Series                 # daily closes, NaN dropped; may be empty
+    close: pd.Series                 # dividend/split-adjusted daily closes, NaN dropped; may be empty
+    price_close: pd.Series = field(default_factory=lambda: pd.Series(dtype=float))
+                                     # unadjusted daily closes (price only, no dividends)
     market_cap: float = math.nan
     dividend_yield: float = math.nan  # already in percent (1.72 == 1.72%)
     trailing_pe: float = math.nan
@@ -58,11 +60,19 @@ def _fetch_info(stock, retries=config.INFO_RETRIES):
     raise RuntimeError(f"company info unavailable: {last_exc}")
 
 
-def _fetch_close(stock, period):
-    history = stock.history(period=period)
+def _fetch_closes(stock, period):
+    """Return (adjusted, unadjusted) close series from a single request.
+
+    Adjusted closes fold dividends back into the price, so returns computed
+    from them are total returns; unadjusted closes give price-only returns.
+    """
+    empty = pd.Series(dtype=float)
+    history = stock.history(period=period, auto_adjust=False)
     if history is None or history.empty or "Close" not in history:
-        return pd.Series(dtype=float)
-    return history["Close"].dropna()
+        return empty, empty
+    price = history["Close"].dropna()
+    adjusted = history["Adj Close"].dropna() if "Adj Close" in history else price
+    return adjusted, price
 
 
 def _market_cap(stock, info):
@@ -93,7 +103,7 @@ def fetch_company(ticker, name, period=config.LOOKBACK_PERIOD):
     data = CompanyData(ticker=ticker, name=name, close=pd.Series(dtype=float))
 
     try:
-        data.close = _fetch_close(stock, period)
+        data.close, data.price_close = _fetch_closes(stock, period)
     except Exception as exc:
         data.errors.append(f"price history unavailable: {exc}")
     if len(data.close) < 2 and not data.errors:

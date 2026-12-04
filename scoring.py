@@ -15,6 +15,10 @@ as a "risk" component on top of a separate return component, which
 double-weighted return. The risk component is now volatility alone (lower is
 better), keeping return and risk as independent inputs.
 
+Dividends are counted once. The return component uses PRICE return
+(unadjusted closes); dividends enter only through the Dividend Score.
+Using dividend-adjusted total return there would reward dividends twice.
+
 Companies missing any component are not scored rather than having the gap
 treated as 0. A non-positive P/E is treated as missing, since P/E is not
 meaningful for loss-making companies.
@@ -45,7 +49,7 @@ def component_scores(metrics_df):
     df = metrics_df.copy()
     pe = df["P/E Ratio"].where(df["P/E Ratio"] > 0)
 
-    df["Return Score"] = _min_max(df["Return %"])
+    df["Price Return Score"] = _min_max(df["Price Return %"])
     df["Low Volatility Score"] = _min_max(df["Volatility %"], higher_is_better=False)
     df["Dividend Score"] = _min_max(df["Dividend Yield %"])
     df["P/E Score"] = _min_max(pe, higher_is_better=False)

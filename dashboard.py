@@ -20,7 +20,8 @@ st.set_page_config(
 )
 
 DEFAULT_SELECTION = ["AstraZeneca", "Eli Lilly", "GSK"]
-TABLE_COLUMNS = ["Company", "Return %", "Volatility %", "Risk Score",
+TABLE_COLUMNS = ["Company", "Price Return %", "Dividend Return %", "Total Return %",
+                 "Volatility %", "Risk Score",
                  "Dividend Yield %", "P/E Ratio"]
 
 # --------------------------------------------------
@@ -90,7 +91,7 @@ universe_df, normalized_prices, fetch_errors = load_universe()
 for error in fetch_errors:
     st.warning(f"Data problem for {error}")
 
-loaded = universe_df.dropna(subset=["Return %"])
+loaded = universe_df.dropna(subset=["Total Return %"])
 df = loaded[loaded["Company"].isin(selected)].reset_index(drop=True)
 
 # --------------------------------------------------
@@ -103,12 +104,13 @@ if selected and df.empty:
 if not df.empty:
     col1, col2, col3 = st.columns(3)
 
-    if df["Return %"].notna().any():
-        best_return = df.loc[df["Return %"].idxmax()]
+    if df["Total Return %"].notna().any():
+        best_return = df.loc[df["Total Return %"].idxmax()]
         col1.metric(
-            "Best Return",
+            "Best Total Return",
             best_return["Company"],
-            f"{best_return['Return %']:.2f}%"
+            f"{best_return['Total Return %']:.2f}%",
+            help="Price return plus dividends over the period"
         )
 
     if df["Risk Score"].notna().any():
@@ -130,6 +132,10 @@ if not df.empty:
 # --------------------------------------------------
 
 st.subheader("Company comparison")
+st.caption(
+    "Total return = price return + dividend return (dividend-adjusted closes). "
+    "Risk Score = total return / volatility."
+)
 st.dataframe(df[TABLE_COLUMNS].round(2), width="stretch", hide_index=True)
 
 # --------------------------------------------------
@@ -139,6 +145,7 @@ st.dataframe(df[TABLE_COLUMNS].round(2), width="stretch", hide_index=True)
 st.subheader(f"{config.LOOKBACK_LABEL} relative performance")
 chart_cols = [c for c in df["Company"] if c in normalized_prices.columns]
 if chart_cols:
+    st.caption("Total return (price plus dividends), indexed to 100 at the start of the period.")
     st.altair_chart(performance_chart(normalized_prices[chart_cols]), width="stretch")
 
 # --------------------------------------------------

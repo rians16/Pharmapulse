@@ -18,7 +18,8 @@ def format_market_cap(value):
         return f"${value:,.0f}"
 
 
-def print_ranking(table, column, title, higher_is_better, fmt, winner_label=None):
+def print_ranking(table, column, title, higher_is_better, fmt, winner_label=None,
+                  detail=None):
     """Print one ranking. Companies with no value are excluded and listed,
     never ranked as if the value were 0."""
     print("\n")
@@ -31,7 +32,8 @@ def print_ranking(table, column, title, higher_is_better, fmt, winner_label=None
     missing = values[values.isna()].index.tolist()
 
     for i, (company, value) in enumerate(ranked.items(), 1):
-        print(f"{i}. {company:<15} {fmt(value)}")
+        extra = f"  {detail(company)}" if detail else ""
+        print(f"{i}. {company:<15} {fmt(value):>8}{extra}")
     if missing:
         print(f"   (no data, excluded: {', '.join(missing)})")
 
@@ -52,7 +54,7 @@ def plot_relative_performance(universe):
 
     plt.title(f"PharmaPulse: {config.LOOKBACK_LABEL} Relative Performance")
     plt.xlabel("Date")
-    plt.ylabel("Indexed Return (Start = 100)")
+    plt.ylabel("Indexed Total Return, dividends included (Start = 100)")
     plt.legend(loc="upper left")
     plt.grid(True)
     plt.savefig(CHART_PATH)
@@ -71,7 +73,15 @@ def main():
     pct = lambda v: f"{v:.2f}%"
     num = lambda v: f"{v:.2f}"
 
-    print_ranking(table, "Return %", "PHARMAPULSE RANKINGS", True, pct, "Winner")
+    by_company = table.set_index("Company")
+
+    def return_split(company):
+        row = by_company.loc[company]
+        return (f"(price {row['Price Return %']:.2f}% "
+                f"+ dividends {row['Dividend Return %']:.2f}%)")
+
+    print_ranking(table, "Total Return %", "TOTAL RETURN RANKINGS", True, pct,
+                  "Winner", detail=return_split)
     print_ranking(table, "Volatility %", "VOLATILITY RANKINGS", False, pct)
     print_ranking(table, "Risk Score", "RISK-ADJUSTED RANKINGS", True, num,
                   "Best Risk-Adjusted Investment")

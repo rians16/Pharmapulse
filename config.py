@@ -26,8 +26,8 @@ INFO_RETRIES = 3
 # PharmaPulse Score component weights. Must sum to 1.0.
 # See scoring.py for how each component is computed.
 SCORE_WEIGHTS = {
-    "Return Score": 0.40,          # trailing price return, higher is better
+    "Price Return Score": 0.40,    # trailing price-only return, higher is better
     "Low Volatility Score": 0.30,  # annualised volatility, lower is better
-    "Dividend Score": 0.15,        # dividend yield, higher is better
+    "Dividend Score": 0.15,        # dividend yield, higher is better (dividends count here only)
     "P/E Score": 0.15,             # trailing P/E, lower is better
 }

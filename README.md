@@ -1,0 +1,153 @@
+# PharmaPulse
+
+PharmaPulse pulls one year of market data for five large pharmaceutical
+companies from Yahoo Finance (via [yfinance](https://github.com/ranaroussi/yfinance)),
+computes a handful of standard metrics, and ranks the companies on each one.
+It also combines four of them into a composite **PharmaPulse Score**.
+
+| Ticker | Company     | US listing                    |
+|--------|-------------|-------------------------------|
+| AZN    | AstraZeneca | NYSE                          |
+| LLY    | Eli Lilly   | NYSE                          |
+| RHHBY  | Roche       | OTCQX (American Depositary Receipt) |
+| SNY    | Sanofi      | Nasdaq                        |
+| GSK    | GSK         | NYSE                          |
+
+The ticker list, lookback period and score weights are in `config.py`.
+
+> **Not investment advice.** Every number here describes the *past* year. Nothing
+> in this project forecasts future performance.
+
+## Setup
+
+Requires Python 3.11+ (pandas 3 needs it).
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Running
+
+### Command line: `main.py`
+
+```bash
+python main.py
+```
+
+Prints rankings for return, volatility, risk-adjusted return, market cap,
+dividend yield and P/E. It also saves a chart of each stock's price indexed to
+100 at the start of the period, as `pharmapulse_comparison.png`, and opens it
+in a window. The CLI does not print the composite score.
+
+### Dashboard: `dashboard.py`
+
+```bash
+streamlit run dashboard.py
+```
+
+Opens an interactive dashboard in your browser. Pick which companies to compare
+to see metric cards, a comparison table, an interactive performance chart and
+the PharmaPulse Score rankings. Data is cached for an hour. **Refresh data**
+re-fetches it straight away, for example after a Yahoo rate limit.
+
+## Project layout
+
+| File           | Purpose |
+|----------------|---------|
+| `config.py`    | Ticker list, lookback period, score weights, fetch settings |
+| `data.py`      | Fetching from yfinance, cleaning, aligning price series on a common date index |
+| `metrics.py`   | Return, volatility and risk-adjusted return; missing data gives NaN |
+| `scoring.py`   | The PharmaPulse Score |
+| `main.py`      | CLI front end |
+| `dashboard.py` | Streamlit front end |
+
+## Metrics
+
+All metrics use the trailing `LOOKBACK_PERIOD` (default 1 year) of daily data.
+
+| Metric | Definition |
+|--------|------------|
+| **Return %** | `(last close − first close) / first close × 100`. yfinance's default closes are adjusted for dividends and splits, so this is roughly a *total* return (price plus dividends), not a pure price return. |
+| **Volatility %** | Standard deviation of daily returns × √252 × 100 (annualised). |
+| **Risk Score** | Return % ÷ Volatility %: return per unit of volatility. It's like a Sharpe ratio, but with no risk-free rate subtracted. |
+| **Market cap** | From yfinance `fast_info`, falling back to `info["marketCap"]`, then shares outstanding × last price. |
+| **Dividend Yield %** | Yahoo's `dividendYield`. In yfinance ≥ 0.2.54 this is already a percentage (1.72 means 1.72%). |
+| **P/E Ratio** | Yahoo's `trailingPE`. |
+
+**Missing data is never treated as zero.** If Yahoo returns nothing for a field,
+the value is NaN and that company is left out of that ranking, with a note
+listing who was excluded. Without this, a company with no P/E would rank as the
+cheapest stock. If one ticker fails to fetch, the run continues without it.
+
+## PharmaPulse Score
+
+The score is a transparent, **backward-looking heuristic** over the trailing
+year's data. It summarises how the companies compare on four measures over the
+past year. It isn't a forecast, a valuation model or a buy/sell signal.
+
+### Method
+
+1. Each component is min-max scaled to 0–100 across **all five companies**.
+   The best company on that component gets 100, the worst gets 0, and the rest
+   fall linearly in between:
+
+   | Component | Input | Better is | Weight |
+   |-----------|-------|-----------|--------|
+   | Return Score | Return % | higher | 40% |
+   | Low Volatility Score | Volatility % | lower | 30% |
+   | Dividend Score | Dividend Yield % | higher | 15% |
+   | P/E Score | P/E Ratio | lower | 15% |
+
+2. The score is the weighted sum of the four component scores (range 0–100).
+   The weights are in `config.SCORE_WEIGHTS` and must sum to 1.
+
+Design choices:
+
+- **Scored across all five companies, not just the selection.** A company's
+  score doesn't change depending on which others are selected in the dashboard.
+- **Min-max rather than dividing by the maximum.** Dividing by the maximum
+  breaks with negative numbers: a negative top return flips the ranking, and a
+  negative P/E could score above 100. Min-max handles both.
+- **Return is counted once.** An earlier version also included return ÷
+  volatility as a "risk" component, which counted return twice. The risk
+  component is now volatility alone.
+- **Missing data means no score.** A company missing any component isn't
+  ranked. A zero or negative P/E counts as missing, because P/E has no meaning
+  for a loss-making company.
+- **Ties score 50.** If every company has the same value on a component, each
+  gets 50 for it.
+
+### Limitations
+
+- **Only one year of history.** A single strong or weak year dominates, and
+  results can change noticeably from week to week as the window moves.
+- **Scores are relative to these five companies.** A 100 means "best of these
+  five over the past year", not "good" in any absolute sense. Adding or removing
+  a company changes everyone's scores. With only five companies, one outlier can
+  stretch the scale and squeeze the rest together.
+- **Dividends partly count twice.** Return % is computed from dividend-adjusted
+  closes, so it already includes dividends, and the Dividend Score rewards them
+  again.
+- **The weights are a judgement call.** 40/30/15/15 has no empirical basis.
+  Change them in `config.py` to see how sensitive the rankings are.
+- **The inputs are crude.** Trailing P/E ignores growth and one-off items, and
+  P/E differs across accounting regimes (US GAAP vs IFRS). Yield ignores whether
+  the dividend is sustainable. Volatility treats upside and downside moves the
+  same.
+- **The data quality is Yahoo's.** Fundamentals can be missing, stale or
+  occasionally wrong. Roche (RHHBY) is an OTC ADR, which can trade more thinly
+  than the primary listing. `data.py` aligns all price series on a common date
+  index so differing trading calendars don't leave gaps in the chart.
+
+## Data source and licensing
+
+Market data comes from Yahoo Finance through the unofficial, open-source
+`yfinance` library. yfinance is not affiliated with or endorsed by Yahoo. Data
+retrieved through it is intended for **personal, research and educational use
+only**. It is **not licensed for commercial use or redistribution**. See Yahoo's
+terms of use for your rights to the data itself. Do not use this project to
+publish, resell or redistribute Yahoo data. Yahoo may also rate-limit or change
+its endpoints without notice, which can make fetches fail until you try again
+later.

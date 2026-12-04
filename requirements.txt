@@ -2,3 +2,4 @@ yfinance>=1.5.1,<2
 pandas>=3.0.4,<4
 matplotlib>=3.11.0,<4
 streamlit>=1.68.0,<2
+altair>=6.3.0,<7

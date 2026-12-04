@@ -82,6 +82,9 @@ selected = st.multiselect(
     default=DEFAULT_SELECTION
 )
 
+if st.button("Refresh data", help="Data is cached for an hour. Click to re-fetch from Yahoo Finance now."):
+    load_universe.clear()
+
 universe_df, normalized_prices, fetch_errors = load_universe()
 
 for error in fetch_errors:

@@ -1,3 +1,5 @@
+import math
+
 import streamlit as st
 import yfinance as yf
 import pandas as pd
@@ -28,29 +30,48 @@ companies = {
 # DATA COLLECTION
 # --------------------------------------------------
 
+def _number_or_nan(value):
+    """Missing or non-numeric fields become NaN, never 0."""
+    try:
+        value = float(value)
+    except (TypeError, ValueError):
+        return math.nan
+    return value if math.isfinite(value) else math.nan
+
+
 def get_company_metrics(ticker):
+    """Fetch metrics for one ticker. Any missing piece becomes NaN; raises only
+    if there is no usable price history at all."""
     stock = yf.Ticker(ticker)
     history = stock.history(period="1y")
-    info = stock.info
+    close = history["Close"].dropna() if "Close" in history else history
 
-    start = history["Close"].iloc[0]
-    end = history["Close"].iloc[-1]
+    if len(close) < 2:
+        raise ValueError(f"no usable price history returned for {ticker}")
+
+    try:
+        info = stock.info or {}
+    except Exception:
+        info = {}
+
+    start = close.iloc[0]
+    end = close.iloc[-1]
 
     yearly_return = ((end - start) / start) * 100
 
-    daily_returns = history["Close"].pct_change()
+    daily_returns = close.pct_change()
     volatility = daily_returns.std() * (252 ** 0.5) * 100
 
-    risk_score = yearly_return / volatility if volatility != 0 else 0
+    if volatility and math.isfinite(volatility):
+        risk_score = yearly_return / volatility
+    else:
+        risk_score = math.nan
 
-    dividend = info.get("dividendYield", 0)
-    if dividend is None:
-        dividend = 0
-    dividend *= 100
+    # yfinance >= 0.2.54 returns dividendYield already in percent (e.g. 1.72 = 1.72%);
+    # verified against dividendRate / previousClose. Do not multiply by 100.
+    dividend = _number_or_nan(info.get("dividendYield"))
 
-    pe = info.get("trailingPE", 0)
-    if pe is None:
-        pe = 0
+    pe = _number_or_nan(info.get("trailingPE"))
 
     return {
         "return": yearly_return,
@@ -58,7 +79,7 @@ def get_company_metrics(ticker):
         "risk_score": risk_score,
         "dividend": dividend,
         "pe": pe,
-        "history": history
+        "history": close
     }
 
 # --------------------------------------------------
@@ -124,7 +145,12 @@ rows = []
 chart_data = pd.DataFrame()
 
 for company in selected:
-    metrics = get_company_metrics(companies[company])
+    ticker = companies[company]
+    try:
+        metrics = get_company_metrics(ticker)
+    except Exception as exc:
+        st.warning(f"Could not load data for {company} ({ticker}): {exc}")
+        continue
 
     rows.append({
         "Company": company,
@@ -136,7 +162,7 @@ for company in selected:
     })
 
     history = metrics["history"]
-    normalized = history["Close"] / history["Close"].iloc[0] * 100
+    normalized = history / history.iloc[0] * 100
     chart_data[company] = normalized
 
 df = pd.DataFrame(rows)
@@ -145,29 +171,33 @@ df = pd.DataFrame(rows)
 # METRIC CARDS
 # --------------------------------------------------
 
-if not df.empty:
-    best_return = df.loc[df["Return %"].idxmax()]
-    best_risk = df.loc[df["Risk Score"].idxmax()]
-    avg_volatility = df["Volatility %"].mean()
+if selected and df.empty:
+    st.error("No data could be loaded for the selected companies. Try again later.")
 
+if not df.empty:
     col1, col2, col3 = st.columns(3)
 
-    col1.metric(
-        "Best Return",
-        best_return["Company"],
-        f"{best_return['Return %']:.2f}%"
-    )
+    if df["Return %"].notna().any():
+        best_return = df.loc[df["Return %"].idxmax()]
+        col1.metric(
+            "Best Return",
+            best_return["Company"],
+            f"{best_return['Return %']:.2f}%"
+        )
 
-    col2.metric(
-        "Best Risk-Adjusted",
-        best_risk["Company"],
-        f"{best_risk['Risk Score']:.2f}"
-    )
+    if df["Risk Score"].notna().any():
+        best_risk = df.loc[df["Risk Score"].idxmax()]
+        col2.metric(
+            "Best Risk-Adjusted",
+            best_risk["Company"],
+            f"{best_risk['Risk Score']:.2f}"
+        )
 
-    col3.metric(
-        "Average Volatility",
-        f"{avg_volatility:.2f}%"
-    )
+    if df["Volatility %"].notna().any():
+        col3.metric(
+            "Average Volatility",
+            f"{df['Volatility %'].mean():.2f}%"
+        )
 
 # --------------------------------------------------
 # COMPARISON TABLE
@@ -189,20 +219,26 @@ st.line_chart(chart_data)
 
 if not df.empty:
     ranked = calculate_pharmapulse_score(df)
+    unscored = ranked.loc[ranked["PharmaPulse Score"].isna(), "Company"].tolist()
+    ranked = ranked.dropna(subset=["PharmaPulse Score"])
 
     st.subheader("PharmaPulse rankings")
+
+    if unscored:
+        st.caption(f"Not ranked (missing data): {', '.join(unscored)}")
 
     st.dataframe(
         ranked[["Company", "PharmaPulse Score"]],
         use_container_width=True
     )
 
-    winner = ranked.iloc[0]
+    if not ranked.empty:
+        winner = ranked.iloc[0]
 
-    st.success(
-        f"Top-ranked company: **{winner['Company']}** "
-        f"with a PharmaPulse Score of **{winner['PharmaPulse Score']:.1f}**"
-    )
+        st.success(
+            f"Top-ranked company: **{winner['Company']}** "
+            f"with a PharmaPulse Score of **{winner['PharmaPulse Score']:.1f}**"
+        )
 
 # --------------------------------------------------
 # FOOTER

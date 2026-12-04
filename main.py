@@ -1,3 +1,5 @@
+import math
+
 import yfinance as yf
 import matplotlib.pyplot as plt
 import time
@@ -39,17 +41,19 @@ def get_market_cap(stock):
     except Exception:
         pass
 
-    return 0
+    return math.nan
 
-def get_info_field(stock, field, default=0):
+def get_info_field(stock, field, default=math.nan):
     """Fetch a single field from .info with basic retry on transient failures."""
     for attempt in range(3):
         try:
             info = stock.info
             value = info.get(field)
-            if value is not None:
-                return value
-            return default
+            try:
+                value = float(value)
+            except (TypeError, ValueError):
+                return default
+            return value if math.isfinite(value) else default
         except Exception:
             time.sleep(1.5 * (attempt + 1))
     return default
@@ -59,31 +63,50 @@ plt.figure(figsize=(14, 8))
 for ticker, company in companies.items():
 
     stock = yf.Ticker(ticker)
-    history = stock.history(period="1y")
 
     market_caps[company] = get_market_cap(stock)
-    dividend_yields[company] = get_info_field(stock, "dividendYield", 0)
-    print(company, market_caps[company])
-    pe_ratios[company] = get_info_field(stock, "trailingPE", 0)
+    # yfinance >= 0.2.54 returns dividendYield already in percent (1.72 = 1.72%)
+    dividend_yields[company] = get_info_field(stock, "dividendYield")
+    pe_ratios[company] = get_info_field(stock, "trailingPE")
+
+    # missing price history -> NaN price metrics, but keep the run going
+    try:
+        history = stock.history(period="1y")
+    except Exception as exc:
+        print(f"Warning: could not fetch price history for {ticker}: {exc}")
+        history = None
+
+    if history is None or history.empty or len(history["Close"].dropna()) < 2:
+        print(f"Warning: no usable price history for {ticker} ({company}); "
+              "excluding it from return/volatility rankings")
+        returns[company] = math.nan
+        volatility[company] = math.nan
+        risk_score[company] = math.nan
+        time.sleep(1)
+        continue
+
+    close = history["Close"].dropna()
+
     # calculate yearly return
-    start_price = history["Close"].iloc[0]
-    end_price = history["Close"].iloc[-1]
+    start_price = close.iloc[0]
+    end_price = close.iloc[-1]
 
     yearly_return = ((end_price - start_price) / start_price) * 100
 
     returns[company] = yearly_return
-    daily_returns = history["Close"].pct_change()
+    daily_returns = close.pct_change()
 
     annual_volatility = daily_returns.std() * (252 ** 0.5) * 100
 
     volatility[company] = annual_volatility
 
-    risk_score[company] = yearly_return / annual_volatility
-
-
+    if annual_volatility and not math.isnan(annual_volatility):
+        risk_score[company] = yearly_return / annual_volatility
+    else:
+        risk_score[company] = math.nan
 
     # create normalized graph
-    normalized = history["Close"] / start_price * 100
+    normalized = close / start_price * 100
 
     plt.plot(
         normalized.index,
@@ -104,6 +127,22 @@ plt.savefig("pharmapulse_comparison.png")
 plt.show()
 
 
+def is_missing(value):
+    return value is None or (isinstance(value, float) and math.isnan(value))
+
+
+def rank(data, reverse):
+    """Sort (company, value) pairs, dropping missing values instead of treating them as 0."""
+    present = [(c, v) for c, v in data.items() if not is_missing(v)]
+    missing = [c for c, v in data.items() if is_missing(v)]
+    return sorted(present, key=lambda x: x[1], reverse=reverse), missing
+
+
+def print_missing(missing):
+    if missing:
+        print(f"   (no data, excluded: {', '.join(missing)})")
+
+
 def format_market_cap(value):
     if value >= 1_000_000_000_000:
         return f"${value / 1_000_000_000_000:.2f}T"
@@ -120,75 +159,63 @@ print("=" * 40)
 print("      PHARMAPULSE RANKINGS")
 print("=" * 40)
 
-ranking = sorted(
-    returns.items(),
-    key=lambda x: x[1],
-    reverse=True
-)
+ranking, missing = rank(returns, reverse=True)
 
 for i, (company, ret) in enumerate(ranking, 1):
     print(f"{i}. {company:<15} {ret:.2f}%")
+print_missing(missing)
 
-winner = ranking[0]
-
-print("\n🏆 Winner:")
-print(f"{winner[0]} ({winner[1]:.2f}%)")
+if ranking:
+    winner = ranking[0]
+    print("\n🏆 Winner:")
+    print(f"{winner[0]} ({winner[1]:.2f}%)")
 print("\n")
 print("=" * 40)
 print("      VOLATILITY RANKINGS")
 print("=" * 40)
 
-vol_rank = sorted(
-    volatility.items(),
-    key=lambda x: x[1]
-)
+vol_rank, missing = rank(volatility, reverse=False)
 
 for i, (company, vol) in enumerate(vol_rank, 1):
     print(f"{i}. {company:<15} {vol:.2f}%")
+print_missing(missing)
 
 print("\n")
 print("=" * 40)
 print("      RISK-ADJUSTED RANKINGS")
 print("=" * 40)
 
-risk_rank = sorted(
-    risk_score.items(),
-    key=lambda x: x[1],
-    reverse=True
-)
+risk_rank, missing = rank(risk_score, reverse=True)
 
 for i, (company, score) in enumerate(risk_rank, 1):
     print(f"{i}. {company:<15} {score:.2f}")
+print_missing(missing)
 
-print("\n🏆 Best Risk-Adjusted Investment:")
-print(f"{risk_rank[0][0]} ({risk_rank[0][1]:.2f})")
+if risk_rank:
+    print("\n🏆 Best Risk-Adjusted Investment:")
+    print(f"{risk_rank[0][0]} ({risk_rank[0][1]:.2f})")
 
 print("\n")
 print("=" * 40)
 print("      MARKET CAP RANKINGS")
 print("=" * 40)
 
-market_rank = sorted(
-    market_caps.items(),
-    key=lambda x: x[1],
-    reverse=True
-)
+market_rank, missing = rank(market_caps, reverse=True)
 
 for i, (company, cap) in enumerate(market_rank, 1):
     print(f"{i}. {company:<15} {format_market_cap(cap)}")
-    print("\n")
+print_missing(missing)
+
+print("\n")
 print("=" * 40)
 print("      DIVIDEND YIELD RANKINGS")
 print("=" * 40)
 
-div_rank = sorted(
-    dividend_yields.items(),
-    key=lambda x: x[1],
-    reverse=True
-)
+div_rank, missing = rank(dividend_yields, reverse=True)
 
 for i, (company, yld) in enumerate(div_rank, 1):
     print(f"{i}. {company:<15} {yld:.2f}%")
+print_missing(missing)
 print("\n")
 print("=" * 40)
 
@@ -197,10 +224,8 @@ print("=" * 40)
 print("      P/E RATIO RANKINGS")
 print("=" * 40)
 
-pe_rank = sorted(
-    pe_ratios.items(),
-    key=lambda x: x[1]
-)
+pe_rank, missing = rank(pe_ratios, reverse=False)
 
 for i, (company, pe) in enumerate(pe_rank, 1):
     print(f"{i}. {company:<15} {pe:.2f}")
+print_missing(missing)

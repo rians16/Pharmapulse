@@ -89,10 +89,18 @@ def ensure_phase_success(path=PHASE_SUCCESS_PATH):
     return rows
 
 
-def load_probabilities(path=PHASE_SUCCESS_PATH):
-    """{(area, phase): (probability, source)} for filled cells. Rejects bad values."""
-    rows = ensure_phase_success(path) if path == PHASE_SUCCESS_PATH else \
-        json.loads(path.read_text(encoding="utf-8"))["rows"]
+def load_probabilities(path=PHASE_SUCCESS_PATH, write=True):
+    """{(area, phase): (probability, source)} for usable cells, plus problems.
+
+    With write=True (the CLI) missing rows are first added to the curation
+    file; the dashboard reads with write=False and never changes it.
+    """
+    if write and path == PHASE_SUCCESS_PATH:
+        rows = ensure_phase_success(path)
+    elif path.exists():
+        rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+    else:
+        rows = []
     cells, problems = {}, []
     for r in rows:
         p = r.get("probability")

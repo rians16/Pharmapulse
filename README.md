@@ -103,6 +103,12 @@ python -m pipeline.weighting                       # risk-weighted pipeline per 
   by area, and per USD billion of market cap (from the yfinance price
   layer), in `output/pipeline_weighted.json` and `output/pipeline_assets.csv`.
   This is a comparison to market cap only, not a valuation.
+- The dashboard's **Pipeline** page (sidebar, `pages/1_Pipeline.py`) shows
+  the cross-company ranking of risk-weighted pipeline per $bn of market
+  cap and a profile per company: pipeline by phase and by area with the
+  LOA values and asset counts behind each figure, every exclusion with
+  its count, the share-price chart and the asset list. It recomputes on
+  load, so edits to `phase_success.json` show up on refresh.
 - Scope: interventional trials with at least one site in the countries in
   `config.CTGOV_LOCATION_COUNTRIES` (US, Canada, Mexico), where a curated
   sponsor string is the lead sponsor or a collaborator. Each trial records
@@ -117,7 +123,9 @@ python -m pipeline.weighting                       # risk-weighted pipeline per 
 | `metrics.py`   | Return, volatility and risk-adjusted return; missing data gives NaN |
 | `scoring.py`   | The PharmaPulse Score |
 | `main.py`      | CLI front end |
-| `dashboard.py` | Streamlit front end |
+| `dashboard.py` | Streamlit front end (market page) |
+| `pages/1_Pipeline.py` | Streamlit pipeline page |
+| `ui.py`        | Shared Streamlit loader and chart |
 
 ## Metrics
 

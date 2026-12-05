@@ -109,6 +109,8 @@ python -m pipeline.weighting                       # risk-weighted pipeline per 
   LOA values and asset counts behind each figure, every exclusion with
   its count, the share-price chart and the asset list. It recomputes on
   load, so edits to `phase_success.json` show up on refresh.
+- `reports/stage7_gsk_comparison.md` checks the tool's GSK output against
+  GSK's own Q3 2026 pipeline list and explains every difference.
 - Scope: interventional trials with at least one site in the countries in
   `config.CTGOV_LOCATION_COUNTRIES` (US, Canada, Mexico), where a curated
   sponsor string is the lead sponsor or a collaborator. Each trial records

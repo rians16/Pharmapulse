@@ -49,6 +49,8 @@ from pipeline.fetch import ROOT, load_sponsors, load_trials
 
 CONDITIONS_PATH = ROOT / "curation" / "conditions.json"
 UNMAPPED_PATH = ROOT / "curation" / "unmapped_conditions.csv"
+ASSETS_PATH = ROOT / "output" / "assets.json"
+ASSET_AREAS_PATH = ROOT / "output" / "asset_areas.json"
 
 AREAS = [
     "Oncology", "Hematology", "Metabolic", "Endocrine", "Cardiovascular", "Renal",
@@ -64,6 +66,8 @@ HEALTHY = re.compile(r"^(?:normal\s+|adult\s+)?healthy(?:\s+(?:adult\s+)?(?:volu
 POPULATION_ONLY = re.compile(r"\b(?:hepatic|renal|kidney|liver)\s+(?:impairment|insufficiency|function)\b|"
                              r"\bcardiac\s+impairment\b|\bhepatic\W+functional\b|"
                              r"\bdrug[- ]drug interaction|\bpharmacokinetics?\b|\bbioequivalence\b|\bbioavailability\b")
+
+DENTAL = re.compile(r"\b(?:dentin\w*|dental|dentures?|gingiv\w*|caries|oral hygiene|plaque gingivitis|xerostomia|tooth|teeth)\b")
 
 PRECEDENCE = ["Oncology", "Infectious disease"]
 
@@ -184,6 +188,37 @@ AREA_RULES = {
     ],
 }
 
+# Added 2026-12-05 from the most frequent unmatched strings (delegated by
+# the user: "map it yourself"). Dental and oral-care conditions are left
+# unmapped on purpose: no area fits them.
+_EXTRA_TERMS = {
+    "Oncology": [r"meningiomas?", r"schwannomas?", r"gbm", r"neurofibromatosis", r"antineoplastic"],
+    "Infectious disease": [r"hiv-?\d", r"neisseria", r"meningococc\w*", r"chickenpox", r"smallpox",
+                           r"common cold"],
+    "Psychiatry": [r"sleep (?:initiation|disorders?)", r"personality disorders?", r"alcoholism",
+                   r"anorexia nervosa", r"mental disorders?", r"smoking"],
+    "Metabolic": [r"hyperglyc\w*", r"hypoglyc\w*", r"insulin resistance", r"glyc(?:a)?emic control",
+                  r"glycogen storage", r"glycogenosis", r"acid maltase", r"wilson disease",
+                  r"sphingomyelin", r"hurler\w*", r"weight gain"],
+    "Renal": [r"hyperkal(?:a)?emia", r"proteinuria"],
+    "Autoimmune/Immunology": [r"systemic sclerosis", r"scleroderma", r"connective tissue disease",
+                              r"giant cell arteritis", r"polyangiitis", r"immune system diseases?"],
+    "Musculoskeletal": [r"juvenile idiopathic arthritis"],
+    "Respiratory": [r"nasal polyps?", r"\w*sinusitis", r"ards", r"pleural effusion"],
+    "Gastroenterology": [r"nausea", r"vomiting", r"heartburn", r"diarrh(?:o)?ea", r"ascites", r"ileus",
+                         r"irritable colon"],
+    "Neurology": [r"muscular atrophy", r"(?<!chest )pain", r"cerebrovascular accident", r"cerebral isch(?:a)?emia", r"intracerebral h(?:a)?emorrhage"],
+    "Ophthalmology": [r"choroidal"],
+    "Hematology": [r"hypereosinophilic", r"al amyloidosis", r"h(?:a)?emolytic uremic"],
+    "Endocrine": [r"turner syndrome", r"hypopituitarism", r"hyperparathyroidism"],
+    "Cardiovascular": [r"atrial flutter", r"fibrillation,? atrial", r"(?<!cerebral )isch(?:a)?emia"],
+    "Women's health": [r"embryo transfer", r"labou?r,? premature", r"premature labou?r"],
+    "Transplant": [r"delayed graft function", r"graft (?:vs\.?|versus) host"],
+    "Allergy": [r"(?<!mechanical )hypersensitivity"],
+}
+for _area, _terms in _EXTRA_TERMS.items():
+    AREA_RULES[_area] = AREA_RULES[_area] + _terms
+
 # Review decisions for boundary diseases (made by the user, 2026-12-05).
 # Each is (pattern, winning area, areas it beats; "*" = every other area).
 # A decision applies when its pattern matches: the winner is added (it may
@@ -196,7 +231,7 @@ DECISIONS = [
     (r"diabet\w*|obes\w*|overweight", "Metabolic", {"Endocrine"}),
     (r"asthma\w*", "Respiratory", {"Allergy"}),
     (r"rheumatoid", "Musculoskeletal", {"Autoimmune/Immunology"}),
-    (r"osteoporosis", "Musculoskeletal", {"Endocrine"}),
+    (r"osteoporosis", "Musculoskeletal", {"Endocrine", "Women's health"}),
     (r"psoria\w*|atopic dermatitis|dermatitis,? atopic", "Dermatology",
      {"Autoimmune/Immunology", "Allergy"}),
     (r"multiple sclerosis", "Neurology", {"Autoimmune/Immunology"}),
@@ -208,6 +243,42 @@ DECISIONS = [
      {"Cardiovascular", "Respiratory"}),
     (r"diabetic macular (?:o)?edema", "Ophthalmology", {"Metabolic", "Endocrine"}),
     (r"transplant\w*", "Transplant", "*"),
+    # User, 2026-12-05: psoriatic arthritis is Musculoskeletal (overrides psoriasis above).
+    (r"psoriatic arthritis|arthritis,? psoriatic", "Musculoskeletal",
+     {"Dermatology", "Autoimmune/Immunology"}),
+    # Delegated by the user ("map it yourself"), 2026-12-05. Principle taken
+    # from the user's calls above: the organ where the disease shows wins
+    # over Autoimmune/Immunology and over the underlying metabolic disease.
+    (r"diabetic retinopath\w*|retinopathy,? diabetic", "Ophthalmology", {"Metabolic", "Endocrine"}),
+    (r"diabetic (?:peripheral )?neuropath\w*|neuropath\w*,? diabetic", "Neurology",
+     {"Metabolic", "Endocrine"}),
+    (r"pulmonary (?:arterial )?hypertension|hypertension,? pulmonary", "Cardiovascular", {"Respiratory"}),
+    (r"stroke", "Neurology", {"Cardiovascular"}),
+    (r"lupus nephritis|\w*nephritis|nephropath\w*|diabetic kidney disease", "Renal",
+     {"Autoimmune/Immunology", "Metabolic", "Endocrine"}),
+    (r"myasthenia\w*|neuromyelitis", "Neurology", {"Autoimmune/Immunology", "Ophthalmology"}),
+    (r"urticaria", "Dermatology", {"Allergy"}),
+    (r"eosinophilic esophagitis", "Gastroenterology", {"Allergy"}),
+    (r"muscular dystroph\w*|duchenne", "Neurology", {"Musculoskeletal"}),
+    (r"graft[- ](?:versus|vs\.?)[- ]host|gvhd", "Transplant", {"Autoimmune/Immunology", "Hematology"}),
+    (r"hidradenitis", "Dermatology", {"Autoimmune/Immunology"}),
+    (r"uveitis", "Ophthalmology", {"Autoimmune/Immunology"}),
+    (r"thyroid eye disease", "Ophthalmology", {"Endocrine"}),
+    (r"spondyloarthritis|ankylosing spondylitis", "Musculoskeletal", {"Autoimmune/Immunology"}),
+    (r"an(?:a)?emi\w*", "Hematology", {"Autoimmune/Immunology", "Renal"}),
+    (r"thrombosis|thrombotic\w*", "Hematology", {"Cardiovascular"}),
+    (r"steatohepatitis|steatotic|fatty liver|nash|mash|nafld|masld", "Gastroenterology", {"Metabolic"}),
+    (r"polycystic ovary|pcos", "Women's health", {"Endocrine"}),
+    (r"vasomotor rhinitis|rhinitis,? vasomotor", "Allergy", {"Women's health"}),
+    (r"post-?traumatic headache", "Neurology", {"Psychiatry"}),
+    (r"atopic (?:hand and foot )?(?:dermatitis|eczema)|eczema,? atopic", "Dermatology", {"Allergy"}),
+    (r"ocular hypertension|glaucoma", "Ophthalmology", {"Cardiovascular"}),
+    (r"ocular \w+ pemphigoid", "Ophthalmology", {"Dermatology"}),
+    (r"allergic conjunctivitis", "Allergy", {"Ophthalmology"}),
+    (r"diabetic gastroparesis", "Gastroenterology", {"Metabolic", "Endocrine"}),
+    (r"osteoarthritis", "Musculoskeletal", {"Neurology"}),
+    (r"cardiac sarcoidosis", "Cardiovascular", {"Autoimmune/Immunology"}),
+    (r"pulmonary sarcoidosis", "Respiratory", {"Autoimmune/Immunology"}),
 ]
 _DECISIONS = [(re.compile(r"(?<![\w-])(?:" + pat + r")(?![\w-])", re.I), win, lose)
               for pat, win, lose in DECISIONS]
@@ -228,6 +299,8 @@ def classify(condition):
         return NO_DISEASE, "rule: healthy volunteers", []
     if POPULATION_ONLY.search(key):
         return None, "population descriptor (pharmacology study), not a disease", []
+    if DENTAL.search(key):
+        return None, "dental / oral care: no therapeutic area fits", []
     matched = {}
     for area, pattern in _COMPILED.items():
         m = pattern.search(key)
@@ -286,6 +359,68 @@ def load_conditions(path=CONDITIONS_PATH):
         return {}
     doc = json.loads(path.read_text(encoding="utf-8"))
     return {condition_key(k): v.get("area") for k, v in doc["conditions"].items()}
+
+
+def asset_area(asset, mapping):
+    """One therapeutic area per asset: the area of its most advanced trial.
+
+    User decision 2026-12-05. Trials are those listed on the asset, minus
+    withdrawn ones (as for highest_phase). Starting at the highest phase,
+    count the trials at that phase per mapped area (a trial naming several
+    areas counts for each). The area with the most trials wins; a tie is
+    broken by the number of the asset's trials in that area across all
+    phases; a tie that remains leaves the asset without an area. If no trial
+    at the highest phase has a mapped condition, the next phase down is
+    used and the basis says so. Trials without a phase are used only when
+    no phased trial has a mapped condition.
+
+    Returns (area or None, basis, {area: trials across all phases}).
+    """
+    trials = [t for t in asset.get("trials", []) if t["status"] != "WITHDRAWN"]
+    areas_of = {}
+    overall = Counter()
+    for t in trials:
+        areas = {mapping.get(condition_key(c)) for c in t["conditions"]} - {None, NO_DISEASE}
+        areas_of[t["nct_id"]] = areas
+        overall.update(areas)
+    if not overall:
+        return None, "no trial condition mapped to an area", {}
+    top = asset.get("highest_phase_rank")
+    ranks = sorted({t["phase_rank"] for t in trials if t["phase_rank"] is not None}, reverse=True)
+    for rank in ranks + [None]:
+        at_rank = Counter()
+        for t in trials:
+            if t["phase_rank"] == rank:
+                at_rank.update(areas_of[t["nct_id"]])
+        if not at_rank:
+            continue
+        level = "trials without a phase" if rank is None else f"phase rank {rank} trials"
+        if rank != top:
+            level += f" (fallback: no mapped condition at highest phase rank {top})"
+        best = max(at_rank.values())
+        tied = sorted(a for a, n in at_rank.items() if n == best)
+        if len(tied) == 1:
+            return tied[0], f"most {level}", dict(overall)
+        best_overall = max(overall[a] for a in tied)
+        tied2 = [a for a in tied if overall[a] == best_overall]
+        if len(tied2) == 1:
+            return tied2[0], f"tie among {level}, broken by trials across all phases", dict(overall)
+        return None, f"unresolved tie among {level}: {' | '.join(tied2)}", dict(overall)
+    return None, "no trial condition mapped to an area", dict(overall)
+
+
+def assign_asset_areas(mapping=None):
+    """Area per counted asset in output/assets.json -> output/asset_areas.json."""
+    mapping = load_conditions() if mapping is None else mapping
+    assets = [a for a in json.loads(ASSETS_PATH.read_text(encoding="utf-8")) if a["status"] == "counted"]
+    rows = []
+    for a in assets:
+        area, basis, overall = asset_area(a, mapping)
+        rows.append({"company": a["company"], "asset_id": a["asset_id"],
+                     "preferred_name": a["preferred_name"], "highest_phase": a["highest_phase"],
+                     "area": area, "area_basis": basis, "areas_seen": overall})
+    ASSET_AREAS_PATH.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return rows
 
 
 def build():
@@ -352,6 +487,20 @@ def main():
     reasons = Counter(r for _, _, r, _ in unmapped)
     print("unmapped by reason:", dict(reasons))
     print(f"wrote {CONDITIONS_PATH.relative_to(ROOT)} and {UNMAPPED_PATH.relative_to(ROOT)}")
+    if not ASSETS_PATH.exists():
+        print("no output/assets.json; run `python -m pipeline.assets` to assign asset areas")
+        return 0
+    rows = assign_asset_areas()
+    print(f"\nasset areas (counted assets; area of the most advanced trial):")
+    print(f"{'company':<12} {'assets':>6} {'w/ area':>7} {'multi-area':>10} {'fallback':>8} {'tie':>4} {'none':>5}")
+    for company in dict.fromkeys(r["company"] for r in rows):
+        rs = [r for r in rows if r["company"] == company]
+        print(f"{company:<12} {len(rs):>6} {sum(1 for r in rs if r['area']):>7} "
+              f"{sum(1 for r in rs if len(r['areas_seen']) > 1):>10} "
+              f"{sum(1 for r in rs if r['area'] and 'fallback' in r['area_basis']):>8} "
+              f"{sum(1 for r in rs if r['area_basis'].startswith('unresolved')):>4} "
+              f"{sum(1 for r in rs if r['area_basis'].startswith('no trial')):>5}")
+    print(f"wrote {ASSET_AREAS_PATH.relative_to(ROOT)}")
     return 0
 
 

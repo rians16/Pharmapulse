@@ -87,7 +87,11 @@ python -m pipeline.conditions                      # condition strings -> therap
   unmapped and listed in
   `curation/unmapped_conditions.csv`. Entries you edit with a basis other
   than `rule: ...` survive regeneration. The Vaccines area cannot be read
-  from condition text.
+  from condition text. Dental and oral-care conditions are left unmapped.
+- The same command gives each counted asset one area, the area of its
+  most advanced trial (most trials at the highest phase; ties broken by
+  trials across all phases; remaining ties get no area), written to
+  `output/asset_areas.json`.
 - Scope: interventional trials with at least one site in the countries in
   `config.CTGOV_LOCATION_COUNTRIES` (US, Canada, Mexico), where a curated
   sponsor string is the lead sponsor or a collaborator. Each trial records

@@ -36,7 +36,7 @@ GSK,lamivudine,Lamivudine | lamivudine | Lamivudine (3TC),32,26,Glaxo Wellcome |
 Sanofi,metformin,Metformin | Metformin (Background drug) | metformin,32,28,Sanofi,no ownership evidence,
 AstraZeneca,rosuvastatin,Rosuvastatin | rosuvastatin calcium | Rosuvastatin calcium,31,28,"AstraZeneca | Alexion Pharmaceuticals, Inc.",no ownership evidence,
 Sanofi,dexamethasone,Dexamethasone | dexamethasone | Dexamethasone (pre- and post-medication for docetaxel),31,15,"Sanofi | Genzyme, a Sanofi Company",no ownership evidence,
-Eli Lilly,pembrolizumab,Pembrolizumab | Pembrolizumab (KEYTRUDA) | pembrolizumab,30,20,Eli Lilly and Company,no ownership evidence,pending code prefix: MK-3475
+Eli Lilly,pembrolizumab,Pembrolizumab | Pembrolizumab (KEYTRUDA) | pembrolizumab,30,20,Eli Lilly and Company,no ownership evidence,pending code prefix: MK3475
 Roche,pemetrexed,Pemetrexed | pemetrexed,30,16,"Genentech, Inc. | Hoffmann-La Roche",no ownership evidence,
 Sanofi,carboplatin,Carboplatin | carboplatin,30,13,"Sanofi | Aventis Pharmaceuticals | Genzyme, a Sanofi Company",no ownership evidence,
 GSK,mepolizumab,Mepolizumab | mepolizumab | Mepolizumab 300 mg,29,25,GlaxoSmithKline,no ownership evidence,
@@ -68,7 +68,7 @@ Sanofi,gemcitabine,Gemcitabine | gemcitabine | Gemcitabine (Gemox),23,6,Sanofi |
 GSK,paclitaxel,Paclitaxel | paclitaxel,22,9,"GlaxoSmithKline | Human Genome Sciences Inc. | Tesaro, Inc.",no ownership evidence,
 Roche,nab-paclitaxel,Nab-Paclitaxel | Nab-paclitaxel | nab-paclitaxel,22,17,"Hoffmann-La Roche | Genentech, Inc. | Roche Pharma AG",excluded: ownership rests on a single otherNames code,code RO0247506 (1 mention)
 Sanofi,bevacizumab,Bevacizumab | bevacizumab | BEVACIZUMAB,22,8,"Sanofi | Sanofi-Synthelabo | Genzyme, a Sanofi Company",no ownership evidence,
-Sanofi,plerixafor,Plerixafor | plerixafor | Fixed Dose Plerixafor,22,6,"Genzyme, a Sanofi Company | Sanofi | Sanofi-Synthelabo",no ownership evidence,pending code prefix: AMD 3100
+Sanofi,plerixafor,Plerixafor | plerixafor | Fixed Dose Plerixafor,22,6,"Genzyme, a Sanofi Company | Sanofi | Sanofi-Synthelabo",no ownership evidence,pending code prefix: AMD3100
 Eli Lilly,docetaxel,Docetaxel | docetaxel,21,16,Eli Lilly and Company,no ownership evidence,
 Roche,zidovudine,Zidovudine,21,10,"Hoffmann-La Roche | Genentech, Inc.",no ownership evidence,
 Sanofi,cisplatin,Cisplatin | cisplatin,21,8,Sanofi | Aventis Pharmaceuticals,no ownership evidence,
@@ -85,7 +85,7 @@ Roche,bendamustine,Bendamustine | bendamustine,18,12,"Genentech, Inc. | Hoffmann
 Roche,dexamethasone,"Dexamethasone | dexamethasone | Dexamethasone Oral, 10 mg",18,3,"Genentech, Inc. | Hoffmann-La Roche | Roche Pharma AG",no ownership evidence,
 Roche,vincristine,Vincristine | vincristine sulfate | vincristine,18,10,"Hoffmann-La Roche | Genentech, Inc.",no ownership evidence,
 Roche,zalcitabine,Zalcitabine,18,10,Hoffmann-La Roche,no ownership evidence,
-AstraZeneca,datopotamab deruxtecan,Datopotamab Deruxtecan | Datopotamab deruxtecan | Datopotamab Deruxtecan (Dato-DXd),17,12,AstraZeneca,no ownership evidence,pending code prefix: DS 1062
+AstraZeneca,datopotamab deruxtecan,Datopotamab Deruxtecan | Datopotamab deruxtecan | Datopotamab Deruxtecan (Dato-DXd),17,12,AstraZeneca,no ownership evidence,pending code prefix: DS-1062
 AstraZeneca,rituximab,Rituximab | rituximab (IV),17,10,AstraZeneca | Acerta Pharma BV | MedImmune LLC,no ownership evidence,
 Eli Lilly,irinotecan,Irinotecan | irinotecan,17,12,Eli Lilly and Company,no ownership evidence,
 Eli Lilly,itraconazole,Itraconazole,17,17,"Eli Lilly and Company | Loxo Oncology, Inc. | DICE Therapeutics, Inc., a wholly owned subsidiary of Eli Lilly and Company",no ownership evidence,
@@ -170,7 +170,7 @@ AstraZeneca,foscarnet,Foscarnet sodium,10,9,Astra USA,no ownership evidence,
 AstraZeneca,irinotecan,Irinotecan | Irinotecan (administered with & without Cetuximab) | irinotecan,10,5,AstraZeneca,no ownership evidence,
 AstraZeneca,midazolam,Midazolam | midazolam,10,10,"AstraZeneca | Alexion Pharmaceuticals, Inc. | Achillion, a wholly owned subsidiary of Alexion",no ownership evidence,
 AstraZeneca,roflumilast,Roflumilast,10,10,AstraZeneca,no ownership evidence,
-AstraZeneca,venetoclax,Venetoclax,10,6,AstraZeneca | Acerta Pharma BV,no ownership evidence,pending code prefix: ABT-0199
+AstraZeneca,venetoclax,Venetoclax,10,6,AstraZeneca | Acerta Pharma BV,no ownership evidence,pending code prefix: ABT199
 Eli Lilly,anastrozole,Anastrozole,10,7,Eli Lilly and Company,no ownership evidence,
 Eli Lilly,capecitabine,Capecitabine | capecitabine,10,5,Eli Lilly and Company,no ownership evidence,
 Eli Lilly,venetoclax,Venetoclax,10,3,"Eli Lilly and Company | Loxo Oncology, Inc. | Loxo Oncology",no ownership evidence,
@@ -223,7 +223,7 @@ Sanofi,pomalidomide,Pomalidomide | pomalidomide,9,5,"Sanofi | Genzyme, a Sanofi 
 Sanofi,sargramostim,Sargramostim (Leukine) | sargramostim,9,6,"Genzyme, a Sanofi Company | Sanofi Pasteur, a Sanofi Company | Sanofi",no ownership evidence,
 Sanofi,telithromycin,Telithromycin | telithromycin | Telithromycin (HMR3647),9,8,Sanofi,no ownership evidence,pending code prefix: HMR3647
 Sanofi,trastuzumab,Trastuzumab | trastuzumab,9,5,"Sanofi | Aventis Pharmaceuticals | Kadmon Corporation, LLC",no ownership evidence,
-AstraZeneca,abemaciclib,Abemaciclib | Abemaciclib (CLOSED TO ENROLLMENT),8,5,AstraZeneca,no ownership evidence,pending code prefix: LY 2835219
+AstraZeneca,abemaciclib,Abemaciclib | Abemaciclib (CLOSED TO ENROLLMENT),8,5,AstraZeneca,no ownership evidence,pending code prefix: LY-2835219
 AstraZeneca,asfotase alfa,asfotase alfa | Asfotase Alfa | Asfotase alfa,8,8,"Alexion Pharmaceuticals, Inc.",no ownership evidence,
 AstraZeneca,azd6244,AZD6244,8,6,AstraZeneca,excluded: possible duplicate of another asset,records name counted asset 'selumetinib'; add an alias to merge
 AstraZeneca,monalizumab,Monalizumab,8,4,AstraZeneca | MedImmune LLC,no ownership evidence,
@@ -690,8 +690,8 @@ GSK,fenofibrate,Fenofibrate (Tricor) tablets | fenofibrate | Fenofibrate,3,0,Gla
 GSK,filgrastim,Filgrastim,3,0,GlaxoSmithKline,no ownership evidence,
 GSK,flurbiprofen,Flurbiprofen | Flurbiprofen 100 mg,3,3,GlaxoSmithKline | ViiV Healthcare,no ownership evidence,
 GSK,gsk1363089,GSK1363089 (foretinib) | GSK1363089 (formerly XL880) | GSK1363089,3,3,GlaxoSmithKline,excluded: possible duplicate of another asset,records name counted asset 'foretinib'; add an alias to merge
-GSK,gsk573719/gw642444 125/25,GSK573719/GW642444 125/25,3,3,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK573719
-GSK,gsk573719/gw642444 62.5/25,GSK573719/GW642444 62.5/25,3,3,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK573719
+GSK,gsk573719/gw642444 125/25,GSK573719/GW642444 125/25,3,3,GlaxoSmithKline,combination or several drugs in one name,carries company code GW642444
+GSK,gsk573719/gw642444 62.5/25,GSK573719/GW642444 62.5/25,3,3,GlaxoSmithKline,combination or several drugs in one name,carries company code GW642444
 GSK,herceptin,Herceptin,3,0,GlaxoSmithKline,no ownership evidence,
 GSK,hiberix,Hiberix,3,3,GlaxoSmithKline,no ownership evidence,
 GSK,hs235,HS235,3,3,"35Pharma Inc., a GSK company",no ownership evidence,
@@ -1227,7 +1227,7 @@ Roche,pegph20,PEGPH20,2,1,"Hoffmann-La Roche | Genentech, Inc.",no ownership evi
 Roche,pegylated interferon alfa-2a,Pegylated Interferon Alfa-2a | Pegylated Interferon Alfa-2A,2,2,Hoffmann-La Roche,no ownership evidence,
 Roche,pegylated-interferon alfa-2a,Pegylated-interferon Alfa-2a | Pegylated-interferon alfa-2a,2,2,Hoffmann-La Roche,no ownership evidence,
 Roche,pemigatinib,Pemigatinib,2,1,"Hoffmann-La Roche | Genentech, Inc.",no ownership evidence,
-Roche,phesgo,Phesgo,2,2,Hoffmann-La Roche,excluded: possible duplicate of another asset,records name counted asset 'pertuzumab'; add an alias to merge
+Roche,phesgo,Phesgo,2,2,Hoffmann-La Roche,excluded: possible duplicate of another asset,records name counted asset 'trastuzumab'; add an alias to merge
 Roche,pioglitazone,pioglitazone | Pioglitazone,2,2,Hoffmann-La Roche,no ownership evidence,
 Roche,platinum-based chemotherapy,Platinum-based chemotherapy,2,1,"Hoffmann-La Roche | Genentech, Inc.",no ownership evidence,
 Roche,prasinezumab,Prasinezumab,2,2,Hoffmann-La Roche,no ownership evidence,
@@ -1489,11 +1489,11 @@ AstraZeneca,azd5991 + venetoclax,AZD5991 + Venetoclax,1,1,AstraZeneca,combinatio
 AstraZeneca,azd7594 dpi /,AZD7594 DPI 55μg/50μg. | AZD7594 DPI 99 μg/90 μg | AZD7594 DPI 198 μg/180 μg,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD7594
 AstraZeneca,azd7594 placebo,AZD7594 placebo inhalation powder,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD7594
 AstraZeneca,azd7594 placebo pressurized,AZD7594 placebo pressurized inhalation suspension,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD7594
-AstraZeneca,azd8205 and azd2936,AZD8205 and AZD2936 (Rilvegostomig),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD2936
-AstraZeneca,azd8205 and azd5305,AZD8205 and AZD5305 (saruparib),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD5305
-AstraZeneca,azd8205 and azd5305 and azd2936,AZD8205 and AZD5305 (saruparib) and AZD2936 (rilvegostomig),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD5305
+AstraZeneca,azd8205 and azd2936,AZD8205 and AZD2936 (Rilvegostomig),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD8205
+AstraZeneca,azd8205 and azd5305,AZD8205 and AZD5305 (saruparib),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD8205
+AstraZeneca,azd8205 and azd5305 and azd2936,AZD8205 and AZD5305 (saruparib) and AZD2936 (rilvegostomig),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD8205
 AstraZeneca,azd8205 in combination with azd9574,AZD8205 in combination with AZD9574,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD8205
-AstraZeneca,azd8205 in combination with azd9574 plus rilvegostomig,AZD8205 in combination with AZD9574 plus rilvegostomig (AZD2936),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD2936
+AstraZeneca,azd8205 in combination with azd9574 plus rilvegostomig,AZD8205 in combination with AZD9574 plus rilvegostomig (AZD2936),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD8205
 AstraZeneca,azd8835 in combination with fulvestrant,AZD8835 in combination with fulvestrant,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD8835
 AstraZeneca,azd9291 /,AZD9291 80 mg/40 mg,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
 AstraZeneca,azd9291 / + placebo,AZD9291 80 mg/40 mg + placebo,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
@@ -1891,25 +1891,25 @@ AstraZeneca,osimertinib pemetrexed cisplatin or carboplatin,Osimertinib (AZD9291
 AstraZeneca,osimertinib third-line,Osimertinib Third-Line,1,0,AstraZeneca,no ownership evidence,
 AstraZeneca,p-sam,P-Sam,1,0,AstraZeneca,no ownership evidence,
 AstraZeneca,paclitaxel or nab-paclitaxel,Paclitaxel or Nab-Paclitaxel,1,1,MedImmune LLC,combination or several drugs in one name,
-AstraZeneca,part a - azd9291 in combination with azd6094,Part A - AZD9291 in combination with AZD6094,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD6094
+AstraZeneca,part a - azd9291 in combination with azd6094,Part A - AZD9291 in combination with AZD6094,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
 AstraZeneca,part a - azd9291 in combination with continuous selumetinib,Part A - AZD9291 in combination with continuous selumetinib (Asian subjects) | Part A - AZD9291 in combination with continuous selumetinib (non-Asian subjects),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
 AstraZeneca,part a - azd9291 in combination with intermittent selumetinib,Part A - AZD9291 in combination with intermittent selumetinib,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
-AstraZeneca,part a - azd9291 in combination with medi4736,Part A - AZD9291 in combination with MEDI4736,1,1,AstraZeneca,combination or several drugs in one name,carries company code MEDI4736
+AstraZeneca,part a - azd9291 in combination with medi4736,Part A - AZD9291 in combination with MEDI4736,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
 AstraZeneca,part a: placebo,Part A: Placebo (matching zibotentan capsule & matching dapagliflozin tablet),1,1,AstraZeneca,combination or several drugs in one name,
 AstraZeneca,part a: zibotentan + dapagliflozin,Part A: zibotentan (dose B) + dapagliflozin,1,1,AstraZeneca,combination or several drugs in one name,
 AstraZeneca,part b,Part B,1,1,AstraZeneca,no ownership evidence,
-AstraZeneca,part b - azd9291 in combination with azd6094,Part B - AZD9291 in combination with AZD6094,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD6094
-AstraZeneca,part b - azd9291 in combination with medi4736,Part B - AZD9291 in combination with MEDI4736,1,1,AstraZeneca,combination or several drugs in one name,carries company code MEDI4736
+AstraZeneca,part b - azd9291 in combination with azd6094,Part B - AZD9291 in combination with AZD6094,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
+AstraZeneca,part b - azd9291 in combination with medi4736,Part B - AZD9291 in combination with MEDI4736,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
 AstraZeneca,part b - azd9291 in combination with selumetinib,Part B - AZD9291 in combination with selumetinib,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
 AstraZeneca,part b: placebo,Part B: Placebo (matching zibotentan capsule & matching dapagliflozin tablet),1,1,AstraZeneca,combination or several drugs in one name,
 AstraZeneca,part b: placebo + dapagliflozin,Part B: placebo (matching zibotentan capsule) + dapagliflozin,1,1,AstraZeneca,combination or several drugs in one name,
 AstraZeneca,part b: zibotentan + dapagliflozin,Part B: zibotentan (dose A) + dapagliflozin | Part B: zibotentan (dose B) + dapagliflozin | Part B: zibotentan (dose C) + dapagliflozin,1,1,AstraZeneca,combination or several drugs in one name,
-AstraZeneca,part c - azd9291 in combination with azd6094,Part C - AZD9291 in combination with AZD6094 (Japan only),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD6094
+AstraZeneca,part c - azd9291 in combination with azd6094,Part C - AZD9291 in combination with AZD6094 (Japan only),1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
 AstraZeneca,part c1: abiraterone acetate combination with azd8186,Part C1: Abiraterone acetate combination with AZD8186,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD8186
 AstraZeneca,part c2: abiraterone acetate combination with azd8186,Part C2: Abiraterone acetate combination with AZD8186,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD8186
-AstraZeneca,part d - azd9291 in combination with azd6094,Part D - AZD9291 in combination with AZD6094,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD6094
-AstraZeneca,part d1: azd2014 combination with azd8186,Part D1: AZD2014 combination with AZD8186,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD8186
-AstraZeneca,part d2 azd2014 combination with azd8186,Part D2 AZD2014 combination with AZD8186,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD8186
+AstraZeneca,part d - azd9291 in combination with azd6094,Part D - AZD9291 in combination with AZD6094,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD9291
+AstraZeneca,part d1: azd2014 combination with azd8186,Part D1: AZD2014 combination with AZD8186,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD2014
+AstraZeneca,part d2 azd2014 combination with azd8186,Part D2 AZD2014 combination with AZD8186,1,1,AstraZeneca,combination or several drugs in one name,carries company code AZD2014
 AstraZeneca,paxalisib,Paxalisib,1,0,AstraZeneca,no ownership evidence,
 AstraZeneca,pegfilgrastim,Pegfilgrastim,1,0,AstraZeneca,no ownership evidence,
 AstraZeneca,pegfiligrastim,pegfiligrastim,1,1,AstraZeneca,no ownership evidence,
@@ -2535,7 +2535,7 @@ GSK,/,500mcg/25mcg once daily,1,1,GlaxoSmithKline,combination or several drugs i
 GSK,0 ppm f,"0 ppm F (placebo, negative control)",1,0,GlaxoSmithKline,no ownership evidence,
 GSK,1 bd,Dose 1 BD,1,1,GlaxoSmithKline,no ownership evidence,
 GSK,1100 ppm f as naf,1100 ppm F as NaF (positive control),1,0,GlaxoSmithKline,no ownership evidence,
-GSK,125/ once- gsk573719/gw642444,125/25 mcg once-daily GSK573719/GW642444,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK573719
+GSK,125/ once- gsk573719/gw642444,125/25 mcg once-daily GSK573719/GW642444,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GW642444
 GSK,13-valent pneumococcal conjugate vaccine,13-valent pneumococcal conjugate vaccine,1,1,GlaxoSmithKline,no ownership evidence,
 GSK,2,Dose 2 QD,1,1,GlaxoSmithKline,no ownership evidence,
 GSK,2- live attenuated g1p human rotavirus vaccine,2-dose oral live attenuated G1P[8] human rotavirus vaccine,1,1,GlaxoSmithKline,no ownership evidence,
@@ -2817,7 +2817,7 @@ GSK,dolutegravir/lamivudine,Dolutegravir/Lamivudine,1,0,ViiV Healthcare,combinat
 GSK,dolutegravir/lamivudine /,Dolutegravir/Lamivudine 50 mg/300 mg Tablet (Product Code AA) | Dolutegravir/Lamivudine 50 mg/300 mg Tablet (Product Code AB),1,1,GlaxoSmithKline | ViiV Healthcare,combination or several drugs in one name,
 GSK,dolutegravir/rilpivirine fdc,Dolutegravir/Rilpivirine FDC,1,1,ViiV Healthcare,combination or several drugs in one name,
 GSK,donepezil,donepezil 5-10mg,1,1,GlaxoSmithKline,no ownership evidence,
-GSK,dostarlimab and tsr022,Dostarlimab (TSR-042) and TSR-022 (combination),1,0,"Tesaro, Inc.",combination or several drugs in one name,carries company code TSR042
+GSK,dostarlimab and tsr022,Dostarlimab (TSR-042) and TSR-022 (combination),1,0,"Tesaro, Inc.",combination or several drugs in one name,carries company code TSR022
 GSK,double of salmeterol + fluticasone propionate,Double dose of Salmeterol + Fluticasone Propionate,1,0,GlaxoSmithKline,combination or several drugs in one name,
 GSK,double-dummy placebo,Double-dummy placebo,1,1,GlaxoSmithKline,combination or several drugs in one name,
 GSK,doxil,Doxil,1,0,GlaxoSmithKline,no ownership evidence,
@@ -3012,14 +3012,14 @@ GSK,gsk1349572 and maalox advanced maximum strength,GSK1349572 and Maalox Advanc
 GSK,gsk1349572 and maaloxadvanced maximum strength,GSK1349572 and MaaloxAdvanced Maximum Strength,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK1349572
 GSK,gsk1349572 and one a day,GSK1349572 and One A Day,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK1349572
 GSK,gsk1349572 and tenofovir,GSK1349572 and tenofovir,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK1349572
-GSK,gsk1437173a,GSK 1437173A,1,1,GlaxoSmithKline,excluded: possible duplicate of another asset,records name counted asset 'gsk biologicals herpes zoster subunit vaccine'; add an alias to merge
-GSK,gsk2126458 and gsk1120212,GSK2126458 and GSK1120212,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK2126458
+GSK,gsk1437173a,GSK 1437173A,1,1,GlaxoSmithKline,excluded: possible duplicate of another asset,records name counted asset 'herpes zoster vaccine'; add an alias to merge
+GSK,gsk2126458 and gsk1120212,GSK2126458 and GSK1120212,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK1120212
 GSK,gsk2140944 placebo,GSK2140944 placebo,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK2140944
 GSK,gsk221149 + food,GSK221149 750 mg + Food,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK221149
 GSK,gsk2248761 + raltegravir,GSK2248761 + Raltegravir,1,1,ViiV Healthcare,combination or several drugs in one name,carries company code GSK2248761
 GSK,gsk2248761 2 or 4,GSK2248761 formulation 2 or 4,1,1,GlaxoSmithKline | ViiV Healthcare,combination or several drugs in one name,carries company code GSK2248761
 GSK,gsk2251052 saline,GSK2251052 0.9% saline,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK2251052
-GSK,gsk233705/gw642444,GSK233705/GW642444,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GW642444
+GSK,gsk233705/gw642444,GSK233705/GW642444,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK233705
 GSK,gsk2485852 + ritonavir,GSK2485852 70 mg + Ritonavir 100mg | GSK2485852 210 mg + Ritonavir 100mg,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK2485852
 GSK,gsk2485852 +ritonavir,GSK2485852 210 mg +Ritonavir 100mg,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK2485852
 GSK,gsk256073a + niacin,GSK256073A tablets + IR niacin tablets,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK256073
@@ -3043,10 +3043,10 @@ GSK,gsk4382276a level 8,GSK4382276A Dose level 8,1,1,GlaxoSmithKline,excluded: p
 GSK,gsk4382276a level 9,GSK4382276A Dose level 9,1,1,GlaxoSmithKline,excluded: possible duplicate of another asset,records name counted asset 'flu mrna'; add an alias to merge
 GSK,gsk4428859a,GSK4428859A,1,1,GlaxoSmithKline,excluded: possible duplicate of another asset,records name counted asset 'belrestotug'; add an alias to merge
 GSK,gsk561679 or,GSK561679 tablet or solution,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK561679
-GSK,gsk573719 + gw642444 62.5/25,GSK573719 + GW642444 62.5/25,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK573719
-GSK,gsk573719 +gw642444 125/25,GSK 573719 +GW642444 125/25,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK573719
+GSK,gsk573719 + gw642444 62.5/25,GSK573719 + GW642444 62.5/25,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GW642444
+GSK,gsk573719 +gw642444 125/25,GSK 573719 +GW642444 125/25,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GW642444
 GSK,gsk573719 active treatment or placebo,GSK573719 Active treatment or Placebo,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK573719
-GSK,gsk573719/gw642444 125/,GSK573719/GW642444 125/25mcg,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK573719
+GSK,gsk573719/gw642444 125/,GSK573719/GW642444 125/25mcg,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GW642444
 GSK,gsk625433/placebo,GSK625433/placebo,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK625433
 GSK,gsk706769 & kaletra,GSK706769 & KALETRA,1,1,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK706769
 GSK,gw640385 + ritonavir,GW640385 + ritonavir,1,1,ViiV Healthcare,combination or several drugs in one name,carries company code GW640385
@@ -3146,7 +3146,7 @@ GSK,kinrix,Kinrix,1,1,GlaxoSmithKline,no ownership evidence,
 GSK,kno3 / naf dentifrice with spherical silica,5% KNO3 / 0.2542% NaF dentifrice with 0.5% spherical silica,1,1,GlaxoSmithKline,combination or several drugs in one name,
 GSK,kno3 / naf dentifrice with spherical silica and stp,5% KNO3 / 0.2542% NaF dentifrice with 1% spherical silica and 5% STP,1,1,GlaxoSmithKline,combination or several drugs in one name,
 GSK,lama,LAMA,1,0,GlaxoSmithKline,no ownership evidence,
-GSK,lama/laba,LAMA/LABA,1,0,GlaxoSmithKline,combination or several drugs in one name,carries company code GSK573719
+GSK,lama/laba,LAMA/LABA,1,0,GlaxoSmithKline,combination or several drugs in one name,carries company code GW642444
 GSK,lamictal in the treatment of post-herpetic neuralgia,Lamictal in the treatment of Post-Herpetic Neuralgia,1,0,GlaxoSmithKline,no ownership evidence,
 GSK,lamotrigine caplet,Lamotrigine caplet,1,1,GlaxoSmithKline,no ownership evidence,
 GSK,lamotrigine novel,Lamotrigine novel formulation,1,0,GlaxoSmithKline,no ownership evidence,
@@ -4111,7 +4111,7 @@ Roche,pertuzumab in combination with trastuzumab and paclitaxel,pertuzumab in co
 Roche,"pertuzumab, trastuzumab, and hyaluronidase-zzxf","Pertuzumab, Trastuzumab, and Hyaluronidase-zzxf",1,1,"Genentech, Inc.",combination or several drugs in one name,carries company code RO7198574
 Roche,pertuzumab-placebo,pertuzumab-placebo,1,1,"Hoffmann-La Roche | Genentech, Inc.",combination or several drugs in one name,
 Roche,pgv001,PGV001,1,0,"Genentech, Inc.",no ownership evidence,
-Roche,ph fdc,PH FDC SC,1,1,Hoffmann-La Roche,excluded: possible duplicate of another asset,records name counted asset 'pertuzumab'; add an alias to merge
+Roche,ph fdc,PH FDC SC,1,1,Hoffmann-La Roche,excluded: possible duplicate of another asset,records name counted asset 'trastuzumab'; add an alias to merge
 Roche,phase i arm a,Phase I Arm A,1,1,"Genentech, Inc.",no ownership evidence,
 Roche,phase i arm b,Phase I Arm B,1,1,"Genentech, Inc.",no ownership evidence,
 Roche,phase i arm c,Phase I Arm C,1,1,"Genentech, Inc.",no ownership evidence,

@@ -450,6 +450,8 @@ def asset_record(company, g, preferred, evidence):
         "status": "counted",
         "exclusion_reason": "",
         "nct_ids": sorted(g.trials),
+        "trials": [{"nct_id": t["nct_id"], "phase_rank": t["phase"], "status": t["status"],
+                    "conditions": t["conditions"]} for t in sorted(trials, key=lambda t: t["nct_id"])],
     }
 
 

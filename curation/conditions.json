@@ -217,7 +217,7 @@
   },
   "Atopic Dermatitis": {
    "area": "Dermatology",
-   "basis": "rule: review decision 'atopic dermatitis' -> Dermatology",
+   "basis": "rule: review decision 'atopic dermatitis' -> Dermatology; 'atopic dermatitis' -> Dermatology",
    "trials": 58
   },
   "Chronic Obstructive Pulmonary Disease": {
@@ -457,7 +457,7 @@
   },
   "Anemia": {
    "area": "Hematology",
-   "basis": "rule: keyword 'anemia'",
+   "basis": "rule: review decision 'anemia' -> Hematology",
    "trials": 29
   },
   "Colorectal Neoplasms": {
@@ -530,6 +530,11 @@
    "basis": "rule: Infectious disease term 'hepatitis b' (takes precedence)",
    "trials": 25
   },
+  "Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
+   "trials": 25
+  },
   "Diffuse Large B-Cell Lymphoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
@@ -587,7 +592,7 @@
   },
   "Anaemia": {
    "area": "Hematology",
-   "basis": "rule: keyword 'anaemia'",
+   "basis": "rule: review decision 'anaemia' -> Hematology",
    "trials": 22
   },
   "Cytomegalovirus Retinitis": {
@@ -852,7 +857,7 @@
   },
   "Osteoarthritis": {
    "area": "Musculoskeletal",
-   "basis": "rule: keyword 'osteoarthritis'",
+   "basis": "rule: review decision 'osteoarthritis' -> Musculoskeletal",
    "trials": 15
   },
   "Parkinson Disease": {
@@ -935,6 +940,11 @@
    "basis": "rule: review decision 'multiple sclerosis' -> Neurology",
    "trials": 14
   },
+  "Sleep Initiation and Maintenance Disorders": {
+   "area": "Psychiatry",
+   "basis": "rule: keyword 'sleep initiation'",
+   "trials": 14
+  },
   "Myelodysplastic Syndromes": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'myelodysplastic' (takes precedence)",
@@ -985,6 +995,11 @@
    "basis": "rule: keyword 'prostatic hyperplasia'",
    "trials": 13
   },
+  "Hyperglycemia": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'hyperglycemia'",
+   "trials": 13
+  },
   "Measles": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'measles' (takes precedence)",
@@ -1015,6 +1030,16 @@
    "basis": "rule: keyword 'kidney'",
    "trials": 12
   },
+  "Systemic Sclerosis": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'systemic sclerosis'",
+   "trials": 12
+  },
+  "Juvenile Idiopathic Arthritis": {
+   "area": "Musculoskeletal",
+   "basis": "rule: keyword 'juvenile idiopathic arthritis'",
+   "trials": 12
+  },
   "Lupus Erythematosus, Systemic": {
    "area": "Autoimmune/Immunology",
    "basis": "rule: keyword 'lupus'",
@@ -1022,7 +1047,7 @@
   },
   "Non-alcoholic Fatty Liver Disease": {
    "area": "Gastroenterology",
-   "basis": "rule: keyword 'liver'",
+   "basis": "rule: review decision 'fatty liver' -> Gastroenterology",
    "trials": 12
   },
   "Acute Myelogenous Leukemia": {
@@ -1070,6 +1095,11 @@
    "basis": "rule: review decision 'dermatitis atopic' -> Dermatology",
    "trials": 12
   },
+  "Nausea and Vomiting, Chemotherapy-Induced": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'nausea'",
+   "trials": 12
+  },
   "Rhinitis, Allergic, Seasonal": {
    "area": "Allergy",
    "basis": "rule: keyword 'rhinitis'",
@@ -1098,6 +1128,11 @@
   "Generalized Anxiety Disorder": {
    "area": "Psychiatry",
    "basis": "rule: keyword 'anxiety'",
+   "trials": 11
+  },
+  "Lupus Nephritis": {
+   "area": "Renal",
+   "basis": "rule: review decision 'lupus nephritis' -> Renal",
    "trials": 11
   },
   "Sickle Cell Disease": {
@@ -1160,6 +1195,11 @@
    "basis": "rule: Infectious disease term 'malaria' (takes precedence)",
    "trials": 11
   },
+  "Obstetric Labour, Premature": {
+   "area": "Women's health",
+   "basis": "rule: keyword 'labour, premature'",
+   "trials": 11
+  },
   "Diabetes Mellitus, Non-Insulin-Dependent": {
    "area": "Metabolic",
    "basis": "rule: review decision 'diabetes' -> Metabolic",
@@ -1195,6 +1235,11 @@
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
    "trials": 10
   },
+  "Eosinophilic Esophagitis": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'eosinophilic esophagitis' -> Gastroenterology",
+   "trials": 10
+  },
   "Tumors": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'tumors' (takes precedence)",
@@ -1208,6 +1253,16 @@
   "Squamous Cell Carcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
+   "trials": 10
+  },
+  "Stroke": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
+   "trials": 10
+  },
+  "Chronic Rhinosinusitis With Nasal Polyps": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'rhinosinusitis'",
    "trials": 10
   },
   "Kidney Diseases": {
@@ -1238,6 +1293,11 @@
   "Stage IV Breast Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 10
+  },
+  "Neuromyelitis Optica Spectrum Disorder": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'neuromyelitis' -> Neurology",
    "trials": 10
   },
   "Age-Related Macular Degeneration": {
@@ -1273,6 +1333,11 @@
   "Prostatic Hyperplasia": {
    "area": "Urology",
    "basis": "rule: keyword 'prostatic hyperplasia'",
+   "trials": 10
+  },
+  "Nasal Polyps": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'nasal polyps'",
    "trials": 10
   },
   "Macular Edema": {
@@ -1380,6 +1445,11 @@
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
    "trials": 9
   },
+  "Hidradenitis Suppurativa": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'hidradenitis' -> Dermatology",
+   "trials": 9
+  },
   "End Stage Renal Disease": {
    "area": "Renal",
    "basis": "rule: keyword 'end stage renal'",
@@ -1405,6 +1475,21 @@
    "basis": "rule: keyword 'depressive'",
    "trials": 9
   },
+  "Muscular Atrophy, Spinal": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'muscular atrophy'",
+   "trials": 9
+  },
+  "Duchenne Muscular Dystrophy": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'duchenne' -> Neurology",
+   "trials": 9
+  },
+  "Diabetic Retinopathy": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic retinopathy' -> Ophthalmology",
+   "trials": 9
+  },
   "Lymphocytic Leukemia, Chronic": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
@@ -1415,9 +1500,19 @@
    "basis": "rule: Infectious disease term 'meningococcal' (takes precedence)",
    "trials": 9
   },
+  "Neisseria Meningitidis": {
+   "area": "Infectious disease",
+   "basis": "rule: Infectious disease term 'neisseria' (takes precedence)",
+   "trials": 9
+  },
   "Poliomyelitis": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'poliomyelitis' (takes precedence)",
+   "trials": 9
+  },
+  "Glycogen Storage Disease Type II": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'glycogen storage'",
    "trials": 9
   },
   "Dengue Fever": {
@@ -1540,6 +1635,11 @@
    "basis": "rule: keyword 'hypophosphatasia'",
    "trials": 8
   },
+  "Generalized Myasthenia Gravis": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'myasthenia' -> Neurology",
+   "trials": 8
+  },
   "Kidney Transplant": {
    "area": "Transplant",
    "basis": "rule: review decision 'transplant' -> Transplant",
@@ -1580,6 +1680,11 @@
    "basis": "rule: review decision 'dyslipidaemias' -> Cardiovascular",
    "trials": 8
   },
+  "Chemotherapy-induced Nausea and Vomiting": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'nausea'",
+   "trials": 8
+  },
   "Stage IVA Lung Cancer AJCC v8": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
@@ -1615,6 +1720,16 @@
    "basis": "rule: Oncology term 'hodgkin' (takes precedence)",
    "trials": 7
   },
+  "Hypereosinophilic Syndrome": {
+   "area": "Hematology",
+   "basis": "rule: keyword 'hypereosinophilic'",
+   "trials": 7
+  },
+  "Scleroderma": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'scleroderma'",
+   "trials": 7
+  },
   "Triple Negative Breast Neoplasms": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
@@ -1628,6 +1743,11 @@
   "Invasive Breast Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 7
+  },
+  "Chronic Spontaneous Urticaria": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'urticaria' -> Dermatology",
    "trials": 7
   },
   "Metastases, Neoplasm": {
@@ -1680,6 +1800,16 @@
    "basis": "rule: keyword 'lysosomal'",
    "trials": 7
   },
+  "AL Amyloidosis": {
+   "area": "Hematology",
+   "basis": "rule: keyword 'al amyloidosis'",
+   "trials": 7
+  },
+  "Neuromyelitis Optica": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'neuromyelitis' -> Neurology",
+   "trials": 7
+  },
   "Stomach Neoplasms": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
@@ -1691,8 +1821,8 @@
    "trials": 7
   },
   "Psoriatic Arthritis": {
-   "area": "Dermatology",
-   "basis": "rule: review decision 'psoriatic' -> Dermatology",
+   "area": "Musculoskeletal",
+   "basis": "rule: review decision 'psoriatic' -> Dermatology; 'psoriatic arthritis' -> Musculoskeletal",
    "trials": 7
   },
   "Liver Cancer": {
@@ -1725,6 +1855,11 @@
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
    "trials": 7
   },
+  "Hypertension, Pulmonary": {
+   "area": "Cardiovascular",
+   "basis": "rule: review decision 'hypertension, pulmonary' -> Cardiovascular",
+   "trials": 7
+  },
   "Acne": {
    "area": "Dermatology",
    "basis": "rule: keyword 'acne'",
@@ -1755,9 +1890,14 @@
    "basis": "rule: keyword 'retinal'",
    "trials": 7
   },
+  "Proliferative Diabetic Retinopathy": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic retinopathy' -> Ophthalmology",
+   "trials": 7
+  },
   "Deep Vein Thrombosis": {
    "area": "Hematology",
-   "basis": "rule: review decision 'deep vein thrombosis' -> Hematology",
+   "basis": "rule: review decision 'deep vein thrombosis' -> Hematology; 'thrombosis' -> Hematology",
    "trials": 7
   },
   "Neoplasms, Prostate": {
@@ -1775,9 +1915,19 @@
    "basis": "rule: Infectious disease term 'infection' (takes precedence)",
    "trials": 7
   },
+  "Ascites": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'ascites'",
+   "trials": 7
+  },
   "Neoplasms, Head and Neck": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
+   "trials": 7
+  },
+  "Chickenpox": {
+   "area": "Infectious disease",
+   "basis": "rule: Infectious disease term 'chickenpox' (takes precedence)",
    "trials": 7
   },
   "Esophageal Adenocarcinoma": {
@@ -1788,6 +1938,11 @@
   "Gastroesophageal Reflux Disease": {
    "area": "Gastroenterology",
    "basis": "rule: keyword 'gastroesophageal'",
+   "trials": 6
+  },
+  "Heartburn": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'heartburn'",
    "trials": 6
   },
   "Breast Cancer Metastatic": {
@@ -1805,6 +1960,11 @@
    "basis": "rule: Oncology term 'metastases' (takes precedence)",
    "trials": 6
   },
+  "Diarrhea": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'diarrhea'",
+   "trials": 6
+  },
   "Squamous Cell Carcinoma of Head and Neck": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
@@ -1818,6 +1978,11 @@
   "B-cell Non-Hodgkin Lymphoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
+   "trials": 6
+  },
+  "Borderline Personality Disorder": {
+   "area": "Psychiatry",
+   "basis": "rule: keyword 'personality disorder'",
    "trials": 6
   },
   "Acute Coronary Syndromes": {
@@ -1875,9 +2040,24 @@
    "basis": "rule: Oncology term 'malignancies' (takes precedence)",
    "trials": 6
   },
+  "Insulin Resistance": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'insulin resistance'",
+   "trials": 6
+  },
   "Gastrointestinal Diseases": {
    "area": "Gastroenterology",
    "basis": "rule: keyword 'gastrointestinal'",
+   "trials": 6
+  },
+  "Wilson Disease": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'wilson disease'",
+   "trials": 6
+  },
+  "Atypical Hemolytic Uremic Syndrome": {
+   "area": "Hematology",
+   "basis": "rule: keyword 'hemolytic uremic'",
    "trials": 6
   },
   "Bleeding": {
@@ -1905,6 +2085,21 @@
    "basis": "rule: keyword 'irritable bowel'",
    "trials": 6
   },
+  "Vomiting": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'vomiting'",
+   "trials": 6
+  },
+  "Pulmonary Hypertension": {
+   "area": "Cardiovascular",
+   "basis": "rule: review decision 'pulmonary hypertension' -> Cardiovascular",
+   "trials": 6
+  },
+  "Smoking": {
+   "area": "Psychiatry",
+   "basis": "rule: keyword 'smoking'",
+   "trials": 6
+  },
   "Malignant Solid Tumor": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'malignant' (takes precedence)",
@@ -1917,7 +2112,7 @@
   },
   "Osteoarthritis, Knee": {
    "area": "Musculoskeletal",
-   "basis": "rule: keyword 'osteoarthritis'",
+   "basis": "rule: review decision 'osteoarthritis' -> Musculoskeletal",
    "trials": 6
   },
   "Medullary Thyroid Cancer": {
@@ -1932,7 +2127,7 @@
   },
   "Fatty Liver": {
    "area": "Gastroenterology",
-   "basis": "rule: keyword 'liver'",
+   "basis": "rule: review decision 'fatty liver' -> Gastroenterology",
    "trials": 6
   },
   "Early Breast Cancer": {
@@ -1955,6 +2150,11 @@
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
    "trials": 6
   },
+  "HIV-1": {
+   "area": "Infectious disease",
+   "basis": "rule: Infectious disease term 'hiv-1' (takes precedence)",
+   "trials": 6
+  },
   "Severe Hemophilia A": {
    "area": "Hematology",
    "basis": "rule: keyword 'hemophilia'",
@@ -1965,9 +2165,24 @@
    "basis": "rule: keyword 'autism'",
    "trials": 6
   },
+  "Polypoidal Choroidal Vasculopathy": {
+   "area": "Ophthalmology",
+   "basis": "rule: keyword 'choroidal'",
+   "trials": 6
+  },
   "Age Related Macular Degeneration": {
    "area": "Ophthalmology",
    "basis": "rule: keyword 'macular'",
+   "trials": 6
+  },
+  "Sinusitis": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'sinusitis'",
+   "trials": 6
+  },
+  "Urticaria": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'urticaria' -> Dermatology",
    "trials": 6
   },
   "Chronic Myelomonocytic Leukemia": {
@@ -1977,7 +2192,12 @@
   },
   "Venous Thrombosis": {
    "area": "Hematology",
-   "basis": "rule: review decision 'venous thrombosis' -> Hematology",
+   "basis": "rule: review decision 'venous thrombosis' -> Hematology; 'thrombosis' -> Hematology",
+   "trials": 6
+  },
+  "Chronic Graft Versus Host Disease": {
+   "area": "Transplant",
+   "basis": "rule: review decision 'graft versus host' -> Transplant",
    "trials": 6
   },
   "Pneumococcal Immunization": {
@@ -1988,6 +2208,11 @@
   "Polio": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'polio' (takes precedence)",
+   "trials": 6
+  },
+  "Glycogenosis 2": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'glycogenosis'",
    "trials": 6
   },
   "Overactive Bladder": {
@@ -2035,6 +2260,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 5
   },
+  "Nausea": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'nausea'",
+   "trials": 5
+  },
   "Stage III Lung Cancer AJCC v8": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
@@ -2053,6 +2283,11 @@
   "Recurrent Primary Peritoneal Carcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
+   "trials": 5
+  },
+  "Hyperkalemia": {
+   "area": "Renal",
+   "basis": "rule: keyword 'hyperkalemia'",
    "trials": 5
   },
   "Cancer of the Breast": {
@@ -2140,6 +2375,11 @@
    "basis": "rule: keyword 'bronchitis'",
    "trials": 5
   },
+  "Pulmonary Arterial Hypertension": {
+   "area": "Cardiovascular",
+   "basis": "rule: review decision 'pulmonary arterial hypertension' -> Cardiovascular",
+   "trials": 5
+  },
   "Diffuse Large B-Cell Lymphoma (DLBCL)": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
@@ -2190,6 +2430,11 @@
    "basis": "rule: Oncology term 'metastatic' (takes precedence)",
    "trials": 5
   },
+  "Chronic Idiopathic Urticaria": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'urticaria' -> Dermatology",
+   "trials": 5
+  },
   "Bullous Pemphigoid": {
    "area": "Dermatology",
    "basis": "rule: keyword 'pemphigoid'",
@@ -2225,9 +2470,24 @@
    "basis": "rule: Infectious disease term 'pneumonia' (takes precedence)",
    "trials": 5
   },
+  "Diabetic Neuropathy, Painful": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic neuropathy' -> Neurology",
+   "trials": 5
+  },
+  "Turner Syndrome": {
+   "area": "Endocrine",
+   "basis": "rule: keyword 'turner syndrome'",
+   "trials": 5
+  },
   "Obese": {
    "area": "Metabolic",
    "basis": "rule: review decision 'obese' -> Metabolic",
+   "trials": 5
+  },
+  "Weight Gain": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'weight gain'",
    "trials": 5
   },
   "Carcinoma, Transitional Cell": {
@@ -2238,6 +2498,11 @@
   "Inflammatory Bowel Diseases": {
    "area": "Gastroenterology",
    "basis": "rule: review decision 'inflammatory bowel' -> Gastroenterology",
+   "trials": 5
+  },
+  "Diabetic Peripheral Neuropathic Pain": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic peripheral neuropathic' -> Neurology",
    "trials": 5
   },
   "Pancreatic Neoplasm": {
@@ -2252,7 +2517,7 @@
   },
   "Osteoarthritis Knee Pain": {
    "area": "Musculoskeletal",
-   "basis": "rule: keyword 'osteoarthritis'",
+   "basis": "rule: review decision 'osteoarthritis' -> Musculoskeletal",
    "trials": 5
   },
   "Alopecia Areata": {
@@ -2265,9 +2530,19 @@
    "basis": "rule: keyword 'alzheimers'",
    "trials": 5
   },
+  "Chronic Low-back Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
+   "trials": 5
+  },
   "Recurrent Breast Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 5
+  },
+  "Hypoglycemia": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'hypoglycemia'",
    "trials": 5
   },
   "Essential Thrombocythemia": {
@@ -2288,6 +2563,11 @@
   "Gaucher Disease, Type 1": {
    "area": "Metabolic",
    "basis": "rule: keyword 'gaucher'",
+   "trials": 5
+  },
+  "Post Menopausal Osteoporosis": {
+   "area": "Musculoskeletal",
+   "basis": "rule: review decision 'osteoporosis' -> Musculoskeletal",
    "trials": 5
   },
   "Central Retinal Vein Occlusion": {
@@ -2315,6 +2595,11 @@
    "basis": "rule: Infectious disease term 'pneumonia' (takes precedence)",
    "trials": 5
   },
+  "Choroidal Neovascularization": {
+   "area": "Ophthalmology",
+   "basis": "rule: keyword 'choroidal'",
+   "trials": 5
+  },
   "AIDS": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'aids' (takes precedence)",
@@ -2323,6 +2608,11 @@
   "Bronchial Neoplasms": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
+   "trials": 5
+  },
+  "Thrombosis": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'thrombosis' -> Hematology",
    "trials": 5
   },
   "Interstitial Lung Disease": {
@@ -2340,6 +2630,16 @@
    "basis": "rule: keyword 'end-stage renal'",
    "trials": 5
   },
+  "Microscopic Polyangiitis": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'polyangiitis'",
+   "trials": 5
+  },
+  "ARDS": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'ards'",
+   "trials": 5
+  },
   "Varicella": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'varicella' (takes precedence)",
@@ -2355,9 +2655,19 @@
    "basis": "rule: Infectious disease term 'respiratory syncytial' (takes precedence)",
    "trials": 5
   },
+  "Glycogen Storage Disease Type II (GSD-II)": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'glycogen storage'",
+   "trials": 5
+  },
   "Refractory Multiple Myeloma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'myeloma' (takes precedence)",
+   "trials": 5
+  },
+  "Acid Maltase Deficiency Disease": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'acid maltase'",
    "trials": 5
   },
   "Herpes Zoster Vaccine": {
@@ -2380,6 +2690,11 @@
    "basis": "rule: Infectious disease term 'infections' (takes precedence)",
    "trials": 5
   },
+  "Nausea and Vomiting, Postoperative": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'nausea'",
+   "trials": 5
+  },
   "Thrombocytopaenia": {
    "area": "Hematology",
    "basis": "rule: keyword 'thrombocytopaenia'",
@@ -2388,6 +2703,11 @@
   "Bowel Dysfunction": {
    "area": "Gastroenterology",
    "basis": "rule: keyword 'bowel'",
+   "trials": 5
+  },
+  "Muscular Dystrophies": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'muscular dystrophies' -> Neurology",
    "trials": 5
   },
   "Infections, Respiratory Tract": {
@@ -2423,6 +2743,11 @@
   "Relapsed Refractory Multiple Myeloma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'myeloma' (takes precedence)",
+   "trials": 4
+  },
+  "Inadequate Glycaemic Control": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'glycaemic control'",
    "trials": 4
   },
   "Stage IIIA Lung Cancer AJCC v8": {
@@ -2515,9 +2840,24 @@
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
    "trials": 4
   },
+  "Hypersensitivity": {
+   "area": "Allergy",
+   "basis": "rule: keyword 'hypersensitivity'",
+   "trials": 4
+  },
+  "Immune System Diseases": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'immune system diseases'",
+   "trials": 4
+  },
   "Panic Disorder": {
    "area": "Psychiatry",
    "basis": "rule: keyword 'panic'",
+   "trials": 4
+  },
+  "Hyperkalaemia": {
+   "area": "Renal",
+   "basis": "rule: keyword 'hyperkalaemia'",
    "trials": 4
   },
   "Severe Hypertriglyceridemia": {
@@ -2533,6 +2873,11 @@
   "Substance Abuse": {
    "area": "Psychiatry",
    "basis": "rule: keyword 'substance'",
+   "trials": 4
+  },
+  "Non-alcoholic Steatohepatitis (NASH)": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatohepatitis' -> Gastroenterology",
    "trials": 4
   },
   "Mild Cognitive Impairment": {
@@ -2580,14 +2925,44 @@
    "basis": "rule: keyword 'adhd'",
    "trials": 4
   },
+  "Meningioma": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'meningioma' (takes precedence)",
+   "trials": 4
+  },
   "Gastroesophageal Junction Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 4
   },
+  "Alcoholism": {
+   "area": "Psychiatry",
+   "basis": "rule: keyword 'alcoholism'",
+   "trials": 4
+  },
+  "Hypopituitarism": {
+   "area": "Endocrine",
+   "basis": "rule: keyword 'hypopituitarism'",
+   "trials": 4
+  },
+  "Pleural Effusion": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'pleural effusion'",
+   "trials": 4
+  },
+  "Mental Disorders": {
+   "area": "Psychiatry",
+   "basis": "rule: keyword 'mental disorders'",
+   "trials": 4
+  },
   "Diffuse Large B-Cell Lymphoma, Not Otherwise Specified": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
+   "trials": 4
+  },
+  "Neurofibromatosis 2": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'neurofibromatosis' (takes precedence)",
    "trials": 4
   },
   "Primary Peritoneal Cavity Cancer": {
@@ -2608,6 +2983,11 @@
   "Refractory Diffuse Large B-Cell Lymphoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
+   "trials": 4
+  },
+  "Diabetic Nephropathy": {
+   "area": "Renal",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'nephropathy' -> Renal",
    "trials": 4
   },
   "Depression, Bipolar": {
@@ -2655,6 +3035,11 @@
    "basis": "rule: keyword 'kidney'",
    "trials": 4
   },
+  "Vestibular Schwannoma": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'schwannoma' (takes precedence)",
+   "trials": 4
+  },
   "Adenocarcinoma of the Rectum": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'adenocarcinoma' (takes precedence)",
@@ -2680,14 +3065,24 @@
    "basis": "rule: keyword 'endocrine'",
    "trials": 4
   },
+  "Delayed Graft Function": {
+   "area": "Transplant",
+   "basis": "rule: keyword 'delayed graft function'",
+   "trials": 4
+  },
   "Hypophosphatasia (HPP)": {
    "area": "Metabolic",
    "basis": "rule: keyword 'hypophosphatasia'",
    "trials": 4
   },
+  "Myasthenia Gravis": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'myasthenia' -> Neurology",
+   "trials": 4
+  },
   "Immunoglobulin A Nephropathy": {
    "area": "Renal",
-   "basis": "rule: keyword 'nephropathy'",
+   "basis": "rule: review decision 'nephropathy' -> Renal",
    "trials": 4
   },
   "Acute Lung Injury": {
@@ -2705,9 +3100,19 @@
    "basis": "rule: keyword 'migraine'",
    "trials": 4
   },
+  "Connective Tissue Disease": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'connective tissue disease'",
+   "trials": 4
+  },
   "Fallopian Tube Neoplasms": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
+   "trials": 4
+  },
+  "GBM": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'gbm' (takes precedence)",
    "trials": 4
   },
   "Uterine Neoplasms": {
@@ -2730,9 +3135,14 @@
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
    "trials": 4
   },
+  "Antineoplastic Agents": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'antineoplastic' (takes precedence)",
+   "trials": 4
+  },
   "Knee Osteoarthritis": {
    "area": "Musculoskeletal",
-   "basis": "rule: keyword 'osteoarthritis'",
+   "basis": "rule: review decision 'osteoarthritis' -> Musculoskeletal",
    "trials": 4
   },
   "Rhabdomyosarcoma": {
@@ -2753,6 +3163,11 @@
   "Neoplasms, Lung": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
+   "trials": 4
+  },
+  "Ischemia": {
+   "area": "Cardiovascular",
+   "basis": "rule: keyword 'ischemia'",
    "trials": 4
   },
   "Recurrent Lung Non-Small Cell Carcinoma": {
@@ -2780,6 +3195,11 @@
    "basis": "rule: Oncology term 'melanoma' (takes precedence)",
    "trials": 4
   },
+  "Anorexia Nervosa": {
+   "area": "Psychiatry",
+   "basis": "rule: keyword 'anorexia nervosa'",
+   "trials": 4
+  },
   "Primary Insomnia": {
    "area": "Psychiatry",
    "basis": "rule: keyword 'insomnia'",
@@ -2800,9 +3220,19 @@
    "basis": "rule: keyword 'myelofibrosis'",
    "trials": 4
   },
+  "Common Cold": {
+   "area": "Infectious disease",
+   "basis": "rule: Infectious disease term 'common cold' (takes precedence)",
+   "trials": 4
+  },
   "Leukemia, Myeloid, Acute": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
+   "trials": 4
+  },
+  "Chronic Rhinosinusitis": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'rhinosinusitis'",
    "trials": 4
   },
   "Heart Transplantation": {
@@ -2850,6 +3280,11 @@
    "basis": "rule: keyword 'thrombocytopenic'",
    "trials": 4
   },
+  "Acute Ischemic Stroke": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
+   "trials": 4
+  },
   "Chronic Myelogenous Leukemia": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
@@ -2860,14 +3295,29 @@
    "basis": "rule: keyword 'macular'",
    "trials": 4
   },
+  "Giant Cell Arteritis": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'giant cell arteritis'",
+   "trials": 4
+  },
+  "Thrombotic Thrombocytopenic Purpura": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'thrombotic' -> Hematology",
+   "trials": 4
+  },
   "Glaucoma": {
    "area": "Ophthalmology",
-   "basis": "rule: keyword 'glaucoma'",
+   "basis": "rule: review decision 'glaucoma' -> Ophthalmology",
    "trials": 4
   },
   "Allergy": {
    "area": "Allergy",
    "basis": "rule: keyword 'allergy'",
+   "trials": 4
+  },
+  "Scleroderma, Systemic": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'scleroderma'",
    "trials": 4
   },
   "Acute Respiratory Distress Syndrome (ARDS)": {
@@ -2877,7 +3327,7 @@
   },
   "ARDS (Acute Respiratory Distress Syndrome)": {
    "area": "Respiratory",
-   "basis": "rule: keyword 'respiratory'",
+   "basis": "rule: keyword 'ards'",
    "trials": 4
   },
   "Endometrial Carcinoma": {
@@ -2895,6 +3345,26 @@
    "basis": "rule: Oncology term 'melanoma' (takes precedence)",
    "trials": 4
   },
+  "Graft Vs Host Disease": {
+   "area": "Transplant",
+   "basis": "rule: review decision 'graft vs host' -> Transplant",
+   "trials": 4
+  },
+  "Atrial Flutter": {
+   "area": "Cardiovascular",
+   "basis": "rule: keyword 'atrial flutter'",
+   "trials": 4
+  },
+  "Meningococcemia": {
+   "area": "Infectious disease",
+   "basis": "rule: Infectious disease term 'meningococcemia' (takes precedence)",
+   "trials": 4
+  },
+  "Smallpox": {
+   "area": "Infectious disease",
+   "basis": "rule: Infectious disease term 'smallpox' (takes precedence)",
+   "trials": 4
+  },
   "Healthy Volunteers (Meningococcal Infection)": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'meningococcal' (takes precedence)",
@@ -2908,6 +3378,11 @@
   "Colitis Ulcerative": {
    "area": "Gastroenterology",
    "basis": "rule: keyword 'colitis'",
+   "trials": 4
+  },
+  "Glycogen Storage Disease Type II (GSD II)": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'glycogen storage'",
    "trials": 4
   },
   "Whooping Cough": {
@@ -2925,9 +3400,24 @@
    "basis": "rule: Infectious disease term 'meningitis' (takes precedence)",
    "trials": 4
   },
+  "Cerebrovascular Accident": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'cerebrovascular accident'",
+   "trials": 4
+  },
   "Mucopolysaccharidosis I": {
    "area": "Metabolic",
    "basis": "rule: keyword 'mucopolysaccharidosis'",
+   "trials": 4
+  },
+  "Secondary Hyperparathyroidism": {
+   "area": "Endocrine",
+   "basis": "rule: keyword 'hyperparathyroidism'",
+   "trials": 4
+  },
+  "Sphingomyelin Lipidosis": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'sphingomyelin'",
    "trials": 4
   },
   "Tuberculosis": {
@@ -2935,9 +3425,19 @@
    "basis": "rule: Infectious disease term 'tuberculosis' (takes precedence)",
    "trials": 4
   },
+  "Sleep Disorders": {
+   "area": "Psychiatry",
+   "basis": "rule: keyword 'sleep disorders'",
+   "trials": 4
+  },
   "Onychomycosis": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'onychomycosis' (takes precedence)",
+   "trials": 4
+  },
+  "Ileus": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'ileus'",
    "trials": 4
   },
   "Infections, Streptococcal": {
@@ -2945,9 +3445,19 @@
    "basis": "rule: Infectious disease term 'infections' (takes precedence)",
    "trials": 4
   },
+  "Irritable Colon": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'irritable colon'",
+   "trials": 4
+  },
   "Virus Diseases": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'virus' (takes precedence)",
+   "trials": 4
+  },
+  "Fibrillation, Atrial": {
+   "area": "Cardiovascular",
+   "basis": "rule: keyword 'fibrillation, atrial'",
    "trials": 4
   },
   "Hepatitis A": {
@@ -2955,9 +3465,19 @@
    "basis": "rule: Infectious disease term 'hepatitis a' (takes precedence)",
    "trials": 4
   },
+  "Postoperative Nausea and Vomiting": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'nausea'",
+   "trials": 4
+  },
   "Leukaemia, Myelocytic, Acute": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'leukaemia' (takes precedence)",
+   "trials": 4
+  },
+  "Embryo Transfer": {
+   "area": "Women's health",
+   "basis": "rule: keyword 'embryo transfer'",
    "trials": 4
   },
   "Infections, Human Immunodeficiency Virus and Herpesviridae": {
@@ -3010,6 +3530,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 3
   },
+  "Intracerebral Hemorrhage": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'intracerebral hemorrhage'",
+   "trials": 3
+  },
   "Advanced Malignancies": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'malignancies' (takes precedence)",
@@ -3033,6 +3558,11 @@
   "Severe Asthma": {
    "area": "Respiratory",
    "basis": "rule: review decision 'asthma' -> Respiratory",
+   "trials": 3
+  },
+  "Non-alcoholic Steatohepatitis": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatohepatitis' -> Gastroenterology",
    "trials": 3
   },
   "Advanced Non Small Cell Lung Cancer": {
@@ -3063,6 +3593,11 @@
   "Respiratory Tract Diseases": {
    "area": "Respiratory",
    "basis": "rule: keyword 'respiratory'",
+   "trials": 3
+  },
+  "Hypersensitivity, Immediate": {
+   "area": "Allergy",
+   "basis": "rule: keyword 'hypersensitivity'",
    "trials": 3
   },
   "Acute Myeloid Leukaemia": {
@@ -3112,7 +3647,7 @@
   },
   "Primary Membranous Nephropathy": {
    "area": "Renal",
-   "basis": "rule: keyword 'nephropathy'",
+   "basis": "rule: review decision 'nephropathy' -> Renal",
    "trials": 3
   },
   "Barrett's Esophagus": {
@@ -3123,6 +3658,11 @@
   "Oral Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 3
+  },
+  "Proteinuria": {
+   "area": "Renal",
+   "basis": "rule: keyword 'proteinuria'",
    "trials": 3
   },
   "Biliary Cancer": {
@@ -3195,6 +3735,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 3
   },
+  "Diabetic Kidney Disease": {
+   "area": "Renal",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic kidney disease' -> Renal",
+   "trials": 3
+  },
   "Metastatic Cervical Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'metastatic' (takes precedence)",
@@ -3208,6 +3753,11 @@
   "Recurrent Breast Carcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
+   "trials": 3
+  },
+  "Hidradenitis": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'hidradenitis' -> Dermatology",
    "trials": 3
   },
   "Recurrent Glioblastoma Multiforme": {
@@ -3233,6 +3783,11 @@
   "Hepatic Cirrhosis": {
    "area": "Gastroenterology",
    "basis": "rule: keyword 'hepatic'",
+   "trials": 3
+  },
+  "Nonalcoholic Steatohepatitis": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatohepatitis' -> Gastroenterology",
    "trials": 3
   },
   "Type II Diabetes Mellitus": {
@@ -3425,6 +3980,21 @@
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
    "trials": 3
   },
+  "Graft Versus Host Disease": {
+   "area": "Transplant",
+   "basis": "rule: review decision 'graft versus host' -> Transplant",
+   "trials": 3
+  },
+  "Acute Graft-versus-host Disease": {
+   "area": "Transplant",
+   "basis": "rule: review decision 'graft-versus-host' -> Transplant",
+   "trials": 3
+  },
+  "Thrombotic Microangiopathy": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'thrombotic' -> Hematology",
+   "trials": 3
+  },
   "Hemoglobinuria, Paroxysmal": {
    "area": "Hematology",
    "basis": "rule: keyword 'hemoglobinuria'",
@@ -3438,6 +4008,11 @@
   "Pemphigus": {
    "area": "Dermatology",
    "basis": "rule: keyword 'pemphigus'",
+   "trials": 3
+  },
+  "Warm Autoimmune Hemolytic Anemia": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
    "trials": 3
   },
   "Cardiac Allograft Vasculopathy": {
@@ -3472,7 +4047,7 @@
   },
   "Sickle Cell Anemia": {
    "area": "Hematology",
-   "basis": "rule: keyword 'sickle cell'",
+   "basis": "rule: review decision 'anemia' -> Hematology",
    "trials": 3
   },
   "Acute Leukemia": {
@@ -3515,6 +4090,11 @@
    "basis": "rule: keyword 'atherosclerotic'",
    "trials": 3
   },
+  "Diabetic Neuropathies": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic neuropathies' -> Neurology",
+   "trials": 3
+  },
   "Ulcerative Colitis (UC)": {
    "area": "Gastroenterology",
    "basis": "rule: review decision 'ulcerative colitis' -> Gastroenterology",
@@ -3543,6 +4123,16 @@
   "Healthy Adult Subjects": {
    "area": "No disease (healthy volunteers)",
    "basis": "rule: healthy volunteers",
+   "trials": 3
+  },
+  "Chronic Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
+   "trials": 3
+  },
+  "Low Back Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
    "trials": 3
   },
   "Cutaneous Melanoma": {
@@ -3705,9 +4295,14 @@
    "basis": "rule: Oncology term 'adenocarcinoma' (takes precedence)",
    "trials": 3
   },
+  "Granulomatosis With Polyangiitis": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'polyangiitis'",
+   "trials": 3
+  },
   "Membranous Nephropathy": {
    "area": "Renal",
-   "basis": "rule: keyword 'nephropathy'",
+   "basis": "rule: review decision 'nephropathy' -> Renal",
    "trials": 3
   },
   "Respiratory Failure": {
@@ -3730,6 +4325,11 @@
    "basis": "rule: keyword 'glomerulosclerosis'",
    "trials": 3
   },
+  "Uveitis": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'uveitis' -> Ophthalmology",
+   "trials": 3
+  },
   "Stage III Melanoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'melanoma' (takes precedence)",
@@ -3738,6 +4338,11 @@
   "Renal Transplant Rejection": {
    "area": "Transplant",
    "basis": "rule: review decision 'transplant' -> Transplant",
+   "trials": 3
+  },
+  "Ischemic Stroke": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
    "trials": 3
   },
   "Choroidal Melanoma": {
@@ -3795,6 +4400,11 @@
    "basis": "rule: keyword 'gaucher'",
    "trials": 3
   },
+  "Acquired Thrombotic Thrombocytopenic Purpura": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'thrombotic' -> Hematology",
+   "trials": 3
+  },
   "Pompe Disease (Late-Onset)": {
    "area": "Metabolic",
    "basis": "rule: keyword 'pompe'",
@@ -3813,6 +4423,16 @@
   "Plasma Cell Myeloma Refractory": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'myeloma' (takes precedence)",
+   "trials": 3
+  },
+  "Hurler's Syndrome": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'hurler'",
+   "trials": 3
+  },
+  "Glycogenesis 2 Acid Maltase Deficiency": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'acid maltase'",
    "trials": 3
   },
   "Dengue Virus": {
@@ -3870,6 +4490,11 @@
    "basis": "rule: review decision 'diabetes' -> Metabolic",
    "trials": 3
   },
+  "Metabolic Dysfunction-associated Steatohepatitis": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatohepatitis' -> Gastroenterology",
+   "trials": 3
+  },
   "Papillomavirus Vaccines": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'papillomavirus' (takes precedence)",
@@ -3888,6 +4513,11 @@
   "Malignant Solid Tumors": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'malignant' (takes precedence)",
+   "trials": 2
+  },
+  "Polycystic Ovary Syndrome": {
+   "area": "Women's health",
+   "basis": "rule: review decision 'polycystic ovary' -> Women's health",
    "trials": 2
   },
   "Locally Advanced or Metastatic Non-Small Cell Lung Cancer": {
@@ -4090,6 +4720,11 @@
    "basis": "rule: Oncology term 'malignant' (takes precedence)",
    "trials": 2
   },
+  "Neurofibromatosis 1": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'neurofibromatosis' (takes precedence)",
+   "trials": 2
+  },
   "Metastatic Bladder Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'metastatic' (takes precedence)",
@@ -4130,6 +4765,11 @@
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
    "trials": 2
   },
+  "Non-alcoholic Fatty Liver Disease (NAFLD)": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'fatty liver' -> Gastroenterology",
+   "trials": 2
+  },
   "RSV Infection": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'rsv' (takes precedence)",
@@ -4138,6 +4778,11 @@
   "Solid Malignancies": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'malignancies' (takes precedence)",
+   "trials": 2
+  },
+  "Eosinophilic Granulomatosis With Polyangiitis (EGPA)": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'polyangiitis'",
    "trials": 2
   },
   "Pancreatic Ductal Adenocarcinoma (PDAC)": {
@@ -4310,6 +4955,11 @@
    "basis": "rule: keyword 'ulcer'",
    "trials": 2
   },
+  "Non-cirrhotic Non-alcoholic Steatohepatitis With Fibrosis": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatohepatitis' -> Gastroenterology",
+   "trials": 2
+  },
   "Primary Central Nervous System Lymphoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
@@ -4347,7 +4997,7 @@
   },
   "Nonalcoholic Fatty Liver Disease": {
    "area": "Gastroenterology",
-   "basis": "rule: keyword 'liver'",
+   "basis": "rule: review decision 'fatty liver' -> Gastroenterology",
    "trials": 2
   },
   "Metastatic Non Small Cell Lung Cancer": {
@@ -4490,6 +5140,11 @@
    "basis": "rule: keyword 'ptsd'",
    "trials": 2
   },
+  "Vasomotor Rhinitis": {
+   "area": "Allergy",
+   "basis": "rule: review decision 'vasomotor rhinitis' -> Allergy",
+   "trials": 2
+  },
   "Primary Mediastinal (Thymic) Large B-Cell Lymphoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
@@ -4550,6 +5205,11 @@
    "basis": "rule: review decision 'dyslipidaemia' -> Cardiovascular",
    "trials": 2
   },
+  "Acute Ischaemic Stroke": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
+   "trials": 2
+  },
   "Adenoid Cystic Carcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
@@ -4558,6 +5218,11 @@
   "Mood Disorders": {
    "area": "Psychiatry",
    "basis": "rule: keyword 'mood'",
+   "trials": 2
+  },
+  "Neurofibromatosis Type 1": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'neurofibromatosis' (takes precedence)",
    "trials": 2
   },
   "Diffuse Intrinsic Pontine Glioma": {
@@ -4640,6 +5305,11 @@
    "basis": "rule: keyword 'kidney'",
    "trials": 2
   },
+  "Diabetic Neuropathy": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic neuropathy' -> Neurology",
+   "trials": 2
+  },
   "Morbid Obesity": {
    "area": "Metabolic",
    "basis": "rule: review decision 'obesity' -> Metabolic",
@@ -4663,6 +5333,11 @@
   "Uterine Serous Carcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
+   "trials": 2
+  },
+  "Graft-Versus-Host Disease": {
+   "area": "Transplant",
+   "basis": "rule: review decision 'graft-versus-host' -> Transplant",
    "trials": 2
   },
   "Advanced Renal Cell Carcinoma": {
@@ -4705,6 +5380,11 @@
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
    "trials": 2
   },
+  "Refractory Generalized Myasthenia Gravis": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'myasthenia' -> Neurology",
+   "trials": 2
+  },
   "C3 Glomerulopathy": {
    "area": "Renal",
    "basis": "rule: keyword 'glomerulopathy'",
@@ -4712,7 +5392,12 @@
   },
   "C3 Glomerulonephritis": {
    "area": "Renal",
-   "basis": "rule: keyword 'glomerulonephritis'",
+   "basis": "rule: review decision 'glomerulonephritis' -> Renal",
+   "trials": 2
+  },
+  "Atypical Hemolytic Uremic Syndrome (aHUS)": {
+   "area": "Hematology",
+   "basis": "rule: keyword 'hemolytic uremic'",
    "trials": 2
   },
   "HCV Infection": {
@@ -4733,6 +5418,11 @@
   "Healthy Adult Participants": {
    "area": "No disease (healthy volunteers)",
    "basis": "rule: healthy volunteers",
+   "trials": 2
+  },
+  "Myasthenia Gravis, Generalized": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'myasthenia' -> Neurology",
    "trials": 2
   },
   "CKD": {
@@ -4875,6 +5565,11 @@
    "basis": "rule: review decision 'crohns' -> Gastroenterology",
    "trials": 2
   },
+  "Diabetic Peripheral Neuropathy": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic peripheral neuropathy' -> Neurology",
+   "trials": 2
+  },
   "Diabetes Mellitus, Insulin-Dependent": {
    "area": "Metabolic",
    "basis": "rule: review decision 'diabetes' -> Metabolic",
@@ -4890,6 +5585,11 @@
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
    "trials": 2
   },
+  "Back Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
+   "trials": 2
+  },
   "Short Bowel Syndrome": {
    "area": "Gastroenterology",
    "basis": "rule: keyword 'bowel'",
@@ -4898,6 +5598,11 @@
   "Advanced Non-Small Cell Lung Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 2
+  },
+  "Back Pain Without Radiation": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
    "trials": 2
   },
   "Lymphoma, Mantle-Cell": {
@@ -4913,6 +5618,16 @@
   "Cognitive Impairment": {
    "area": "Neurology",
    "basis": "rule: keyword 'cognitive'",
+   "trials": 2
+  },
+  "Spondyloarthritis": {
+   "area": "Musculoskeletal",
+   "basis": "rule: review decision 'spondyloarthritis' -> Musculoskeletal",
+   "trials": 2
+  },
+  "Axial Spondyloarthritis": {
+   "area": "Musculoskeletal",
+   "basis": "rule: review decision 'spondyloarthritis' -> Musculoskeletal",
    "trials": 2
   },
   "Non Small Cell Lung Cancer Metastatic": {
@@ -4958,6 +5673,11 @@
   "Heart Failure, Diastolic": {
    "area": "Cardiovascular",
    "basis": "rule: keyword 'heart'",
+   "trials": 2
+  },
+  "Acute Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
    "trials": 2
   },
   "Pulmonary Neoplasms": {
@@ -5020,6 +5740,11 @@
    "basis": "rule: keyword 'liver'",
    "trials": 2
   },
+  "Post-Traumatic Headache": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'post-traumatic headache' -> Neurology",
+   "trials": 2
+  },
   "Metastatic Malignant Melanoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'metastatic' (takes precedence)",
@@ -5053,6 +5778,11 @@
   "Digestive System Neoplasm": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasm' (takes precedence)",
+   "trials": 2
+  },
+  "Thyroid Eye Disease": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'thyroid eye disease' -> Ophthalmology",
    "trials": 2
   },
   "Bone Neoplasm": {
@@ -5107,7 +5837,7 @@
   },
   "Glaucoma, Open-angle": {
    "area": "Ophthalmology",
-   "basis": "rule: keyword 'glaucoma'",
+   "basis": "rule: review decision 'glaucoma' -> Ophthalmology",
    "trials": 2
   },
   "Schizophrenia, Schizoaffective Disorder": {
@@ -5153,6 +5883,11 @@
   "Bacterial Infections": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'bacterial' (takes precedence)",
+   "trials": 2
+  },
+  "Neuromyelitis Optica (NMO)": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'neuromyelitis' -> Neurology",
    "trials": 2
   },
   "Hepatitis C Virus": {
@@ -5330,6 +6065,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 2
   },
+  "Intracranial Meningioma": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'meningioma' (takes precedence)",
+   "trials": 2
+  },
   "Lymphoma, Non Hodgkin": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
@@ -5410,6 +6150,11 @@
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
    "trials": 2
   },
+  "Delayed Cerebral Ischemia": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'cerebral ischemia'",
+   "trials": 2
+  },
   "Recurrent Adult Soft Tissue Sarcoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'sarcoma' (takes precedence)",
@@ -5465,14 +6210,29 @@
    "basis": "rule: keyword 'aortic'",
    "trials": 2
   },
+  "Chronic Rhinosinusitis Without Nasal Polyps": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'rhinosinusitis'",
+   "trials": 2
+  },
   "Hormone-refractory Prostate Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 2
   },
+  "Becker Muscular Dystrophy": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'muscular dystrophy' -> Neurology",
+   "trials": 2
+  },
   "Allergic Fungal Rhinosinusitis": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'fungal' (takes precedence)",
+   "trials": 2
+  },
+  "Eosinophilic Esophagitis (EoE)": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'eosinophilic esophagitis' -> Gastroenterology",
    "trials": 2
   },
   "Clostridium Enterocolitis": {
@@ -5512,12 +6272,12 @@
   },
   "Osteoarthritis, Hip": {
    "area": "Musculoskeletal",
-   "basis": "rule: keyword 'osteoarthritis'",
+   "basis": "rule: review decision 'osteoarthritis' -> Musculoskeletal",
    "trials": 2
   },
   "Moderate-to-Severe Atopic Dermatitis": {
    "area": "Dermatology",
-   "basis": "rule: review decision 'atopic dermatitis' -> Dermatology",
+   "basis": "rule: review decision 'atopic dermatitis' -> Dermatology; 'atopic dermatitis' -> Dermatology",
    "trials": 2
   },
   "EGF-R Positive Non-Small Cell Lung Cancer": {
@@ -5533,6 +6293,11 @@
   "Amyotrophic Lateral Sclerosis (Healthy Volunteers)": {
    "area": "Neurology",
    "basis": "rule: keyword 'amyotrophic'",
+   "trials": 2
+  },
+  "Chronic Rhinosinusitis Phenotype With Nasal Polyps (CRSwNP)": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'rhinosinusitis'",
    "trials": 2
   },
   "Haemophilus Infection": {
@@ -5555,9 +6320,14 @@
    "basis": "rule: Infectious disease term 'clostridium' (takes precedence)",
    "trials": 2
   },
+  "Antibiotic-associated Diarrhea": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'diarrhea'",
+   "trials": 2
+  },
   "Atopic Dermatitis (AD)": {
    "area": "Dermatology",
-   "basis": "rule: review decision 'atopic dermatitis' -> Dermatology",
+   "basis": "rule: review decision 'atopic dermatitis' -> Dermatology; 'atopic dermatitis' -> Dermatology",
    "trials": 2
   },
   "Relapse Multiple Myeloma": {
@@ -5590,6 +6360,11 @@
    "basis": "rule: review decision 'diabetes' -> Metabolic",
    "trials": 2
   },
+  "Ankylosing Spondylitis": {
+   "area": "Musculoskeletal",
+   "basis": "rule: review decision 'ankylosing spondylitis' -> Musculoskeletal",
+   "trials": 2
+  },
   "Gaucher's Disease": {
    "area": "Metabolic",
    "basis": "rule: keyword 'gaucher'",
@@ -5617,7 +6392,7 @@
   },
   "Deep Venous Thrombosis": {
    "area": "Hematology",
-   "basis": "rule: review decision 'venous thrombosis' -> Hematology",
+   "basis": "rule: review decision 'venous thrombosis' -> Hematology; 'thrombosis' -> Hematology",
    "trials": 2
   },
   "Idiopathic Thrombocytopenic Purpura": {
@@ -5655,14 +6430,34 @@
    "basis": "rule: keyword 'gaucher'",
    "trials": 2
   },
+  "Maxillary Sinusitis": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'sinusitis'",
+   "trials": 2
+  },
   "Dementia Alzheimer's Type": {
    "area": "Neurology",
    "basis": "rule: keyword 'dementia'",
    "trials": 2
   },
+  "Diffuse Cutaneous Systemic Sclerosis": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'systemic sclerosis'",
+   "trials": 2
+  },
   "Pneumococcal Infections": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'pneumococcal' (takes precedence)",
+   "trials": 2
+  },
+  "Autoimmune Haemolytic Anaemia": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anaemia' -> Hematology",
+   "trials": 2
+  },
+  "Chronic Sinusitis": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'sinusitis'",
    "trials": 2
   },
   "Hormone-Resistant Prostate Cancer": {
@@ -5675,9 +6470,19 @@
    "basis": "rule: keyword 'heart'",
    "trials": 2
   },
+  "Acid Maltase Deficiency": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'acid maltase'",
+   "trials": 2
+  },
   "Locally Advanced Solid Tumor": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'tumor' (takes precedence)",
+   "trials": 2
+  },
+  "Warm Autoimmune Hemolytic Anemia (wAIHA)": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
    "trials": 2
   },
   "Celiac Disease": {
@@ -5730,9 +6535,19 @@
    "basis": "rule: Infectious disease term 'streptococcus' (takes precedence)",
    "trials": 2
   },
+  "Measles-Mumps-Rubella+Chickenpox Vaccine": {
+   "area": "Infectious disease",
+   "basis": "rule: Infectious disease term 'chickenpox' (takes precedence)",
+   "trials": 2
+  },
+  "Eosinophilic Granulomatosis With Polyangiitis": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'polyangiitis'",
+   "trials": 2
+  },
   "HIV-1 Infection": {
    "area": "Infectious disease",
-   "basis": "rule: Infectious disease term 'infection' (takes precedence)",
+   "basis": "rule: Infectious disease term 'hiv-1' (takes precedence)",
    "trials": 2
   },
   "Rotavirus Vaccines": {
@@ -5795,9 +6610,19 @@
    "basis": "rule: Infectious disease term 'malaria' (takes precedence)",
    "trials": 2
   },
+  "Nausea and Vomiting": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'nausea'",
+   "trials": 2
+  },
   "Incontinence, Urinary and Urinary Bladder, Overactive": {
    "area": "Urology",
    "basis": "rule: keyword 'incontinence'",
+   "trials": 2
+  },
+  "Rhinitis, Vasomotor": {
+   "area": "Allergy",
+   "basis": "rule: review decision 'rhinitis, vasomotor' -> Allergy",
    "trials": 2
   },
   "Leukaemia, Lymphocytic, Chronic": {
@@ -5972,7 +6797,7 @@
   },
   "Chemotherapy Induced Anemia": {
    "area": "Hematology",
-   "basis": "rule: keyword 'anemia'",
+   "basis": "rule: review decision 'anemia' -> Hematology",
    "trials": 1
   },
   "Advanced Colorectal Carcinoma": {
@@ -6158,6 +6983,11 @@
   "Ovarian Serous Adenocarcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'adenocarcinoma' (takes precedence)",
+   "trials": 1
+  },
+  "Stroke Prevention in Patients With Atrial Fibrillation": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
    "trials": 1
   },
   "HPV Positive Oropharyngeal Squamous Cell Carcinoma": {
@@ -6355,11 +7185,6 @@
    "basis": "rule: keyword 'lung'",
    "trials": 1
   },
-  "Respiratory Hypersensitivity": {
-   "area": "Respiratory",
-   "basis": "rule: keyword 'respiratory'",
-   "trials": 1
-  },
   "Acute Lymphoblastic Leukaemia": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'leukaemia' (takes precedence)",
@@ -6378,6 +7203,11 @@
   "Recurrent Ovarian Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 1
+  },
+  "Polycystic Ovary Syndrome (PCOS), Female Endocrine Disorder": {
+   "area": "Women's health",
+   "basis": "rule: review decision 'polycystic ovary' -> Women's health",
    "trials": 1
   },
   "Locally Advanced or Metastatic Solid Tumours": {
@@ -6465,6 +7295,11 @@
    "basis": "rule: Oncology term 'osteosarcoma' (takes precedence)",
    "trials": 1
   },
+  "Anemia Associated With Chronic Kidney Disease": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
+   "trials": 1
+  },
   "Gastro-oesophageal Junction Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
@@ -6548,6 +7383,11 @@
   "Peripheral Artery Disease (PAD)": {
    "area": "Cardiovascular",
    "basis": "rule: keyword 'peripheral artery'",
+   "trials": 1
+  },
+  "Hypereosinophilic Syndrome (HES)": {
+   "area": "Hematology",
+   "basis": "rule: keyword 'hypereosinophilic'",
    "trials": 1
   },
   "Mild Alzheimer's Disease": {
@@ -6653,6 +7493,21 @@
   "Advanced ER-Positive HER2-Negative Breast Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 1
+  },
+  "Cerebral Stroke": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
+   "trials": 1
+  },
+  "Stroke, Acute": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
+   "trials": 1
+  },
+  "Cerebrovascular Stroke": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
    "trials": 1
   },
   "COPD Patients": {
@@ -6795,6 +7650,11 @@
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
    "trials": 1
   },
+  "Pulmonary Hypertension (World Health Organization Group 2)": {
+   "area": "Cardiovascular",
+   "basis": "rule: review decision 'pulmonary hypertension' -> Cardiovascular",
+   "trials": 1
+  },
   "Diabetes, Type II": {
    "area": "Metabolic",
    "basis": "rule: review decision 'diabetes' -> Metabolic",
@@ -6885,6 +7745,11 @@
    "basis": "rule: Oncology term 'metastatic' (takes precedence)",
    "trials": 1
   },
+  "Neurofibromatosis Type 1 (NF1)-Related Plexiform Neurofibromas (PNs)": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'neurofibromatosis' (takes precedence)",
+   "trials": 1
+  },
   "Peripheral Pulmonary Lesions (PPLs)": {
    "area": "Respiratory",
    "basis": "rule: keyword 'pulmonary'",
@@ -6928,6 +7793,11 @@
   "Non Small Cell Lung Cancer (Stage III)": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 1
+  },
+  "Steatohepatitis": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatohepatitis' -> Gastroenterology",
    "trials": 1
   },
   "Constipation Drug Induced": {
@@ -7058,6 +7928,11 @@
   "HER2-positive Gastric Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 1
+  },
+  "Diabetic Neuropathy, Painful; Diabetic Neuropathies": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic neuropathy' -> Neurology",
    "trials": 1
   },
   "Triple Negative Breast Cancer (TNBC)": {
@@ -7227,7 +8102,17 @@
   },
   "Fatty Liver, Nonalcoholic": {
    "area": "Gastroenterology",
-   "basis": "rule: keyword 'liver'",
+   "basis": "rule: review decision 'fatty liver' -> Gastroenterology",
+   "trials": 1
+  },
+  "NAFLD": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'nafld' -> Gastroenterology",
+   "trials": 1
+  },
+  "NASH": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'nash' -> Gastroenterology",
    "trials": 1
   },
   "Chronic Obstructive Pulmonary Disease - COPD": {
@@ -7405,6 +8290,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 1
   },
+  "CKD Anemia": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
+   "trials": 1
+  },
   "High Grade Serous Carcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
@@ -7428,6 +8318,11 @@
   "Community Acquired Pneumonia, Severe": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'pneumonia' (takes precedence)",
+   "trials": 1
+  },
+  "Recurrent Moderate-Severe Chronic Graft Versus Host Disease": {
+   "area": "Transplant",
+   "basis": "rule: review decision 'graft versus host' -> Transplant",
    "trials": 1
   },
   "Advanced Kidney Cancer": {
@@ -7745,6 +8640,11 @@
    "basis": "rule: keyword 'gerd'",
    "trials": 1
   },
+  "Anemia Associated With End Stage Renal Disease (ESRD)": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
+   "trials": 1
+  },
   "Neoplasms, Squamous Cell": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
@@ -7785,6 +8685,11 @@
    "basis": "rule: Infectious disease term 'infection' (takes precedence)",
    "trials": 1
   },
+  "Eosinophilic Chronic Rhinosinusitis": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'rhinosinusitis'",
+   "trials": 1
+  },
   "Autosomal Dominant Polycystic Kidney Disease": {
    "area": "Renal",
    "basis": "rule: keyword 'kidney'",
@@ -7797,7 +8702,7 @@
   },
   "Systemic Sclerosis Cutaneous Lupus E Myopathies Systemic Lupus Erythematosus": {
    "area": "Autoimmune/Immunology",
-   "basis": "rule: keyword 'lupus'",
+   "basis": "rule: keyword 'systemic sclerosis'",
    "trials": 1
   },
   "Investigation of Platelet Aggregation in Paediatric Patients With Sickle Cell Disease": {
@@ -7858,6 +8763,11 @@
   "Refractory Primary Peritoneal Carcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
+   "trials": 1
+  },
+  "Anemia in Incident Dialysis Patients": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
    "trials": 1
   },
   "Clear Cell Renal Cell Cancer": {
@@ -8078,6 +8988,11 @@
   "Opioid Use Disorder (OUD)": {
    "area": "Psychiatry",
    "basis": "rule: keyword 'opioid use'",
+   "trials": 1
+  },
+  "Anemia Associated With End Stage Renal Disease": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
    "trials": 1
   },
   "Non-erosive Esophagitis": {
@@ -8315,6 +9230,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 1
   },
+  "CKD Anemia in Stable Dialysis Patients": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
+   "trials": 1
+  },
   "Unresectable Intrahepatic Cholangiocarcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cholangiocarcinoma' (takes precedence)",
@@ -8550,6 +9470,11 @@
    "basis": "rule: keyword 'sjögren'",
    "trials": 1
   },
+  "Neuromyelitis Optica and Neuromyelitis Optica Spectrum Disorders": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'neuromyelitis' -> Neurology",
+   "trials": 1
+  },
   "Aggressive B-cell Lymphomas": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphomas' (takes precedence)",
@@ -8625,6 +9550,16 @@
    "basis": "rule: keyword 'pregnancy'",
    "trials": 1
   },
+  "Relapsed AL Amyloidosis": {
+   "area": "Hematology",
+   "basis": "rule: keyword 'al amyloidosis'",
+   "trials": 1
+  },
+  "Refractory AL Amyloidosis": {
+   "area": "Hematology",
+   "basis": "rule: keyword 'al amyloidosis'",
+   "trials": 1
+  },
   "Coronary Artery Bypass Graft": {
    "area": "Cardiovascular",
    "basis": "rule: keyword 'coronary'",
@@ -8645,9 +9580,19 @@
    "basis": "rule: keyword 'sickle cell'",
    "trials": 1
   },
+  "Ocular Myasthenia Gravis": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'myasthenia' -> Neurology",
+   "trials": 1
+  },
   "Immune Complex Membranoproliferative Glomerulonephritis": {
    "area": "Renal",
-   "basis": "rule: keyword 'glomerulonephritis'",
+   "basis": "rule: review decision 'glomerulonephritis' -> Renal",
+   "trials": 1
+  },
+  "Myasthenia Gravis, Juvenile Form": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'myasthenia' -> Neurology",
    "trials": 1
   },
   "Hyperacute Rejection of Cardiac Transplant": {
@@ -8665,9 +9610,14 @@
    "basis": "rule: keyword 'pemphigoid'",
    "trials": 1
   },
+  "Immunoglobulin A Vasculitis Associated Nephritis": {
+   "area": "Renal",
+   "basis": "rule: review decision 'nephritis' -> Renal",
+   "trials": 1
+  },
   "Henoch-schonlein Purpura Nephritis": {
    "area": "Renal",
-   "basis": "rule: keyword 'nephritis'",
+   "basis": "rule: review decision 'nephritis' -> Renal",
    "trials": 1
   },
   "IgA Vasculitis": {
@@ -8682,7 +9632,7 @@
   },
   "Membranoproliferative Glomerulonephritis": {
    "area": "Renal",
-   "basis": "rule: keyword 'glomerulonephritis'",
+   "basis": "rule: review decision 'glomerulonephritis' -> Renal",
    "trials": 1
   },
   "Mucopolysaccharidosis IIIB": {
@@ -8865,6 +9815,16 @@
    "basis": "rule: review decision 'psoriasis' -> Dermatology",
    "trials": 1
   },
+  "Metabolic Dysfunction-Associated Steatohepatitis (MASH)": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatohepatitis' -> Gastroenterology",
+   "trials": 1
+  },
+  "Metabolic Dysfunction-associated Steatotic Liver Disease (MASLD)": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatotic' -> Gastroenterology",
+   "trials": 1
+  },
   "Attention Deficit Disorder With Hyperactivity": {
    "area": "Psychiatry",
    "basis": "rule: keyword 'attention deficit'",
@@ -8878,6 +9838,11 @@
   "Cancer Pain": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 1
+  },
+  "Recurrent Low Back Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
    "trials": 1
   },
   "Central Centrifugal Cicatricial Alopecia (CCCA)": {
@@ -8918,6 +9883,11 @@
   "Thyroid Gland Medullary Carcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
+   "trials": 1
+  },
+  "Glycemic Control": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'glycemic control'",
    "trials": 1
   },
   "ALS (Amyotrophic Lateral Sclerosis)": {
@@ -9020,6 +9990,11 @@
    "basis": "rule: keyword 'migraine'",
    "trials": 1
   },
+  "Antineoplastic Agents, Hormonal": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'antineoplastic' (takes precedence)",
+   "trials": 1
+  },
   "Relapsed Solid Tumor": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'tumor' (takes precedence)",
@@ -9095,6 +10070,11 @@
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
    "trials": 1
   },
+  "Systemic Juvenile Idiopathic Arthritis": {
+   "area": "Musculoskeletal",
+   "basis": "rule: keyword 'juvenile idiopathic arthritis'",
+   "trials": 1
+  },
   "Cognitive Dysfunction": {
    "area": "Neurology",
    "basis": "rule: keyword 'cognitive'",
@@ -9126,8 +10106,8 @@
    "trials": 1
   },
   "Juvenile Psoriatic Arthritis": {
-   "area": "Dermatology",
-   "basis": "rule: review decision 'psoriatic' -> Dermatology",
+   "area": "Musculoskeletal",
+   "basis": "rule: review decision 'psoriatic' -> Dermatology; 'psoriatic arthritis' -> Musculoskeletal",
    "trials": 1
   },
   "Lung Squamous Cell Carcinoma Stage IV": {
@@ -9138,6 +10118,11 @@
   "Anal Squamous Cell Carcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
+   "trials": 1
+  },
+  "Scleroderma Spectrum of Diseases": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'scleroderma'",
    "trials": 1
   },
   "Heart Diseases": {
@@ -9173,6 +10158,11 @@
   "Hepatocellular Carcinoma Recurrent": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
+   "trials": 1
+  },
+  "Pelvis Pain Chronic": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
    "trials": 1
   },
   "Gastro-esophageal Junction Adenocarcinoma": {
@@ -9270,6 +10260,16 @@
    "basis": "rule: keyword 'migraine'",
    "trials": 1
   },
+  "Chronic Low Back Pain (CLBP)": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
+   "trials": 1
+  },
+  "Diabetic Gastroparesis": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic gastroparesis' -> Gastroenterology",
+   "trials": 1
+  },
   "Medulloblastoma, Childhood": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'medulloblastoma' (takes precedence)",
@@ -9333,6 +10333,11 @@
   "Mucinous Gastrointestinal Adenocarcinoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'adenocarcinoma' (takes precedence)",
+   "trials": 1
+  },
+  "Cardiac Sarcoidosis": {
+   "area": "Cardiovascular",
+   "basis": "rule: review decision 'cardiac sarcoidosis' -> Cardiovascular",
    "trials": 1
   },
   "Psychotic Depression": {
@@ -9498,6 +10503,16 @@
   "Refractory Adult Acute Myeloid Leukemia": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
+   "trials": 1
+  },
+  "Chronic Rhinosinusitis With Nasal Polyps (CRSwNP)": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'rhinosinusitis'",
+   "trials": 1
+  },
+  "Diabetic Neuropathic Pain": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic neuropathic' -> Neurology",
    "trials": 1
   },
   "Advanced Dedifferentiated Liposarcoma": {
@@ -9745,9 +10760,29 @@
    "basis": "rule: keyword 'kidney'",
    "trials": 1
   },
+  "Uveitis, Posterior": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'uveitis' -> Ophthalmology",
+   "trials": 1
+  },
+  "Uveitis, Anterior": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'uveitis' -> Ophthalmology",
+   "trials": 1
+  },
+  "Uveitis, Intermediate": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'uveitis' -> Ophthalmology",
+   "trials": 1
+  },
   "Adult Glioblastoma Multiforme": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'glioblastoma' (takes precedence)",
+   "trials": 1
+  },
+  "Muscular Dystrophy, Duchenne": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'muscular dystrophy' -> Neurology",
    "trials": 1
   },
   "Hormone Receptor Negative Breast Carcinoma": {
@@ -9860,6 +10895,11 @@
    "basis": "rule: review decision 'diabetes' -> Metabolic",
    "trials": 1
   },
+  "Chronic Low Back Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
+   "trials": 1
+  },
   "Breast Neoplasms, Male": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
@@ -9913,6 +10953,11 @@
   "Metastatic Malignant Neoplasm in the Liver": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'metastatic' (takes precedence)",
+   "trials": 1
+  },
+  "Metabolic Dysfunction-Associated Steatotic Liver Disease": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatotic' -> Gastroenterology",
    "trials": 1
   },
   "Cancer of Cervix": {
@@ -10035,6 +11080,11 @@
    "basis": "rule: keyword 'attention deficit'",
    "trials": 1
   },
+  "Muscular Atrophy": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'muscular atrophy'",
+   "trials": 1
+  },
   "Carcinoma of Urinary Tract": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
@@ -10053,6 +11103,11 @@
   "Carcinoma of Renal Pelvis": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
+   "trials": 1
+  },
+  "Atopic Hand and Foot Dermatitis": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'atopic hand and foot dermatitis' -> Dermatology",
    "trials": 1
   },
   "Leukemia, B-cell": {
@@ -10080,9 +11135,19 @@
    "basis": "rule: Oncology term 'melanoma' (takes precedence)",
    "trials": 1
   },
+  "Hypertension, Glaucoma, Open-Angle": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'glaucoma' -> Ophthalmology",
+   "trials": 1
+  },
   "Neoplasms, Myelogenous Leukemia, Acute": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
+   "trials": 1
+  },
+  "Renal Anemia, Chronic": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
    "trials": 1
   },
   "Dry Eye Disease": {
@@ -10102,7 +11167,12 @@
   },
   "Primary IgA Nephropathy": {
    "area": "Renal",
-   "basis": "rule: keyword 'nephropathy'",
+   "basis": "rule: review decision 'nephropathy' -> Renal",
+   "trials": 1
+  },
+  "Metabolic Dysfunction-Associated Steatohepatitis (MASH) / Nonalcoholic Steatohepatitis (NASH) With Compensated Cirrhosis": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatohepatitis' -> Gastroenterology",
    "trials": 1
   },
   "Inflammatory Breast Cancer": {
@@ -10118,6 +11188,11 @@
   "Lymphoma, AIDS Related": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
+   "trials": 1
+  },
+  "Myasthenia Gravis Generalised": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'myasthenia' -> Neurology",
    "trials": 1
   },
   "Active Ulcerative Colitis": {
@@ -10206,8 +11281,8 @@
    "trials": 1
   },
   "Arthritis, Psoriatic": {
-   "area": "Dermatology",
-   "basis": "rule: review decision 'psoriatic' -> Dermatology",
+   "area": "Musculoskeletal",
+   "basis": "rule: review decision 'psoriatic' -> Dermatology; 'arthritis, psoriatic' -> Musculoskeletal",
    "trials": 1
   },
   "Estrogen Receptor-Positive, HER2-Negative Locally Advanced or Metastatic Breast Cancer": {
@@ -10255,6 +11330,21 @@
    "basis": "rule: review decision 'transplant' -> Transplant",
    "trials": 1
   },
+  "Facioscapulohumeral Muscular Dystrophy (FSHD)": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'muscular dystrophy' -> Neurology",
+   "trials": 1
+  },
+  "Chronic Renal Anemia": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
+   "trials": 1
+  },
+  "Pulmonary Sarcoidosis": {
+   "area": "Respiratory",
+   "basis": "rule: review decision 'pulmonary sarcoidosis' -> Respiratory",
+   "trials": 1
+  },
   "RET-fusion Non Small Cell Lung Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
@@ -10295,6 +11385,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 1
   },
+  "Metabolic Dysfunction-Associated Steatotic Liver Disease (MASH) / Nonalcoholic Steatohepatitis (NASH) With Fibrosis": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatotic' -> Gastroenterology",
+   "trials": 1
+  },
   "Cytomegalovirus Infections, Heart Transplantation": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'cytomegalovirus' (takes precedence)",
@@ -10307,7 +11402,7 @@
   },
   "Neisseria Gonorrhoeae Infection": {
    "area": "Infectious disease",
-   "basis": "rule: Infectious disease term 'gonorrhoeae' (takes precedence)",
+   "basis": "rule: Infectious disease term 'neisseria' (takes precedence)",
    "trials": 1
   },
   "Mycoplasma Genitalium Infection": {
@@ -10335,6 +11430,11 @@
    "basis": "rule: Infectious disease term 'infectious' (takes precedence)",
    "trials": 1
   },
+  "Anemia, Kidney Disease, Chronic": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
+   "trials": 1
+  },
   "Human Papilloma Virus (HPV)": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'papilloma' (takes precedence)",
@@ -10343,6 +11443,11 @@
   "Neovascular Age-related Macular Degeneration (nAMD)": {
    "area": "Ophthalmology",
    "basis": "rule: keyword 'macular'",
+   "trials": 1
+  },
+  "Post-Operative Nausea and Vomiting": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'nausea'",
    "trials": 1
   },
   "High Risk Cardiovascular Disease": {
@@ -10358,6 +11463,11 @@
   "Advanced Liver Cancers": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancers' (takes precedence)",
+   "trials": 1
+  },
+  "Neovascularization, Choroidal": {
+   "area": "Ophthalmology",
+   "basis": "rule: keyword 'choroidal'",
    "trials": 1
   },
   "Moderate to Severe Ulcerative Colitis": {
@@ -10410,6 +11520,11 @@
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
    "trials": 1
   },
+  "Ocular Hypertension": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'ocular hypertension' -> Ophthalmology",
+   "trials": 1
+  },
   "Anus Neoplasms": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
@@ -10418,6 +11533,11 @@
   "Locally Advanced Squamous Cell Carcinoma of the Head and Neck (SCCHN)": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
+   "trials": 1
+  },
+  "MASH": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'mash' -> Gastroenterology",
    "trials": 1
   },
   "Pemphigus Vulgaris (PV)": {
@@ -10510,6 +11630,11 @@
    "basis": "rule: Oncology term 'metastatic' (takes precedence)",
    "trials": 1
   },
+  "Muscular Dystrophy (DMD)": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'muscular dystrophy' -> Neurology",
+   "trials": 1
+  },
   "Moderate Hemophilia A": {
    "area": "Hematology",
    "basis": "rule: keyword 'hemophilia'",
@@ -10543,6 +11668,11 @@
   "Peripheral Arterial Disease (PAD)": {
    "area": "Cardiovascular",
    "basis": "rule: keyword 'peripheral arterial'",
+   "trials": 1
+  },
+  "Hemolytic Uremic Syndrome": {
+   "area": "Hematology",
+   "basis": "rule: keyword 'hemolytic uremic'",
    "trials": 1
   },
   "Influenza A Virus Infection": {
@@ -10623,6 +11753,11 @@
   "Autoimmune Chronic Hepatitis": {
    "area": "Autoimmune/Immunology",
    "basis": "rule: keyword 'autoimmune'",
+   "trials": 1
+  },
+  "Immunosuppressant Associated Diarrhea": {
+   "area": "Gastroenterology",
+   "basis": "rule: keyword 'diarrhea'",
    "trials": 1
   },
   "Spinal Muscular Atrophy (SMA)": {
@@ -10730,9 +11865,14 @@
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
    "trials": 1
   },
+  "Diabetic Nephropathies": {
+   "area": "Renal",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'nephropathies' -> Renal",
+   "trials": 1
+  },
   "Glomerulonephritis, IGA": {
    "area": "Renal",
-   "basis": "rule: keyword 'glomerulonephritis'",
+   "basis": "rule: review decision 'glomerulonephritis' -> Renal",
    "trials": 1
   },
   "Relapsed or Refractory Follicular Lymphoma, Relapsed or Refractory Diffuse Large B-Cell Lymphoma": {
@@ -10782,7 +11922,7 @@
   },
   "AIDS-Associated Nephropathy": {
    "area": "Renal",
-   "basis": "rule: keyword 'nephropathy'",
+   "basis": "rule: review decision 'nephropathy' -> Renal",
    "trials": 1
   },
   "Castrate-Resistant Prostate Cancer": {
@@ -10823,6 +11963,11 @@
   "Acute Respiratory Tract Infection": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'infection' (takes precedence)",
+   "trials": 1
+  },
+  "Mental Disorder": {
+   "area": "Psychiatry",
+   "basis": "rule: keyword 'mental disorder'",
    "trials": 1
   },
   "Asymptomatic Shedding Viral": {
@@ -10885,6 +12030,11 @@
    "basis": "rule: review decision 'diabetes' -> Metabolic",
    "trials": 1
   },
+  "Granulomatosis With Polyangiitis (Wegener's Granulomatosis)": {
+   "area": "Autoimmune/Immunology",
+   "basis": "rule: keyword 'polyangiitis'",
+   "trials": 1
+  },
   "Acute Allograft Rejection in Simultaneous Kidney/Pancreas Transplant Recipients": {
    "area": "Transplant",
    "basis": "rule: review decision 'transplant' -> Transplant",
@@ -10893,6 +12043,11 @@
   "Malignancies": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'malignancies' (takes precedence)",
+   "trials": 1
+  },
+  "Graft vs. Host Disease": {
+   "area": "Transplant",
+   "basis": "rule: review decision 'graft vs. host' -> Transplant",
    "trials": 1
   },
   "Food Allergy in Children": {
@@ -10930,11 +12085,6 @@
    "basis": "rule: Oncology term 'gliomas' (takes precedence)",
    "trials": 1
   },
-  "Ocular Graft vs Host Disease": {
-   "area": "Ophthalmology",
-   "basis": "rule: keyword 'ocular'",
-   "trials": 1
-  },
   "Adenocarcinoma, Pancreatic Ductal": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'adenocarcinoma' (takes precedence)",
@@ -10958,6 +12108,11 @@
   "Venous Retinal Branch Occlusion": {
    "area": "Ophthalmology",
    "basis": "rule: keyword 'retinal'",
+   "trials": 1
+  },
+  "Peanut Hypersensitivity": {
+   "area": "Allergy",
+   "basis": "rule: keyword 'hypersensitivity'",
    "trials": 1
   },
   "Giant Cell Glioblastoma": {
@@ -10990,6 +12145,11 @@
    "basis": "rule: Oncology term 'adenocarcinoma' (takes precedence)",
    "trials": 1
   },
+  "Non-Proliferative Diabetic Retinopathy": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic retinopathy' -> Ophthalmology",
+   "trials": 1
+  },
   "AML": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'aml' (takes precedence)",
@@ -11015,6 +12175,11 @@
    "basis": "rule: keyword 'autoimmune'",
    "trials": 1
   },
+  "Acute Ischemic Stroke From Large Vessel Occlusion": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
+   "trials": 1
+  },
   "Central Retinal, Hemi Retinal & Brach Retinal Vein Occlusions": {
    "area": "Ophthalmology",
    "basis": "rule: keyword 'retinal'",
@@ -11035,6 +12200,11 @@
    "basis": "rule: keyword 'macular'",
    "trials": 1
   },
+  "Refractory Myasthenia Gravis": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'myasthenia' -> Neurology",
+   "trials": 1
+  },
   "Malignant Fibrous Histiocytoma (MFH) of Bone": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'malignant' (takes precedence)",
@@ -11053,6 +12223,11 @@
   "Colorectal Cancer Stage IV": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 1
+  },
+  "Ocular Cicatricial Pemphigoid": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'ocular cicatricial pemphigoid' -> Ophthalmology",
    "trials": 1
   },
   "Myelodysplastic Syndromes (MDS)": {
@@ -11100,9 +12275,14 @@
    "basis": "rule: keyword 'nephrotic'",
    "trials": 1
   },
-  "Systemic Sclerosis With Lung Involvement": {
-   "area": "Respiratory",
-   "basis": "rule: keyword 'lung'",
+  "Neurofibromatosis Type 2": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'neurofibromatosis' (takes precedence)",
+   "trials": 1
+  },
+  "Progressive Vestibular Schwannomas": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'schwannomas' (takes precedence)",
    "trials": 1
   },
   "Keratocystic Odontogenic Tumor": {
@@ -11123,6 +12303,11 @@
   "Retinopathy": {
    "area": "Ophthalmology",
    "basis": "rule: keyword 'retinopathy'",
+   "trials": 1
+  },
+  "Choroidal Neovascular Membrane": {
+   "area": "Ophthalmology",
+   "basis": "rule: keyword 'choroidal'",
    "trials": 1
   },
   "Subfoveal Neovascular Age-Related Macular Degeneration": {
@@ -11360,11 +12545,6 @@
    "basis": "rule: Oncology term 'crc' (takes precedence)",
    "trials": 1
   },
-  "Retinal Ischemia": {
-   "area": "Ophthalmology",
-   "basis": "rule: keyword 'retinal'",
-   "trials": 1
-  },
   "Bile Duct Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
@@ -11387,7 +12567,7 @@
   },
   "Fibrillary Glomerulonephritis": {
    "area": "Renal",
-   "basis": "rule: keyword 'glomerulonephritis'",
+   "basis": "rule: review decision 'glomerulonephritis' -> Renal",
    "trials": 1
   },
   "Renal Cell Cancer": {
@@ -11442,7 +12622,7 @@
   },
   "Acute Interstitial Nephritis": {
    "area": "Renal",
-   "basis": "rule: keyword 'nephritis'",
+   "basis": "rule: review decision 'nephritis' -> Renal",
    "trials": 1
   },
   "Multiple Sclerosis, Relapsing": {
@@ -11665,6 +12845,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 1
   },
+  "Acute Ischemic Stroke Patients Receiving Reperfusion Therapy": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
+   "trials": 1
+  },
   "Papillary Serous Mullerian Tumor": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'tumor' (takes precedence)",
@@ -11703,6 +12888,11 @@
   "Relapsed/Refractory Mantle Cell Lymphoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
+   "trials": 1
+  },
+  "Food Hypersensitivity": {
+   "area": "Allergy",
+   "basis": "rule: keyword 'hypersensitivity'",
    "trials": 1
   },
   "Chronic Idiopathic Pruritus": {
@@ -12060,6 +13250,11 @@
    "basis": "rule: Oncology term 'neoplasm' (takes precedence)",
    "trials": 1
   },
+  "Recurrent Meningioma": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'meningioma' (takes precedence)",
+   "trials": 1
+  },
   "Carcinoma of the Breast": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
@@ -12087,7 +13282,7 @@
   },
   "IgA Nephropathy": {
    "area": "Renal",
-   "basis": "rule: keyword 'nephropathy'",
+   "basis": "rule: review decision 'nephropathy' -> Renal",
    "trials": 1
   },
   "Refractory B-cell Acute Lymphoblastic Leukemia": {
@@ -12188,6 +13383,21 @@
   "Glioblastoma, Glioma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'glioblastoma' (takes precedence)",
+   "trials": 1
+  },
+  "Post Thrombotic Syndrome": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'thrombotic' -> Hematology",
+   "trials": 1
+  },
+  "Chronic Urticaria": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'urticaria' -> Dermatology",
+   "trials": 1
+  },
+  "Proliferative Diabetic Retinopathy (PDR)": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'diabetic retinopathy' -> Ophthalmology",
    "trials": 1
   },
   "Cancer of the Blood and Bone Marrow": {
@@ -12348,6 +13558,11 @@
   "Adult Brain Tumor": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'tumor' (takes precedence)",
+   "trials": 1
+  },
+  "Acute Stroke": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'stroke' -> Neurology",
    "trials": 1
   },
   "Aggressive Lymphoma": {
@@ -12518,6 +13733,11 @@
   "Non-Squamous Non-Small Cell Lung Cancer, Solid Cancers": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
+   "trials": 1
+  },
+  "Neuropathic Diabetic Foot Ulcers": {
+   "area": "Neurology",
+   "basis": "rule: review decision 'diabetic' -> Metabolic; 'neuropathic diabetic' -> Neurology",
    "trials": 1
   },
   "Adult Brain Tumors": {
@@ -12765,6 +13985,11 @@
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
    "trials": 1
   },
+  "Graft vs. Host Disease (GvHD)": {
+   "area": "Transplant",
+   "basis": "rule: review decision 'graft vs. host' -> Transplant",
+   "trials": 1
+  },
   "Orthomyxovirus Infection": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'infection' (takes precedence)",
@@ -12827,12 +14052,12 @@
   },
   "Atopic Dermatitis Eczema": {
    "area": "Dermatology",
-   "basis": "rule: review decision 'atopic dermatitis' -> Dermatology",
+   "basis": "rule: review decision 'atopic dermatitis' -> Dermatology; 'atopic dermatitis' -> Dermatology",
    "trials": 1
   },
   "Atopic Dermatitis and Related Conditions": {
    "area": "Dermatology",
-   "basis": "rule: review decision 'atopic dermatitis' -> Dermatology",
+   "basis": "rule: review decision 'atopic dermatitis' -> Dermatology; 'atopic dermatitis' -> Dermatology",
    "trials": 1
   },
   "Atrial Fibrillation Recurrent": {
@@ -12840,9 +14065,14 @@
    "basis": "rule: keyword 'atrial fibrillation'",
    "trials": 1
   },
+  "Ischemia Reperfusion Injury": {
+   "area": "Cardiovascular",
+   "basis": "rule: keyword 'ischemia'",
+   "trials": 1
+  },
   "Carpometacarpal Osteoarthritis": {
    "area": "Musculoskeletal",
-   "basis": "rule: keyword 'osteoarthritis'",
+   "basis": "rule: review decision 'osteoarthritis' -> Musculoskeletal",
    "trials": 1
   },
   "Homozygous Familial Hypercholesterolemia": {
@@ -12900,6 +14130,11 @@
    "basis": "rule: keyword 'kidney'",
    "trials": 1
   },
+  "Atopic Eczema": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'atopic eczema' -> Dermatology",
+   "trials": 1
+  },
   "RSV Immunization": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'rsv' (takes precedence)",
@@ -12937,7 +14172,7 @@
   },
   "Severe Aplastic Anemia": {
    "area": "Hematology",
-   "basis": "rule: keyword 'anemia'",
+   "basis": "rule: review decision 'anemia' -> Hematology",
    "trials": 1
   },
   "Locally Advanced/Metastatic or Recurrent Ovarian Cancer, Fallopian Tube Cancer,": {
@@ -12953,6 +14188,11 @@
   "Locally Advanced/Metastatic Her2 Non Overexpressing Breast Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'metastatic' (takes precedence)",
+   "trials": 1
+  },
+  "Acid Maltase Deficiency (AMD)": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'acid maltase'",
    "trials": 1
   },
   "Leukemia, Lymphoblastic, Acute, Pediatric": {
@@ -12995,6 +14235,11 @@
    "basis": "rule: Oncology term 'neoplasia' (takes precedence)",
    "trials": 1
   },
+  "Hyperparathyroidism": {
+   "area": "Endocrine",
+   "basis": "rule: keyword 'hyperparathyroidism'",
+   "trials": 1
+  },
   "Diabetes or With New Hyperglycemia": {
    "area": "Metabolic",
    "basis": "rule: review decision 'diabetes' -> Metabolic",
@@ -13035,6 +14280,11 @@
    "basis": "rule: keyword 'kidney'",
    "trials": 1
   },
+  "Open Angle Glaucoma -Ocular Hypertension": {
+   "area": "Ophthalmology",
+   "basis": "rule: review decision 'glaucoma' -> Ophthalmology",
+   "trials": 1
+  },
   "Secondary Acute Myeloid Leukemia (AML)": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
@@ -13042,7 +14292,7 @@
   },
   "Glomerulonephritis Minimal Lesion": {
    "area": "Renal",
-   "basis": "rule: keyword 'glomerulonephritis'",
+   "basis": "rule: review decision 'glomerulonephritis' -> Renal",
    "trials": 1
   },
   "Neurogenic Bladder": {
@@ -13062,7 +14312,7 @@
   },
   "Aplastic Anemia": {
    "area": "Hematology",
-   "basis": "rule: keyword 'anemia'",
+   "basis": "rule: review decision 'anemia' -> Hematology",
    "trials": 1
   },
   "Severe Peripheral Artery Occlusive Disease": {
@@ -13088,6 +14338,11 @@
   "T-lymphoblastic Lymphoma/Leukaemia": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
+   "trials": 1
+  },
+  "Hyperparathyroidism, Secondary": {
+   "area": "Endocrine",
+   "basis": "rule: keyword 'hyperparathyroidism'",
    "trials": 1
   },
   "Herpes Simplex Virus 2": {
@@ -13255,6 +14510,11 @@
    "basis": "rule: Infectious disease term 'meningococcal' (takes precedence)",
    "trials": 1
   },
+  "Chronic Inducible Urticaria": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'urticaria' -> Dermatology",
+   "trials": 1
+  },
   "Diabetes Mellitus Type 2 - Insulin-Treated": {
    "area": "Metabolic",
    "basis": "rule: review decision 'diabetes' -> Metabolic",
@@ -13308,6 +14568,11 @@
   "Metastatic Transitional Cell Cancer of the Urothelial Tract": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'metastatic' (takes precedence)",
+   "trials": 1
+  },
+  "Glycogen Storage Disease Type II-Pompe's Disease": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'glycogen storage'",
    "trials": 1
   },
   "Glioblastoma With Primitive Neuronal Component": {
@@ -13390,6 +14655,11 @@
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
    "trials": 1
   },
+  "Chronic Graft-vs.-Host Disease": {
+   "area": "Transplant",
+   "basis": "rule: review decision 'graft-vs.-host' -> Transplant",
+   "trials": 1
+  },
   "Hematological Malignancy": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'malignancy' (takes precedence)",
@@ -13442,7 +14712,7 @@
   },
   "Osteoarthritis of the Knee": {
    "area": "Musculoskeletal",
-   "basis": "rule: keyword 'osteoarthritis'",
+   "basis": "rule: review decision 'osteoarthritis' -> Musculoskeletal",
    "trials": 1
   },
   "Healthy Adult": {
@@ -13455,6 +14725,16 @@
    "basis": "rule: keyword 'atopic'",
    "trials": 1
   },
+  "Eczema, Atopic": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'eczema, atopic' -> Dermatology",
+   "trials": 1
+  },
+  "Cold Urticaria": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'urticaria' -> Dermatology",
+   "trials": 1
+  },
   "Non Hodgkin's Lymphoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'hodgkin' (takes precedence)",
@@ -13462,7 +14742,7 @@
   },
   "Glycogen Storage Disease Type II;Pompe's Disease": {
    "area": "Metabolic",
-   "basis": "rule: keyword 'pompe'",
+   "basis": "rule: keyword 'glycogen storage'",
    "trials": 1
   },
   "Gaucher Disease Type I": {
@@ -13590,6 +14870,11 @@
    "basis": "rule: keyword 'pompe'",
    "trials": 1
   },
+  "Glycogen Storage Disease Type II GSD II": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'glycogen storage'",
+   "trials": 1
+  },
   "High Grade Glioma: Glioblastoma (GBM)": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'glioma' (takes precedence)",
@@ -13642,7 +14927,7 @@
   },
   "Glycogen Storage Disease Type II Pompe Disease": {
    "area": "Metabolic",
-   "basis": "rule: keyword 'pompe'",
+   "basis": "rule: keyword 'glycogen storage'",
    "trials": 1
   },
   "Ovarian Cancer Recurrent": {
@@ -13683,6 +14968,11 @@
   "Dengue Diseases": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'dengue' (takes precedence)",
+   "trials": 1
+  },
+  "Hurlers Syndrome": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'hurlers'",
    "trials": 1
   },
   "Non Squamous Cell Lung Cancer": {
@@ -13798,6 +15088,11 @@
   "Psychophysiologic Insomnia": {
    "area": "Psychiatry",
    "basis": "rule: keyword 'insomnia'",
+   "trials": 1
+  },
+  "Inpatient Hyperglycemia": {
+   "area": "Metabolic",
+   "basis": "rule: keyword 'hyperglycemia'",
    "trials": 1
   },
   "Fabry's Disease": {
@@ -13957,7 +15252,7 @@
   },
   "Osteoarthritis of Shoulder": {
    "area": "Musculoskeletal",
-   "basis": "rule: keyword 'osteoarthritis'",
+   "basis": "rule: review decision 'osteoarthritis' -> Musculoskeletal",
    "trials": 1
   },
   "Carcinoma, Squamous": {
@@ -13975,6 +15270,11 @@
    "basis": "rule: keyword 'actinic'",
    "trials": 1
   },
+  "Thermal Injury Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
+   "trials": 1
+  },
   "Cancer of the Head and Neck": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
@@ -13983,6 +15283,11 @@
   "Invasive Meningococcal Disease": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'meningococcal' (takes precedence)",
+   "trials": 1
+  },
+  "Sleep Disorder": {
+   "area": "Psychiatry",
+   "basis": "rule: keyword 'sleep disorder'",
    "trials": 1
   },
   "Rhinitis Seasonal": {
@@ -14045,6 +15350,16 @@
    "basis": "rule: keyword 'bladder'",
    "trials": 1
   },
+  "Portal Vein Thrombosis": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'thrombosis' -> Hematology",
+   "trials": 1
+  },
+  "Splenic Vein Thrombosis": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'thrombosis' -> Hematology",
+   "trials": 1
+  },
   "Breakthrough Cancer Pain": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
@@ -14093,6 +15408,11 @@
   "Rabies Virus": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'rabies' (takes precedence)",
+   "trials": 1
+  },
+  "Moderate to Severe Atopic Hand and Foot Dermatitis": {
+   "area": "Dermatology",
+   "basis": "rule: review decision 'atopic hand and foot dermatitis' -> Dermatology",
    "trials": 1
   },
   "Congenital Heart Defects": {
@@ -14240,6 +15560,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 1
   },
+  "Joint Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
+   "trials": 1
+  },
   "B Cell Chronic Lymphocytic Leukemia": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'leukemia' (takes precedence)",
@@ -14362,7 +15687,7 @@
   },
   "Thrombosis, Venous": {
    "area": "Hematology",
-   "basis": "rule: review decision 'thrombosis, venous' -> Hematology",
+   "basis": "rule: review decision 'thrombosis, venous' -> Hematology; 'thrombosis' -> Hematology",
    "trials": 1
   },
   "Adult Acute Basophilic Leukemia": {
@@ -14467,7 +15792,7 @@
   },
   "Anaemia, Sickle Cell": {
    "area": "Hematology",
-   "basis": "rule: keyword 'anaemia'",
+   "basis": "rule: review decision 'anaemia' -> Hematology",
    "trials": 1
   },
   "Myelofibrosis; Primary Myelofibrosis; Post-polycythemia Vera Myelofibrosis; Post-essential Thrombocythemia Myelofibrosis": {
@@ -14505,6 +15830,11 @@
    "basis": "rule: keyword 'dry eye'",
    "trials": 1
   },
+  "Sinusitis, Acute": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'sinusitis'",
+   "trials": 1
+  },
   "Neonatal Staphylococcal Sepsis": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'staphylococcal' (takes precedence)",
@@ -14518,11 +15848,6 @@
   "B-Cell Non-Hodgkin's Lymphoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
-   "trials": 1
-  },
-  "Systemic Sclerosis Associated Interstitial Lung Disease": {
-   "area": "Respiratory",
-   "basis": "rule: keyword 'lung'",
    "trials": 1
   },
   "Lupus Erythematosus": {
@@ -14785,6 +16110,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 1
   },
+  "Smoking Dependence": {
+   "area": "Psychiatry",
+   "basis": "rule: keyword 'smoking'",
+   "trials": 1
+  },
   "Lymphoma, Large-Cell, Diffuse": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
@@ -14860,6 +16190,16 @@
    "basis": "rule: Oncology term 'carcinoma' (takes precedence)",
    "trials": 1
   },
+  "Nasal Congestion Associated With the Common Cold": {
+   "area": "Infectious disease",
+   "basis": "rule: Infectious disease term 'common cold' (takes precedence)",
+   "trials": 1
+  },
+  "Premature Labor": {
+   "area": "Women's health",
+   "basis": "rule: keyword 'premature labor'",
+   "trials": 1
+  },
   "Transplantation, Stem Cell": {
    "area": "Transplant",
    "basis": "rule: review decision 'transplantation' -> Transplant",
@@ -14893,6 +16233,11 @@
   "HCV": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'hcv' (takes precedence)",
+   "trials": 1
+  },
+  "NASH - Nonalcoholic Steatohepatitis": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'nash' -> Gastroenterology",
    "trials": 1
   },
   "HBV": {
@@ -15060,6 +16405,11 @@
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
    "trials": 1
   },
+  "Nonalcoholic Steatohepatitis (NASH)": {
+   "area": "Gastroenterology",
+   "basis": "rule: review decision 'steatohepatitis' -> Gastroenterology",
+   "trials": 1
+  },
   "Haemophilus Influenzae": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'haemophilus' (takes precedence)",
@@ -15147,7 +16497,7 @@
   },
   "Glomerulonephritis, Membranous": {
    "area": "Renal",
-   "basis": "rule: keyword 'glomerulonephritis'",
+   "basis": "rule: review decision 'glomerulonephritis' -> Renal",
    "trials": 1
   },
   "Recurrent Bladder Cancer": {
@@ -15178,6 +16528,11 @@
   "Solid Neoplasm": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasm' (takes precedence)",
+   "trials": 1
+  },
+  "Chronic Rhinosinusitis (Diagnosis)": {
+   "area": "Respiratory",
+   "basis": "rule: keyword 'rhinosinusitis'",
    "trials": 1
   },
   "Cancer Cachexia": {
@@ -15323,6 +16678,11 @@
   "Methicillin-resistant Staphylococcus Aureus": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'staphylococcus' (takes precedence)",
+   "trials": 1
+  },
+  "Upper Back Pain": {
+   "area": "Neurology",
+   "basis": "rule: keyword 'pain'",
    "trials": 1
   },
   "Abdominal Obesity": {
@@ -15485,6 +16845,11 @@
    "basis": "rule: Infectious disease term 'hepatitis b' (takes precedence)",
    "trials": 1
   },
+  "Renal Anemia": {
+   "area": "Hematology",
+   "basis": "rule: review decision 'anemia' -> Hematology",
+   "trials": 1
+  },
   "Migraine, Without Aura": {
    "area": "Neurology",
    "basis": "rule: keyword 'migraine'",
@@ -15540,6 +16905,11 @@
    "basis": "rule: Infectious disease term 'infection' (takes precedence)",
    "trials": 1
   },
+  "Acute Pyelonephritis": {
+   "area": "Renal",
+   "basis": "rule: review decision 'pyelonephritis' -> Renal",
+   "trials": 1
+  },
   "Streptococcus Agalactiae": {
    "area": "Infectious disease",
    "basis": "rule: Infectious disease term 'streptococcus' (takes precedence)",
@@ -15558,6 +16928,11 @@
   "Lymphoma, Large-Cell, Follicular": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
+   "trials": 1
+  },
+  "Allergic Conjunctivitis to Tree Pollen or Grass Pollen": {
+   "area": "Allergy",
+   "basis": "rule: review decision 'allergic conjunctivitis' -> Allergy",
    "trials": 1
   },
   "Varicella (Chickenpox)": {
@@ -15858,6 +17233,11 @@
   "Ig-E Mediated Food Allergy": {
    "area": "Allergy",
    "basis": "rule: keyword 'allergy'",
+   "trials": 1
+  },
+  "Pulmonary Arterial Hypertension (PAH)": {
+   "area": "Cardiovascular",
+   "basis": "rule: review decision 'pulmonary arterial hypertension' -> Cardiovascular",
    "trials": 1
   }
  }

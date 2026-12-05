@@ -69,6 +69,9 @@ python -m pipeline.weighting                       # risk-weighted pipeline per 
 
 - `curation/sponsors.json`: hand-curated map of parent company → exact
   sponsor-name strings (subsidiaries, acquired companies, historical names).
+- `output/assets.json` and `output/asset_areas.json` are committed so the
+  dashboard's Pipeline page works without the trial cache; rerun
+  `pipeline.assets` and `pipeline.conditions` and commit them to update.
 - `cache/trials/`: raw API responses, unmodified, keyed by company,
   sponsor string and fetch date (git-ignored; about 250 MB for five companies).
 - `python -m pipeline.assets` groups trials into assets (one asset = one drug)

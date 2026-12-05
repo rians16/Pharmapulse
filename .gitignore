@@ -15,5 +15,9 @@ Figure_*.png
 # Raw ClinicalTrials.gov responses (large; regenerate with python -m pipeline.fetch)
 cache/
 
-# Derived pipeline outputs (regenerate with python -m pipeline.assets)
-output/
+# Derived pipeline outputs (regenerate with python -m pipeline.assets).
+# The two files the dashboard's Pipeline page reads are committed, so the page
+# works on a fresh clone without the 250 MB trial cache.
+output/*
+!output/assets.json
+!output/asset_areas.json

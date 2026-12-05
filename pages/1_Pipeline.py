@@ -41,8 +41,9 @@ st.caption(
 missing = [p.name for p in (ASSETS_PATH, ASSET_AREAS_PATH) if not p.exists()]
 if missing:
     st.error(
-        f"Pipeline outputs not found ({', '.join(missing)}). From the repository root run "
-        "`python -m pipeline.fetch`, `python -m pipeline.assets` and `python -m pipeline.conditions`."
+        f"Pipeline outputs not found ({', '.join(missing)}). They are committed under output/; "
+        "run `git pull` to get them, or rebuild from the root with `python -m pipeline.fetch`, "
+        "`python -m pipeline.assets` and `python -m pipeline.conditions`."
     )
     st.stop()
 

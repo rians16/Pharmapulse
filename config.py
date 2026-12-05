@@ -31,3 +31,22 @@ SCORE_WEIGHTS = {
     "Dividend Score": 0.15,        # dividend yield, higher is better (dividends count here only)
     "P/E Score": 0.15,             # trailing P/E, lower is better
 }
+
+# --------------------------------------------------
+# Clinical pipeline (ClinicalTrials.gov API v2)
+# --------------------------------------------------
+# Spec: https://clinicaltrials.gov/api/oas/v2 (linked from
+# https://clinicaltrials.gov/data-api/api). No API key is needed.
+
+CTGOV_API_BASE = "https://clinicaltrials.gov/api/v2"
+
+# Pause between every API request, including successive pages.
+CTGOV_REQUEST_DELAY_SECONDS = 0.5
+
+# Studies per page; the API coerces anything above 1000 down to 1000.
+CTGOV_PAGE_SIZE = 1000
+
+# Retries for transient failures (429 / 5xx / network errors).
+CTGOV_RETRIES = 4
+
+CTGOV_TIMEOUT_SECONDS = 60

@@ -63,6 +63,7 @@ python -m pipeline.discover_sponsors "Eli Lilly"   # list sponsor-name strings +
 python -m pipeline.fetch                           # fetch/cache trials for curation/sponsors.json
 python -m pipeline.fetch --refresh                 # ignore the cache and re-fetch
 python -m pipeline.assets                          # trials -> assets + review queue
+python -m pipeline.conditions                      # condition strings -> therapeutic areas
 ```
 
 - `curation/sponsors.json`: hand-curated map of parent company → exact
@@ -76,6 +77,15 @@ python -m pipeline.assets                          # trials -> assets + review q
   `sponsors.json`), an alias (`curation/drug_aliases.json`) or your
   approval (`curation/owned_drugs.json`). Combination names are never
   split automatically; mixed-phase trials count at the lower phase.
+- `python -m pipeline.conditions` maps the condition strings found in the
+  cache to therapeutic areas (`curation/conditions.json`, most frequent
+  first) using keyword rules in `pipeline/conditions.py`. Cancer terms win
+  over organ terms, then infection terms. Diseases that sit on an area
+  boundary (diabetes, asthma, rheumatoid arthritis, psoriasis, MS, IBD...)
+  and anything no rule matches are left unmapped and listed in
+  `curation/unmapped_conditions.csv`. Entries you edit with a basis other
+  than `rule: ...` survive regeneration. The Vaccines area cannot be read
+  from condition text.
 - Scope: interventional trials with at least one site in the countries in
   `config.CTGOV_LOCATION_COUNTRIES` (US, Canada, Mexico), where a curated
   sponsor string is the lead sponsor or a collaborator. Each trial records

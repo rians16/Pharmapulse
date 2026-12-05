@@ -272,6 +272,11 @@ class Group:
         self.code_evidence.update(codes)
 
 
+def _top(counter, n):
+    """Counter.most_common with ties broken alphabetically (stable output)."""
+    return sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[:n]
+
+
 def trial_summary(nct, record):
     p = record["study"]["protocolSection"]
     status = p.get("statusModule", {})
@@ -360,7 +365,7 @@ def build_company(company, trials, aliases, owned, prefixes, pending):
         if decisions["not_owned"] & {g.key, *map(normalize_name, g.raw_names)}:
             return None, "not_owned"
         if g.code_evidence:
-            code, n = g.code_evidence.most_common(1)[0]
+            code, n = _top(g.code_evidence, 1)[0]
             return f"code {code.upper()} ({n} mention{'s' if n > 1 else ''})", "owned"
         if decisions["owned"] & {g.key, *map(normalize_name, names_of(g))}:
             return "owned_drugs.json", "owned"
@@ -372,7 +377,7 @@ def build_company(company, trials, aliases, owned, prefixes, pending):
         if status == "owned":
             assets[key] = asset_record(company, g, preferred.get(key), ev)
         elif status == "unowned":
-            pend = pending_re.search(" ".join(names_of(g))) if pending_re else None
+            pend = pending_re.search(" ".join(sorted(names_of(g)))) if pending_re else None
             queue.append(queue_row(company, g, "no ownership evidence",
                                    f"pending code prefix: {pend.group(0)}" if pend else ""))
 
@@ -380,7 +385,7 @@ def build_company(company, trials, aliases, owned, prefixes, pending):
         if decisions["not_owned"] & {key}:
             continue
         queue.append(queue_row(company, g, "combination or several drugs in one name",
-                               f"carries company code {g.code_evidence.most_common(1)[0][0].upper()}"
+                               f"carries company code {_top(g.code_evidence, 1)[0][0].upper()}"
                                if g.code_evidence else ""))
 
     # Ownership resting on a single otherNames mention: excluded, listed.
@@ -406,7 +411,7 @@ def build_company(company, trials, aliases, owned, prefixes, pending):
     for key in sorted(links, key=lambda k: (-assets[k]["trial_count"], k)):
         if assets[key]["status"] != "counted":
             continue
-        partner = next((k for k in links[key] if k in kept), None)
+        partner = next((k for k in sorted(links[key], key=lambda k: (-assets[k]["trial_count"], k)) if k in kept), None)
         if partner is None:
             kept.add(key)
             continue
@@ -460,10 +465,10 @@ def queue_row(company, g, reason, note):
     return {
         "company": company,
         "normalized_name": g.key,
-        "example_raw_names": " | ".join(n for n, _ in g.raw_names.most_common(3)),
+        "example_raw_names": " | ".join(n for n, _ in _top(g.raw_names, 3)),
         "trial_count": len(g.trials),
         "trials_as_lead": sum(1 for t in trials if t["role"] == "lead"),
-        "sponsors": " | ".join(s for s, _ in g.sponsors.most_common(3)),
+        "sponsors": " | ".join(s for s, _ in _top(g.sponsors, 3)),
         "reason": reason,
         "note": note,
     }

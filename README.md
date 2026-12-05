@@ -52,6 +52,27 @@ to see metric cards, a comparison table, an interactive performance chart and
 the PharmaPulse Score rankings. Data is cached for an hour. **Refresh data**
 re-fetches it straight away, for example after a Yahoo rate limit.
 
+## Clinical pipeline data (in progress)
+
+A second layer pairs each company with its clinical pipeline from the
+[ClinicalTrials.gov API v2](https://clinicaltrials.gov/data-api/api) (no key needed).
+Run from the repository root:
+
+```bash
+python -m pipeline.discover_sponsors "Eli Lilly"   # list sponsor-name strings + trial counts
+python -m pipeline.fetch                           # fetch/cache trials for curation/sponsors.json
+python -m pipeline.fetch --refresh                 # ignore the cache and re-fetch
+```
+
+- `curation/sponsors.json`: hand-curated map of parent company → exact
+  sponsor-name strings (subsidiaries, acquired companies, historical names).
+- `cache/trials/`: raw API responses, unmodified, keyed by company,
+  sponsor string and fetch date (git-ignored; about 250 MB for five companies).
+- Scope: interventional trials with at least one site in the countries in
+  `config.CTGOV_LOCATION_COUNTRIES` (US, Canada, Mexico), where a curated
+  sponsor string is the lead sponsor or a collaborator. Each trial records
+  which role the company had.
+
 ## Project layout
 
 | File           | Purpose |

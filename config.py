@@ -55,3 +55,8 @@ CTGOV_TIMEOUT_SECONDS = 60
 # appear in the LocationCountry field). Trials that list no locations at all
 # are excluded too. Set to None to disable the filter.
 CTGOV_LOCATION_COUNTRIES = ["United States", "Canada", "Mexico"]
+
+# Sections requested from /studies when building the trial cache. The
+# results and document sections (~70% of the payload) are not used by the
+# pipeline. None requests every field.
+CTGOV_FETCH_FIELDS = ["protocolSection", "derivedSection", "hasResults"]

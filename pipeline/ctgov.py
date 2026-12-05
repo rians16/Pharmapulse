@@ -13,6 +13,7 @@ loop stops on a missing token, never on an empty page.
 Every request is preceded by a fixed delay, so callers can loop freely.
 """
 
+import json
 import time
 
 import requests
@@ -36,7 +37,12 @@ def _throttle():
 
 
 def get(path, params=None):
-    """GET ``CTGOV_API_BASE + path`` and return parsed JSON.
+    """GET ``CTGOV_API_BASE + path`` and return parsed JSON."""
+    return json.loads(get_text(path, params))
+
+
+def get_text(path, params=None):
+    """GET ``CTGOV_API_BASE + path`` and return the response body unmodified.
 
     Retries 429/5xx and network errors with exponential backoff; raises
     ``requests.HTTPError`` for other error statuses (e.g. 400 bad query).
@@ -52,13 +58,15 @@ def get(path, params=None):
         else:
             if resp.status_code not in RETRY_STATUSES or attempt == config.CTGOV_RETRIES:
                 resp.raise_for_status()
-                return resp.json()
+                resp.encoding = "utf-8"  # the API serves UTF-8 JSON
+                return resp.text
         time.sleep(2 ** attempt)
 
 
-def iter_pages(params):
-    """Yield each raw page (parsed JSON dict) of ``GET /studies`` for params.
+def iter_raw_pages(params):
+    """Yield (body_text, parsed_page) for each page of ``GET /studies``.
 
+    ``body_text`` is the response exactly as received, for caching.
     ``params`` must not contain ``pageToken``; it is managed here.
     """
     params = dict(params)
@@ -67,11 +75,18 @@ def iter_pages(params):
     token = None
     while True:
         page_params = dict(params, pageToken=token) if token else params
-        page = get("/studies", page_params)
-        yield page
+        text = get_text("/studies", page_params)
+        page = json.loads(text)
+        yield text, page
         token = page.get("nextPageToken")
         if not token:
             return
+
+
+def iter_pages(params):
+    """Yield each page (parsed JSON dict) of ``GET /studies`` for params."""
+    for _, page in iter_raw_pages(params):
+        yield page
 
 
 def iter_studies(params):

@@ -11,3 +11,6 @@ env/
 # matplotlib's window "save" defaults to Figure_N.png)
 pharmapulse_comparison.png
 Figure_*.png
+
+# Raw ClinicalTrials.gov responses (large; regenerate with python -m pipeline.fetch)
+cache/

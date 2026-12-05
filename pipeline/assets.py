@@ -40,6 +40,16 @@ Pipeline
    name another owned asset (in otherNames or parentheses) that no alias
    resolves, i.e. likely duplicates that are currently counted twice.
 
+Counted vs excluded
+-------------------
+Assets that cannot be placed confidently are kept in the output with
+``status = "excluded"`` and an ``exclusion_reason``, and are not counted:
+
+- ownership resting on a single otherNames code mention;
+- likely duplicates: when owned assets' records name each other (and no
+  alias resolves it), the one with the most trials is counted and the rest
+  are excluded. They are NOT merged; resolve them in drug_aliases.json.
+
 Phase
 -----
 A trial's phase is its registered phase; a mixed registration
@@ -373,34 +383,47 @@ def build_company(company, trials, aliases, owned, prefixes, pending):
                                f"carries company code {g.code_evidence.most_common(1)[0][0].upper()}"
                                if g.code_evidence else ""))
 
-    # Owned assets resting on a single otherNames mention: counted, but listed.
+    # Ownership resting on a single otherNames mention: excluded, listed.
     for key, a in assets.items():
         g = groups[key]
         if g.name_code_mentions == 0 and sum(g.code_evidence.values()) == 1 and a["ownership_evidence"].startswith("code"):
-            queue.append(queue_row(company, g, "check ownership: single otherNames code (counted)",
+            a["status"], a["exclusion_reason"] = "excluded", "single otherNames code mention"
+            queue.append(queue_row(company, g, "excluded: ownership rests on a single otherNames code",
                                    a["ownership_evidence"]))
 
-    # Owned assets whose own records name another owned asset: likely the
-    # same molecule, unresolved by drug_aliases.json (counted twice today).
+    # Likely duplicates: owned assets whose records name each other. Link
+    # both directions, then count the largest of each linked set once.
+    links = defaultdict(set)
     for key, g in groups.items():
         if key not in assets:
             continue
-        others = sorted({aliases.get(normalize_name(n), (normalize_name(n), None))[0] for n in g.linked}
-                        - {key})
-        dupes = [o for o in others if o in assets]
-        if dupes:
-            queue.append(queue_row(company, g, "possible alias of another asset",
-                                   "records also name: " + ", ".join(dupes)))
+        for n in g.linked:
+            other = aliases.get(normalize_name(n), (normalize_name(n), None))[0]
+            if other != key and other in assets:
+                links[key].add(other)
+                links[other].add(key)
+    kept = set()
+    for key in sorted(links, key=lambda k: (-assets[k]["trial_count"], k)):
+        if assets[key]["status"] != "counted":
+            continue
+        partner = next((k for k in links[key] if k in kept), None)
+        if partner is None:
+            kept.add(key)
+            continue
+        assets[key]["status"] = "excluded"
+        assets[key]["exclusion_reason"] = f"possible duplicate of {partner}"
+        queue.append(queue_row(company, groups[key], "excluded: possible duplicate of another asset",
+                               f"records name counted asset '{partner}'; add an alias to merge"))
 
     stats = {
         "trial_records": len(trials),
         "trials_with_drug_mentions": trials_with_drug,
-        "trials_with_owned_asset": len({n for a in assets.values() for n in a["nct_ids"]}),
-        "assets": len(assets),
-        "assets_with_possible_alias": sum(1 for r in queue if r["reason"] == "possible alias of another asset"),
+        "trials_with_owned_asset": len({n for a in assets.values() if a["status"] == "counted" for n in a["nct_ids"]}),
+        "assets": sum(1 for a in assets.values() if a["status"] == "counted"),
+        "assets_with_possible_alias": sum(1 for r in queue if "possible duplicate" in r["reason"]),
         "queue_no_ownership": sum(1 for r in queue if r["reason"] == "no ownership evidence"),
         "queue_combinations": sum(1 for r in queue if r["reason"].startswith("combination")),
-        "assets_weak_evidence": sum(1 for r in queue if r["reason"].startswith("check ownership")),
+        "assets_weak_evidence": sum(1 for r in queue if "single otherNames" in r["reason"]),
     }
     return assets, queue, stats
 
@@ -424,6 +447,8 @@ def asset_record(company, g, preferred, evidence):
         "trials_as_collaborator": sum(1 for t in trials if t["role"] == "collaborator"),
         "most_recent_update": max((t["updated"] for t in trials if t["updated"]), default=None),
         "ownership_evidence": evidence,
+        "status": "counted",
+        "exclusion_reason": "",
         "nct_ids": sorted(g.trials),
     }
 
@@ -448,7 +473,8 @@ def queue_row(company, g, reason, note):
 
 QUEUE_COLUMNS = ["company", "normalized_name", "example_raw_names", "trial_count",
                  "trials_as_lead", "sponsors", "reason", "note"]
-ASSET_CSV_COLUMNS = ["company", "asset_id", "preferred_name", "highest_phase", "trial_count",
+ASSET_CSV_COLUMNS = ["company", "asset_id", "preferred_name", "status", "exclusion_reason",
+                     "highest_phase", "trial_count",
                      "trials_as_lead", "trials_as_collaborator", "most_recent_update",
                      "ownership_evidence", "names_seen", "indications"]
 
@@ -486,12 +512,13 @@ def write_outputs(assets, queue):
 def main():
     assets, queue, stats = build_all()
     write_outputs(assets, queue)
+    print("assets = counted assets; excl-dup / excl-weak = excluded as possible duplicate / weak evidence")
     print(f"{'company':<12} {'trials':>6} {'w/ drug':>7} {'w/ asset':>8} {'assets':>6} "
-          f"{'dup?':>5} {'weak':>5} {'queue: no-owner':>15} {'combos':>6}")
+          f"{'excl-dup':>8} {'excl-weak':>9} {'queue: no-owner':>15} {'combos':>6}")
     for c, s in stats.items():
         print(f"{c:<12} {s['trial_records']:>6} {s['trials_with_drug_mentions']:>7} "
-              f"{s['trials_with_owned_asset']:>8} {s['assets']:>6} {s['assets_with_possible_alias']:>5} "
-              f"{s['assets_weak_evidence']:>5} "
+              f"{s['trials_with_owned_asset']:>8} {s['assets']:>6} {s['assets_with_possible_alias']:>8} "
+              f"{s['assets_weak_evidence']:>9} "
               f"{s['queue_no_ownership']:>15} {s['queue_combinations']:>6}")
     print(f"\nwrote output/assets.json, output/assets.csv, {UNMATCHED_PATH.relative_to(ROOT)} ({len(queue)} rows)")
     return 0

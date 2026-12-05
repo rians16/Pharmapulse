@@ -64,6 +64,7 @@ python -m pipeline.fetch                           # fetch/cache trials for cura
 python -m pipeline.fetch --refresh                 # ignore the cache and re-fetch
 python -m pipeline.assets                          # trials -> assets + review queue
 python -m pipeline.conditions                      # condition strings -> therapeutic areas
+python -m pipeline.weighting                       # risk-weighted pipeline per company
 ```
 
 - `curation/sponsors.json`: hand-curated map of parent company → exact
@@ -92,6 +93,16 @@ python -m pipeline.conditions                      # condition strings -> therap
   most advanced trial (most trials at the highest phase; ties broken by
   trials across all phases; remaining ties get no area), written to
   `output/asset_areas.json`.
+- `python -m pipeline.weighting` risk-weights each company's pipeline with
+  the likelihood of approval (LOA) per (area, phase) that you enter in
+  `curation/phase_success.json` (each with a `source`). Nothing is
+  pre-filled and there is no default: an asset whose cell is empty is
+  reported as unweighted and left out of the totals. Pipeline = counted
+  assets with an ongoing trial, Phase 1-3 (Phase 4 counts as marketed and
+  is reported separately). Output: risk-weighted asset count by phase and
+  by area, and per USD billion of market cap (from the yfinance price
+  layer), in `output/pipeline_weighted.json` and `output/pipeline_assets.csv`.
+  This is a comparison to market cap only, not a valuation.
 - Scope: interventional trials with at least one site in the countries in
   `config.CTGOV_LOCATION_COUNTRIES` (US, Canada, Mexico), where a curated
   sponsor string is the lead sponsor or a collaborator. Each trial records

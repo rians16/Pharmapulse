@@ -1,0 +1,370 @@
+{
+ "_format": [
+  "Likelihood of approval (LOA) from the given phase, per therapeutic area. Fill in by hand.",
+  "probability: a number between 0 and 1 (e.g. 0.1 for 10%), or null. null = asset unweighted and excluded from totals; no default is ever applied.",
+  "source: where the number comes from, e.g. 'BIO Clinical Development Success Rates 2011-2020, Fig. X' or 'Wong, Siah & Lo 2019, Table Y'.",
+  "Rows are added for any missing (area, phase) pair by `python -m pipeline.weighting`; filled rows are never changed."
+ ],
+ "rows": [
+  {
+   "area": "Oncology",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Oncology",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Oncology",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Hematology",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Hematology",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Hematology",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Metabolic",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Metabolic",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Metabolic",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Endocrine",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Endocrine",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Endocrine",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Cardiovascular",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Cardiovascular",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Cardiovascular",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Renal",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Renal",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Renal",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Respiratory",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Respiratory",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Respiratory",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Allergy",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Allergy",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Allergy",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Autoimmune/Immunology",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Autoimmune/Immunology",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Autoimmune/Immunology",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Gastroenterology",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Gastroenterology",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Gastroenterology",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Infectious disease",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Infectious disease",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Infectious disease",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Vaccines",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Vaccines",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Vaccines",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Neurology",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Neurology",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Neurology",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Psychiatry",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Psychiatry",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Psychiatry",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Ophthalmology",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Ophthalmology",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Ophthalmology",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Urology",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Urology",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Urology",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Dermatology",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Dermatology",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Dermatology",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Musculoskeletal",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Musculoskeletal",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Musculoskeletal",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Women's health",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Women's health",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Women's health",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Transplant",
+   "phase": "Phase 1",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Transplant",
+   "phase": "Phase 2",
+   "probability": null,
+   "source": ""
+  },
+  {
+   "area": "Transplant",
+   "phase": "Phase 3",
+   "probability": null,
+   "source": ""
+  }
+ ]
+}

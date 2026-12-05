@@ -50,3 +50,8 @@ CTGOV_PAGE_SIZE = 1000
 CTGOV_RETRIES = 4
 
 CTGOV_TIMEOUT_SECONDS = 60
+
+# Keep only trials with at least one site in these countries (names as they
+# appear in the LocationCountry field). Trials that list no locations at all
+# are excluded too. Set to None to disable the filter.
+CTGOV_LOCATION_COUNTRIES = ["United States", "Canada", "Mexico"]

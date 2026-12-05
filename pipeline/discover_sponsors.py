@@ -13,7 +13,8 @@ For each search term it pages through ``GET /studies`` with
 LeadSponsorName, CollaboratorName and OrgFullName (the organisation that
 submitted the record), with the default "Relaxation" matching that can also
 hit partial terms. Interventional studies only by default, since that is
-what the pipeline uses.
+what the pipeline uses, and only trials with a site in
+``config.CTGOV_LOCATION_COUNTRIES`` (``--all-locations`` lifts that).
 
 What it reports
 ---------------
@@ -50,6 +51,22 @@ OUTPUT_DIR = Path(__file__).resolve().parent.parent / "curation" / "sponsor_disc
 FIELDS = ["NCTId", "LeadSponsorName", "LeadSponsorClass",
           "CollaboratorName", "CollaboratorClass"]
 INTERVENTIONAL = "AREA[StudyType]INTERVENTIONAL"
+
+
+def location_filter(countries):
+    """Essie expression: at least one site in any of the given countries."""
+    quoted = " OR ".join(f'"{c}"' for c in countries)
+    return f"AREA[LocationCountry]({quoted})"
+
+
+def build_filter(interventional_only=True, countries=None):
+    """Combine the study-type and location filters into one filter.advanced."""
+    parts = []
+    if interventional_only:
+        parts.append(INTERVENTIONAL)
+    if countries:
+        parts.append(location_filter(countries))
+    return " AND ".join(parts) or None
 CSV_COLUMNS = ["sponsor_name", "agency_class", "trials_as_lead",
                "trials_as_collaborator", "trials_total", "contains_term"]
 
@@ -67,13 +84,14 @@ def _sponsors(study):
     return as_tuple(lead), [as_tuple(c) for c in collaborators]
 
 
-def search(terms, interventional_only=True):
+def search(terms, interventional_only=True, countries=None):
     """Fetch every trial matching any term. Returns {nct_id: study}."""
+    advanced = build_filter(interventional_only, countries)
     studies = {}
     for term in terms:
         params = {"query.spons": term, "fields": ",".join(FIELDS)}
-        if interventional_only:
-            params["filter.advanced"] = INTERVENTIONAL
+        if advanced:
+            params["filter.advanced"] = advanced
         for study in ctgov.iter_studies(params):
             nct = study["protocolSection"]["identificationModule"]["nctId"]
             studies[nct] = study
@@ -130,9 +148,10 @@ def write_csv(rows, company):
     return path
 
 
-def print_report(company, terms, studies, rows, indirect, top):
+def print_report(company, terms, studies, rows, indirect, top, countries=None):
     print("=" * 96)
     print(f"{company}   search terms: {', '.join(repr(t) for t in terms)}")
+    print(f"trials with a site in: {', '.join(countries) if countries else 'any country'}")
     print(f"matched trials: {len(studies)}   distinct sponsor/collaborator strings: {len(rows)}"
           f"   indirect matches: {indirect}")
     print("=" * 96)
@@ -147,11 +166,12 @@ def print_report(company, terms, studies, rows, indirect, top):
         print(f"... {len(rows) - len(shown)} more strings in the CSV")
 
 
-def discover(company, extra_terms=(), interventional_only=True, top=40):
+def discover(company, extra_terms=(), interventional_only=True, top=40,
+             countries=config.CTGOV_LOCATION_COUNTRIES):
     terms = [company, *extra_terms]
-    studies = search(terms, interventional_only)
+    studies = search(terms, interventional_only, countries)
     rows, indirect = tally(studies, terms)
-    print_report(company, terms, studies, rows, indirect, top)
+    print_report(company, terms, studies, rows, indirect, top, countries)
     path = write_csv(rows, company)
     print(f"full list: {path.relative_to(OUTPUT_DIR.parent.parent)}\n")
     return rows
@@ -166,6 +186,8 @@ def main(argv=None):
                         help="run for every company name in config.COMPANIES")
     parser.add_argument("--all-study-types", action="store_true",
                         help="include observational and expanded-access records")
+    parser.add_argument("--all-locations", action="store_true",
+                        help="ignore config.CTGOV_LOCATION_COUNTRIES (any site country)")
     parser.add_argument("--top", type=int, default=40,
                         help="rows to print per company (0 = all; CSV always has all)")
     args = parser.parse_args(argv)
@@ -176,8 +198,9 @@ def main(argv=None):
     interventional_only = not args.all_study_types
 
     companies = list(config.COMPANIES.values()) if args.config else [args.company]
+    countries = None if args.all_locations else config.CTGOV_LOCATION_COUNTRIES
     for company in companies:
-        discover(company, args.term, interventional_only, top)
+        discover(company, args.term, interventional_only, top, countries)
 
 
 if __name__ == "__main__":

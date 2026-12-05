@@ -1,0 +1,332 @@
+{
+  "_format": [
+    "Parent company -> the exact sponsor-name strings its trials are filed under on ClinicalTrials.gov.",
+    "Keys of 'companies' are display names matching config.COMPANIES; 'ticker' links to the price layer.",
+    "'variants': strings matched EXACTLY (case-sensitive, as returned in LeadSponsorName / CollaboratorName).",
+    "'excluded': strings seen during discovery and deliberately left out, with the reason. Not used by code; kept so decisions are auditable.",
+    "Rules applied: include the parent, its subsidiaries and acquired companies (including their pre-acquisition names) and historical parent names; exclude partners, joint strings naming other companies, foundations, unrelated name collisions. Chugai is excluded for now.",
+    "To add a company: run `python -m pipeline.discover_sponsors \"<name>\" [--term <former name>]`, then add an entry below.",
+    "Discovery output behind these lists: curation/sponsor_discovery/*.csv (generated 2026-12-05, interventional trials, all site countries; variants found in the second pass came from North American trials)."
+  ],
+  "companies": {
+    "AstraZeneca": {
+      "ticker": "AZN",
+      "variants": [
+        "AstraZeneca",
+        "AstraZeneca Global R&D (China) Co., Ltd.",
+        "Astra USA",
+        "MedImmune LLC",
+        "MedImmune Ltd",
+        "Acerta Pharma BV",
+        "Acerta Pharma, LLC",
+        "Alexion Pharmaceuticals, Inc.",
+        "Achillion, a wholly owned subsidiary of Alexion",
+        "Portola Pharmaceuticals",
+        "Portola Pharmaceuticals, LLC (a wholly owned subsidiary of Alexion Pharmaceuticals)"
+      ],
+      "excluded": [
+        {
+          "name": "Kyntra Bio",
+          "reason": "ownership unconfirmed (excluded per review)"
+        },
+        {
+          "name": "Daiichi Sankyo",
+          "reason": "partner / co-development company (excluded per review)"
+        },
+        {
+          "name": "Daiichi Sankyo Co., Ltd.",
+          "reason": "partner / co-development company (excluded per review)"
+        },
+        {
+          "name": "Astra Zeneca, Bristol-Myers Squibb",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Dentsply Astra tech",
+          "reason": "different organisation that only shares part of the name"
+        }
+      ]
+    },
+    "Eli Lilly": {
+      "ticker": "LLY",
+      "variants": [
+        "Eli Lilly and Company",
+        "Lilly PharmaceuticalCompany",
+        "DICE Therapeutics, Inc., a wholly owned subsidiary of Eli Lilly and Company",
+        "Morphic Therapeutic, Inc. (A Wholly Owned Subsidiary of Eli Lilly and Company)",
+        "Scorpion Therapeutics, a wholly owned subsidiary of Eli Lilly and Company",
+        "POINT Biopharma, a wholly owned subsidiary of Eli Lilly and Company",
+        "Ajax Therapeutics, Inc., a wholly owned subsidiary of Eli Lilly and Company",
+        "Vaccine Company, Inc, a wholly owned subsidiary of Eli Lilly and Company",
+        "Loxo Oncology, Inc.",
+        "Loxo Oncology",
+        "Dermira, Inc.",
+        "CoLucid Pharmaceuticals",
+        "ICOS Corporation"
+      ],
+      "excluded": [
+        {
+          "name": "Amylin Pharmaceuticals, LLC.",
+          "reason": "former partner, not acquired (excluded per review)"
+        },
+        {
+          "name": "Boehringer Ingelheim",
+          "reason": "partner / co-development company (excluded per review)"
+        },
+        {
+          "name": "Incyte Corporation",
+          "reason": "partner / co-development company (excluded per review)"
+        },
+        {
+          "name": "ICOS-Texas Biotechnology",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "National Institute of Mental Health, Eli Lilly & Co.",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Lilly Endowment, Inc.",
+          "reason": "charitable foundation or grant body, not a drug developer"
+        },
+        {
+          "name": "Morphic Medical Inc.",
+          "reason": "different organisation that only shares part of the name"
+        }
+      ]
+    },
+    "Roche": {
+      "ticker": "RHHBY",
+      "variants": [
+        "Hoffmann-La Roche",
+        "Roche Pharma AG",
+        "Roche Global Development",
+        "Roche-Genentech",
+        "Genentech, Inc.",
+        "Poseida Therapeutics, Inc.",
+        "Poseida Therapeutics, Inc., a member of the Roche Group",
+        "Roche Farma, S.A",
+        "Roche (China) Holding Ltd.",
+        "Roche Korea co.,Ltd.",
+        "Roche BV Netherlands",
+        "Roche SpA",
+        "Roche s.r.o.",
+        "Roche, Austria",
+        "Roche, Copenhagen",
+        "Roche Pharma, Italy",
+        "Roche Pharma Deutschland GmbH, Grenzach-Wyhlen, Germany",
+        "Roche (Grenzach-Wyhlen, Germany)",
+        "Institut Roche"
+      ],
+      "excluded": [
+        {
+          "name": "Chugai Pharmaceutical",
+          "reason": "Chugai excluded for now (per review)"
+        },
+        {
+          "name": "Roche Chugai",
+          "reason": "Chugai excluded for now (per review)"
+        },
+        {
+          "name": "Chugai Pharma USA",
+          "reason": "Chugai excluded for now (per review)"
+        },
+        {
+          "name": "Chugai Pharma Europe Ltd.",
+          "reason": "Chugai excluded for now (per review)"
+        },
+        {
+          "name": "Chugai Pharmaceutical Co., Ltd. (Sponsor in Taiwan and Japan)",
+          "reason": "Chugai excluded for now (per review)"
+        },
+        {
+          "name": "Roche Diagnostics GmbH",
+          "reason": "diagnostics/devices unit (excluded per review)"
+        },
+        {
+          "name": "Roche Diagnostic Ltd.",
+          "reason": "diagnostics/devices unit (excluded per review)"
+        },
+        {
+          "name": "Roche Diagnostics International AG",
+          "reason": "diagnostics/devices unit (excluded per review)"
+        },
+        {
+          "name": "Roche Diagnostics Nederland BV",
+          "reason": "diagnostics/devices unit (excluded per review)"
+        },
+        {
+          "name": "Roche Diabetes Care",
+          "reason": "diagnostics/devices unit (excluded per review)"
+        },
+        {
+          "name": "Roche Molecular Systems, Inc",
+          "reason": "diagnostics/devices unit (excluded per review)"
+        },
+        {
+          "name": "F. Hoffmann-La Roche Ltd; German CLL Study Group (GCLLSG); Dana-Farber Cancer Institute",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Wyeth-Ayesrst Pharmaceuticals, Roche Laboratories, and Fujusawa Healthcare, Inc.",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Roche for trial and Saquinavir,and Abbott for Kaletra",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Roche - Prof. Dr. Jens Huober et al.",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Celgene; Genentech, Inc.",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Genentech and Biogen IDEC",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Genentech, Inc; Onyx Therapeutics, Inc.",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Genentech Foundation",
+          "reason": "charitable foundation or grant body, not a drug developer"
+        },
+        {
+          "name": "Roche Foundation",
+          "reason": "charitable foundation or grant body, not a drug developer"
+        },
+        {
+          "name": "Roche Foundation of Anemia Research (RoFAR, Switzerland)",
+          "reason": "charitable foundation or grant body, not a drug developer"
+        },
+        {
+          "name": "Roche Educational Grant",
+          "reason": "charitable foundation or grant body, not a drug developer"
+        },
+        {
+          "name": "University of Rochester",
+          "reason": "different organisation that only shares part of the name"
+        },
+        {
+          "name": "Anne Roche, MA",
+          "reason": "different organisation that only shares part of the name"
+        },
+        {
+          "name": "Kimberley Roche",
+          "reason": "different organisation that only shares part of the name"
+        },
+        {
+          "name": "SEBASTIAN ROCHE",
+          "reason": "different organisation that only shares part of the name"
+        },
+        {
+          "name": "Sebastián Roche, MD",
+          "reason": "different organisation that only shares part of the name"
+        }
+      ]
+    },
+    "Sanofi": {
+      "ticker": "SNY",
+      "variants": [
+        "Sanofi",
+        "Sanofi US Services, Inc",
+        "Sanofi (China) Investment Co., Ltd",
+        "Sanofi-Synthelabo",
+        "Sanofi-Synthélabo (Schweiz) AG",
+        "Aventis Pharmaceuticals",
+        "Genzyme, a Sanofi Company",
+        "Sanofi Pasteur, a Sanofi Company",
+        "Pasteur Merieux Connaught",
+        "Ablynx, a Sanofi company",
+        "Bioverativ, a Sanofi company",
+        "Bioverativ Therapeutics Inc.",
+        "Kadmon, a Sanofi Company",
+        "Kadmon Corporation, LLC",
+        "Principia Biopharma, a Sanofi Company",
+        "Provention Bio, a Sanofi Company",
+        "Provention Bio, Inc.",
+        "Opella Healthcare Group SAS, a Sanofi Company"
+      ],
+      "excluded": [
+        {
+          "name": "Regeneron Pharmaceuticals",
+          "reason": "partner / co-development company (excluded per review)"
+        },
+        {
+          "name": "Sanofi-Regeneron",
+          "reason": "partner / co-development company (excluded per review)"
+        },
+        {
+          "name": "BioMarin/Genzyme LLC",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Diacrin/Genzyme Corporation LLC",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Proctor and Gamble/Aventis",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Fondation Sanofi Espoir",
+          "reason": "charitable foundation or grant body, not a drug developer"
+        },
+        {
+          "name": "Institut Pasteur",
+          "reason": "different organisation that only shares part of the name"
+        }
+      ]
+    },
+    "GSK": {
+      "ticker": "GSK",
+      "variants": [
+        "GlaxoSmithKline",
+        "Glaxosmithkline Biologicals S.A.",
+        "GlaxoSmithKline AG, Switzerland",
+        "GSK Pharma",
+        "Glaxo Wellcome",
+        "SmithKline Beecham",
+        "GSK Vaccines Institute For Global Health S.r.l.",
+        "ViiV Healthcare",
+        "Stiefel, a GSK Company",
+        "Human Genome Sciences Inc.",
+        "Human Genome Sciences Inc., a GSK Company",
+        "Tesaro, Inc.",
+        "GSK/TESARO",
+        "Sierra Oncology LLC - a GSK company",
+        "Bellus Health Inc. - a GSK company",
+        "Sirtris, a GSK Company",
+        "RAPT Therapeutics, Inc., a member of the GSK plc group of companies",
+        "35Pharma Inc., a GSK company",
+        "IDRX, Inc., a wholly owned subsidiary of GSK, LLC"
+      ],
+      "excluded": [
+        {
+          "name": "Shionogi",
+          "reason": "partner / co-development company (excluded per review)"
+        },
+        {
+          "name": "Gilead Sciences, Inc., GlaxoSmithKline plc, Seattle Genetics and Astellas",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "Glaxosmithkline/Quintiles",
+          "reason": "multi-organisation string naming a partner or third party (excluded as a partnership)"
+        },
+        {
+          "name": "GlaxoSmithKline Research and Education Foundation for Cardiovascular Disease",
+          "reason": "charitable foundation or grant body, not a drug developer"
+        },
+        {
+          "name": "Bellus Medical, LLC",
+          "reason": "different organisation that only shares part of the name"
+        }
+      ]
+    }
+  }
+}

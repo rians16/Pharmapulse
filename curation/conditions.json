@@ -58,7 +58,7 @@
   "Non-Small Cell Lung Cancer": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'cancer' (takes precedence)",
-   "trials": 189
+   "trials": 190
   },
   "Type 2 Diabetes Mellitus": {
    "area": "Metabolic",
@@ -1060,6 +1060,11 @@
    "basis": "rule: keyword 'insomnia'",
    "trials": 12
   },
+  "Metastatic Solid Tumor": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'metastatic' (takes precedence)",
+   "trials": 12
+  },
   "B-cell Lymphoma": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
@@ -1458,11 +1463,6 @@
   "Gastrointestinal Neoplasms": {
    "area": "Oncology",
    "basis": "rule: Oncology term 'neoplasms' (takes precedence)",
-   "trials": 9
-  },
-  "Metastatic Solid Tumor": {
-   "area": "Oncology",
-   "basis": "rule: Oncology term 'metastatic' (takes precedence)",
    "trials": 9
   },
   "Acute Respiratory Distress Syndrome": {
@@ -2668,6 +2668,11 @@
   "Acid Maltase Deficiency Disease": {
    "area": "Metabolic",
    "basis": "rule: keyword 'acid maltase'",
+   "trials": 5
+  },
+  "Locally Advanced Solid Tumor": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'tumor' (takes precedence)",
    "trials": 5
   },
   "Herpes Zoster Vaccine": {
@@ -6473,11 +6478,6 @@
   "Acid Maltase Deficiency": {
    "area": "Metabolic",
    "basis": "rule: keyword 'acid maltase'",
-   "trials": 2
-  },
-  "Locally Advanced Solid Tumor": {
-   "area": "Oncology",
-   "basis": "rule: Oncology term 'tumor' (takes precedence)",
    "trials": 2
   },
   "Warm Autoimmune Hemolytic Anemia (wAIHA)": {
@@ -17238,6 +17238,11 @@
   "Pulmonary Arterial Hypertension (PAH)": {
    "area": "Cardiovascular",
    "basis": "rule: review decision 'pulmonary arterial hypertension' -> Cardiovascular",
+   "trials": 1
+  },
+  "Anaplastic Lymphoma Kinase-positive": {
+   "area": "Oncology",
+   "basis": "rule: Oncology term 'lymphoma' (takes precedence)",
    "trials": 1
   }
  }

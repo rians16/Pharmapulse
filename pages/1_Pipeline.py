@@ -128,6 +128,40 @@ def count_chart(df, key, title):
 
 
 # --------------------------------------------------
+# Unweighted ranking (needs no probabilities)
+# --------------------------------------------------
+
+st.header("Pipeline size per $bn of market cap (unweighted)")
+pipe_rows = assets[assets["bucket"].isin(PIPELINE_STATUSES + (NO_AREA, NO_PHASE, EARLY))]
+size_rows = []
+for c, s in companies.items():
+    rows_c = pipe_rows[pipe_rows["company"] == c]
+    by_phase_c = rows_c["phase"].value_counts()
+    cap = s["market_cap_usd_bn"]
+    size_rows.append({
+        "Company": c,
+        "Pipeline assets": len(rows_c),
+        **{p: int(by_phase_c.get(p, 0)) for p in weighting.PHASES},
+        "Market cap ($bn)": cap,
+        "Pipeline assets per $bn": len(rows_c) / cap if cap else None,
+        "Phase 3 assets per $bn": by_phase_c.get("Phase 3", 0) / cap if cap else None,
+    })
+size = pd.DataFrame(size_rows)
+size["Pipeline assets per $bn"] = pd.to_numeric(size["Pipeline assets per $bn"], errors="coerce")
+size = size.sort_values(["Pipeline assets per $bn", "Company"], ascending=[False, True], na_position="last")
+size.insert(0, "Rank", [str(i) if pd.notna(v) else "–"
+                        for i, v in zip(range(1, len(size) + 1), size["Pipeline assets per $bn"])])
+size_display = size.copy()
+for col, spec in (("Market cap ($bn)", ",.1f"), ("Pipeline assets per $bn", ".3f"), ("Phase 3 assets per $bn", ".3f")):
+    size_display[col] = [fmt(v, spec) for v in size[col]]
+st.dataframe(size_display, hide_index=True, width="stretch")
+st.caption(
+    "A plain count: every pipeline asset counts once, whatever its phase or area, so this is not "
+    "risk-adjusted. Pipeline assets = the same set as below (ongoing company-led trial, highest phase "
+    "1-3), including those without an area. Market cap in USD bn from yfinance."
+)
+
+# --------------------------------------------------
 # Cross-company ranking
 # --------------------------------------------------
 
@@ -159,8 +193,9 @@ for col, spec in (("Risk-weighted per $bn", ".4f"), ("Risk-weighted assets", ".2
 st.dataframe(display, hide_index=True, width="stretch")
 st.caption(
     "Risk-weighted assets = sum of LOA over weighted assets; per $bn = that sum / market cap in USD bn "
-    "(yfinance). Pipeline = counted assets with at least one ongoing trial (recruiting, active, not yet "
-    "recruiting, enrolling by invitation), highest phase 1-3. Unweighted, no-area and no-phase assets are "
+    "(yfinance). Pipeline = counted assets with at least one ongoing trial led by the company "
+    "(recruiting, active, not yet recruiting, enrolling by invitation; 'active, not recruiting' trials "
+    f"started over {weighting.STALE_ACTIVE_YEARS} years ago don't count), highest phase 1-3. Unweighted, no-area and no-phase assets are "
     "pipeline but excluded from the risk-weighted totals. Companies without any weighted asset are not ranked."
 )
 if not ranked.any():
@@ -199,7 +234,7 @@ st.caption(f"Risk-weighted figures rest on {s['weighted_assets']} of {s['pipelin
 st.subheader("What is counted")
 st.markdown(
     f"Of **{s['counted_assets']}** drug assets with ownership evidence for {company}:\n"
-    f"- **{ex[NO_ONGOING]}** have no ongoing trial (not pipeline)\n"
+    f"- **{ex[NO_ONGOING]}** have no ongoing trial led by {company} (not pipeline)\n"
     f"- **{ex[MARKETED]}** are marketed (highest phase 4; listed below, not in totals)\n"
     f"- **{s['pipeline_assets']}** are pipeline, of which:\n"
     f"    - **{s['weighted_assets']}** are weighted and in the totals\n"

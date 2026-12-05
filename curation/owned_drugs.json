@@ -3,7 +3,9 @@
     "Your ownership decisions for drugs with no code-name evidence (Stage 3).",
     "'owned': drug names (any registered name, any case) to count as this company's assets even without a code prefix, e.g. marketed drugs registered only by generic name.",
     "'not_owned': names you have reviewed and rejected (comparators, backbones, partner drugs). They are dropped from curation/unmatched_drugs.csv so the queue only holds undecided names.",
-    "A name in 'not_owned' is never counted, even if it carries a code prefix."
+    "A name in 'not_owned' is never counted, even if it carries a code prefix.",
+    "GSK 'owned' entries of 2026-12-05 come from GSK's 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline), which names each as a GSK pipeline drug; their trial records carry no usable GSK code.",
+    "An 'owned' entry also overrides the 'single otherNames code mention' exclusion."
   ],
   "companies": {
     "AstraZeneca": {
@@ -23,7 +25,14 @@
       "not_owned": []
     },
     "GSK": {
-      "owned": [],
+      "owned": [
+        "efimosfermin alfa",
+        "mocertatug rezetecan",
+        "camlipixant",
+        "salbutamol",
+        "niraparib",
+        "belantamab"
+      ],
       "not_owned": []
     }
   }

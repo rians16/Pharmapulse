@@ -81,6 +81,11 @@ python -m pipeline.weighting                       # risk-weighted pipeline per 
   `sponsors.json`), an alias (`curation/drug_aliases.json`) or your
   approval (`curation/owned_drugs.json`). Combination names are never
   split automatically; mixed-phase trials count at the lower phase.
+  Study-design labels ("Formulation A", "Part B", "cohort 3") are stripped from
+  names, and a bare compound code is merged with another name when a trial
+  record says they are the same drug; every merge is listed in
+  `curation/auto_merges.csv` and can be vetoed with `do_not_merge` in
+  `drug_aliases.json`.
 - `python -m pipeline.conditions` maps the condition strings found in the
   cache to therapeutic areas (`curation/conditions.json`, most frequent
   first) using keyword rules in `pipeline/conditions.py`. Cancer terms win
@@ -101,7 +106,8 @@ python -m pipeline.weighting                       # risk-weighted pipeline per 
   `curation/phase_success.json` (each with a `source`). Nothing is
   pre-filled and there is no default: an asset whose cell is empty is
   reported as unweighted and left out of the totals. Pipeline = counted
-  assets with an ongoing trial, Phase 1-3 (Phase 4 counts as marketed and
+  assets with an ongoing trial led by the company ("active, not recruiting"
+  trials started over 5 years ago don't count), Phase 1-3 (Phase 4 counts as marketed and
   is reported separately). Output: risk-weighted asset count by phase and
   by area, and per USD billion of market cap (from the yfinance price
   layer), in `output/pipeline_weighted.json` and `output/pipeline_assets.csv`.

@@ -231,3 +231,57 @@ The causes, roughly by how many drugs each affects:
 | Marketed drug with new uses | 1 | Stage 5 choice |
 | Combination name not split | 1 | Stage 3 rule |
 | Formulation labels not stripped | 2 (extra) | Stage 3 name clean-up |
+
+## 6. After the fixes (2026-12-05, later the same day)
+
+Five fixes were applied after this comparison:
+
+1. **Name merging.** A bare compound code and another name are joined
+   when a trial record lists one as another name of the other, in an
+   intervention no other drug in the trial shares the name with. All 213
+   merges are listed in `curation/auto_merges.csv`, and pairs can be vetoed
+   with `do_not_merge` in `drug_aliases.json` (three wrong pairs are
+   already vetoed). GSK's own list also supplied 22 code-to-generic aliases
+   and six ownership approvals in `owned_drugs.json`: efimosfermin alfa,
+   mocertatug rezetecan, camlipixant, salbutamol, niraparib and belantamab.
+2. **Design labels stripped** from names: "Formulation A", "Part B",
+   "cohort 3", "ISA", salt and form letters on codes ("GSK3862995B").
+3. **Nuvalent added** as a GSK sponsor name, with the NVL code prefix.
+4. **Stricter "ongoing" rule.** Only trials led by the company count, and
+   an "active, not recruiting" trial that started more than 5 years ago
+   doesn't.
+5. **Unweighted ranking** added to the dashboard's Pipeline page.
+
+Rerunning the same comparison:
+
+| | Before | After |
+|---|---|---|
+| GSK drugs in the tool's GSK pipeline | 22 of 61 | **28 of 61** |
+| Tool pipeline entries not on GSK's list | 10 | **7** |
+| Duplicate pipeline entries | 2 | 0 |
+| Tool's GSK pipeline size | 34 | 35 |
+
+**Still missing (33):**
+- 21 have no trial in the cache: not registered under their code, or no
+  North American site (sections 1f and 1h). The fixes can't reach these.
+- 4 are now recognised as **marketed**, so they fall out of the pipeline
+  by design: belimumab, niraparib, cabotegravir (now joined to its 30
+  trials) and salbutamol. GSK lists new uses of these.
+- 5 have no ongoing company-led trial in North America: the RSV and
+  shingles vaccines, and three Phase I drugs.
+- 3 are counted but not in the pipeline for other reasons (no current
+  trial matched), as in section 1a.
+
+**Still extra (7):**
+- Gepotidacin: approved, but no Phase 4 trial, so it reads as Phase 3.
+- Belrestotug, cobolimab, nelistotug: arms in GSK-led trials that started
+  after 2021, so the 5-year cutoff doesn't remove them.
+- GSK4527226: dropped from GSK's Q3 list, extension trial recruiting.
+- GSK4418959: active trial, not on GSK's list.
+- NVL-330: Nuvalent's HER2 drug. Probably GSK's GSK6855547 (GSK's list
+  describes a brain-penetrant HER2 inhibitor), but no record links the
+  two names, so it isn't merged.
+
+**New phase disagreement:** zidesamtinib reads as Phase 1 while GSK lists
+it at Registration. Its only North American trial is registered as Phase
+1/Phase 2, which counts as the lower phase (the Stage 3 rule).

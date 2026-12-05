@@ -403,7 +403,8 @@
         "Sirtris, a GSK Company",
         "RAPT Therapeutics, Inc., a member of the GSK plc group of companies",
         "35Pharma Inc., a GSK company",
-        "IDRX, Inc., a wholly owned subsidiary of GSK, LLC"
+        "IDRX, Inc., a wholly owned subsidiary of GSK, LLC",
+        "Nuvalent Inc."
       ],
       "excluded": [
         {
@@ -436,7 +437,8 @@
         "TSR": "Tesaro",
         "HGS": "Human Genome Sciences",
         "SRT": "Sirtris",
-        "RPT": "RAPT Therapeutics"
+        "RPT": "RAPT Therapeutics",
+        "NVL": "Nuvalent (GSK lists zidesamtinib and neladalkib, registered as NVL-520 and NVL-655, in its 3Q2026 pipeline)"
       },
       "pending_code_prefixes": {
         "BLU": "Bellus Health (BLU-5937)? unverified",

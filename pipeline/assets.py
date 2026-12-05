@@ -82,6 +82,7 @@ OUTPUT = ROOT / "output"
 ALIASES_PATH = CURATION / "drug_aliases.json"
 OWNED_PATH = CURATION / "owned_drugs.json"
 UNMATCHED_PATH = CURATION / "unmatched_drugs.csv"
+MERGES_PATH = CURATION / "auto_merges.csv"
 
 DRUG_TYPES = {"DRUG", "BIOLOGICAL"}
 COMPARATOR_ARMS = {"ACTIVE_COMPARATOR", "PLACEBO_COMPARATOR", "SHAM_COMPARATOR", "NO_INTERVENTION"}
@@ -144,6 +145,24 @@ SALT_WORDS = [
 ]
 TRAILING_SALT = re.compile(r"\s+(?:" + "|".join(SALT_WORDS) + r")$", re.I)
 
+# Study-design labels that registrants attach to a drug name to tell arms
+# apart: "Part A: AZD8186", "MEDI534, cohort 3", "VH4524184 Formulation A SC",
+# "LY3016859 ISA" (Lilly's intervention-specific appendix). They name a
+# study arm, not a different drug, so they are stripped.
+DESIGN_UNIT = (r"(?:part|cohort|group|arm|stage|dosing period|period|regimen|level|dose level|"
+               r"variant|formulation|treatment|device|dpi device)")
+DESIGN_PREFIX = re.compile(rf"^(?:{DESIGN_UNIT})\s*[a-z0-9]{{1,3}}\s*[:,\-]?\s+", re.I)
+DESIGN_SUFFIX = re.compile(rf"[\s,:\-]+(?:{DESIGN_UNIT})\s*[a-z0-9]{{1,3}}$", re.I)
+DESIGN_WORDS = re.compile(r"[\s,:\-]+(?:monotherapy|isa|reference|test|formulated|medium|mid|"
+                          r"administered|intervention|dosing|enteric-coated|non-coated|nebuli[sz]er|"
+                          r"pressuri[sz]ed|escalation phase|confirmation phase|push|nanomilled|"
+                          r"micronized|micronised|free acid|na salt|salt)$", re.I)
+CODE_ONLY = r"[a-z]{2,5}\d{3,}"
+CODE_TRAILING_LABEL = re.compile(rf"^({CODE_ONLY})\s+(?:[a-z]|\d{{1,2}}|new \d{{1,2}})$")
+# Letter suffix on a long code marks a salt or formulation of the same
+# compound ("GSK3862995B", "SR58611A", "GW685698X").
+CODE_SUFFIX_LETTER = re.compile(r"\b([a-z]{2,5}\d{5,})[a-z]\b")
+
 PARENS = re.compile(r"\(([^()]*)\)|\[([^\[\]]*)\]")
 APPOSITIVE = re.compile(r",\s*(?:an?|the)\s.*$", re.I)
 CODE_JOIN = re.compile(r"\b([a-z]{2,5})[\s-]+(\d{3,}[a-z]?)\b")
@@ -178,6 +197,15 @@ def normalize_name(name):
             text = candidate
     text = CODE_JOIN.sub(r"\1\2", text)
     text = " ".join(text.split()).strip(" ,.;:-")
+    previous = None
+    while previous != text:  # stacked labels: "part 2: treatment a, ro7033877"
+        previous = text
+        for pattern in (DESIGN_PREFIX, DESIGN_SUFFIX, DESIGN_WORDS):
+            candidate = " ".join(pattern.sub(" ", text).split()).strip(" ,.;:-")
+            if candidate:
+                text = candidate
+        text = CODE_TRAILING_LABEL.sub(r"\1", text)
+    text = CODE_SUFFIX_LETTER.sub(r"\1", text)
     return text or _clean(name).lower()
 
 
@@ -234,6 +262,13 @@ def load_aliases(path=ALIASES_PATH):
     return mapping
 
 
+def load_veto(path=ALIASES_PATH):
+    """Pairs never to merge automatically: drug_aliases.json "do_not_merge",
+    a list of [name, name] pairs (any spelling; normalized here)."""
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    return frozenset(frozenset(normalize_name(n) for n in pair) for pair in doc.get("do_not_merge", []))
+
+
 def load_owned(path=OWNED_PATH):
     """{company: {"owned": set(normalized), "not_owned": set(normalized)}}."""
     doc = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -262,9 +297,12 @@ class Group:
     sponsors: Counter = field(default_factory=Counter)
     code_evidence: Counter = field(default_factory=Counter)  # company codes that count
     name_code_mentions: int = 0   # mentions whose OWN name carries a company code
+    safe_links: dict = field(default_factory=dict)  # normalized linked name -> NCT IDs stating it
 
-    def add(self, raw_name, intervention, trial, codes=(), name_has_code=False):
+    def add(self, raw_name, intervention, trial, codes=(), name_has_code=False, safe=()):
         self.name_code_mentions += bool(name_has_code)
+        for k in safe:
+            self.safe_links.setdefault(k, set()).add(trial["nct_id"])
         self.raw_names[raw_name] += 1
         self.linked.update(linked_names(intervention))
         self.trials[trial["nct_id"]] = trial
@@ -288,6 +326,7 @@ def trial_summary(nct, record):
         "phase": min(phases) if phases else None,   # mixed registrations -> lower phase
         "status": status.get("overallStatus"),
         "updated": (status.get("lastUpdatePostDateStruct") or {}).get("date"),
+        "start": (status.get("startDateStruct") or {}).get("date"),
         "conditions": [c.strip() for c in p.get("conditionsModule", {}).get("conditions") or [] if c.strip()],
     }
 
@@ -317,6 +356,90 @@ def evidence_codes(record, pattern):
     return out
 
 
+def safe_link_keys(record):
+    """{intervention index: normalized linked names that only this
+    intervention carries}, the same guard as evidence_codes: a name in
+    otherNames or parentheses says "same drug" only if no other
+    intervention in the trial also uses it."""
+    ivs = record["study"]["protocolSection"].get("armsInterventionsModule", {}).get("interventions") or []
+    links = [{normalize_name(n) for n in linked_names(iv)} for iv in ivs]
+    carried = [links[i] | {normalize_name(iv.get("name") or "")} for i, iv in enumerate(ivs)]
+    out = {}
+    for i in range(len(ivs)):
+        others = set().union(*(carried[j] for j in range(len(ivs)) if j != i))
+        out[i] = {k for k in links[i] - others if k}
+    return out
+
+
+def merge_linked(groups, veto):
+    """Merge groups whose records name each other (fix of 2026-12-05).
+
+    Two groups are joined when a trial record lists one group's name as
+    another name (otherNames or parentheses) of the other group's drug, in
+    an intervention no other drug in that trial shares the name with, and
+    exactly one of the two names is a bare compound code.
+    Pairs in ``veto`` (frozensets of normalized names, from
+    drug_aliases.json "do_not_merge") are never joined. Returns
+    (merged groups, [(merged key, member keys, evidence NCT IDs)]).
+    """
+    parent = {k: k for k in groups}
+
+    def find(k):
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    def is_code(k):
+        return bool(re.fullmatch(CODE_ONLY, k))
+
+    evidence = defaultdict(set)
+    for key in sorted(groups):
+        for other, ncts in sorted(groups[key].safe_links.items()):
+            if other == key or other not in groups or frozenset((key, other)) in veto:
+                continue
+            # Only code <-> name links: a bare compound code and another name
+            # for it. Name <-> name links are left alone: regimen entries
+            # ("Chemotherapy", otherNames "carboplatin, paclitaxel") would
+            # chain unrelated drugs together.
+            if is_code(key) == is_code(other) or len(key) < 3 or len(other) < 3:
+                continue
+            if "," in key or "," in other:  # comma lists name several drugs
+                continue
+            a, b = find(key), find(other)
+            if a != b:
+                parent[max(a, b)] = min(a, b)
+            evidence[frozenset((key, other))] |= ncts
+
+    clusters = defaultdict(list)
+    for k in sorted(groups):
+        clusters[find(k)].append(k)
+    merged, report = {}, []
+    for members in clusters.values():
+        if len(members) == 1:
+            merged[members[0]] = groups[members[0]]
+            continue
+        # Representative: the most-mentioned name that is not a bare code.
+        def weight(k):
+            return (not re.fullmatch(CODE_ONLY, k), sum(groups[k].raw_names.values()), -len(k), k)
+        rep = max(members, key=weight)
+        g = Group(rep)
+        for k in members:
+            m = groups[k]
+            g.raw_names.update(m.raw_names)
+            g.linked |= m.linked
+            g.trials.update(m.trials)
+            g.sponsors.update(m.sponsors)
+            g.code_evidence.update(m.code_evidence)
+            g.name_code_mentions += m.name_code_mentions
+            for n, ncts in m.safe_links.items():
+                g.safe_links.setdefault(n, set()).update(ncts)
+        merged[rep] = g
+        ncts = sorted(set().union(*(v for pair, v in evidence.items() if pair <= set(members))))
+        report.append((rep, members, ncts))
+    return merged, report
+
+
 def drug_mentions(record):
     """Yield (index, raw_name, intervention) for drug/biological
     interventions not confined to comparator arms and not placebo or
@@ -336,7 +459,7 @@ def drug_mentions(record):
         yield index, name, iv
 
 
-def build_company(company, trials, aliases, owned, prefixes, pending):
+def build_company(company, trials, aliases, owned, prefixes, pending, veto=frozenset()):
     """Return (assets, queue_rows, stats) for one company."""
     own_re, pending_re = code_pattern(prefixes), code_pattern(pending)
     decisions = owned.get(company, {"owned": set(), "not_owned": set()})
@@ -346,15 +469,19 @@ def build_company(company, trials, aliases, owned, prefixes, pending):
     for nct, record in trials.items():
         summary = trial_summary(nct, record)
         codes = evidence_codes(record, own_re)
+        safe = safe_link_keys(record)
         mentioned = False
         for index, raw, iv in drug_mentions(record):
             mentioned = True
             norm = normalize_name(raw)
             target = combos if is_combination(raw) else groups
             key = norm if target is combos else aliases.get(norm, (norm, None))[0]
+            links = {aliases.get(k, (k, None))[0] for k in safe.get(index, ())}
             target.setdefault(key, Group(key)).add(
-                raw, iv, summary, codes.get(index, ()), bool(_codes([raw], own_re)))
+                raw, iv, summary, codes.get(index, ()), bool(_codes([raw], own_re)), links)
         trials_with_drug += mentioned
+
+    groups, merges = merge_linked(groups, veto)
 
     preferred = {k: disp for _, (k, disp) in aliases.items()}
 
@@ -391,7 +518,9 @@ def build_company(company, trials, aliases, owned, prefixes, pending):
     # Ownership resting on a single otherNames mention: excluded, listed.
     for key, a in assets.items():
         g = groups[key]
-        if g.name_code_mentions == 0 and sum(g.code_evidence.values()) == 1 and a["ownership_evidence"].startswith("code"):
+        approved = decisions["owned"] & {g.key, *map(normalize_name, names_of(g))}
+        if (g.name_code_mentions == 0 and sum(g.code_evidence.values()) == 1
+                and a["ownership_evidence"].startswith("code") and not approved):
             a["status"], a["exclusion_reason"] = "excluded", "single otherNames code mention"
             queue.append(queue_row(company, g, "excluded: ownership rests on a single otherNames code",
                                    a["ownership_evidence"]))
@@ -430,14 +559,21 @@ def build_company(company, trials, aliases, owned, prefixes, pending):
         "queue_combinations": sum(1 for r in queue if r["reason"].startswith("combination")),
         "assets_weak_evidence": sum(1 for r in queue if "single otherNames" in r["reason"]),
     }
-    return assets, queue, stats
+    stats["merged_groups"] = len(merges)
+    merge_rows = [{"company": company, "asset_id": rep,
+                   "status": assets[rep]["status"] if rep in assets else "not owned",
+                   "merged_names": " | ".join(members), "evidence_trials": " ".join(ncts[:10]),
+                   "evidence_trial_count": len(ncts)} for rep, members, ncts in merges]
+    return assets, queue, stats, merge_rows
 
 
 def asset_record(company, g, preferred, evidence):
     trials = list(g.trials.values())
     reached = [t["phase"] for t in trials if t["phase"] is not None and t["status"] != "WITHDRAWN"]
     highest = max(reached) if reached else None
-    by_count = sorted(g.raw_names.items(), key=lambda kv: (-kv[1], len(kv[0])))
+    # Prefer a real name over a bare code ("risvutatug rezetecan" over "GSK5764227").
+    by_count = sorted(g.raw_names.items(),
+                      key=lambda kv: (bool(re.fullmatch(CODE_ONLY, normalize_name(kv[0]))), -kv[1], len(kv[0]), kv[0]))
     return {
         "company": company,
         "asset_id": g.key,
@@ -456,7 +592,8 @@ def asset_record(company, g, preferred, evidence):
         "exclusion_reason": "",
         "nct_ids": sorted(g.trials),
         "trials": [{"nct_id": t["nct_id"], "phase_rank": t["phase"], "status": t["status"],
-                    "conditions": t["conditions"]} for t in sorted(trials, key=lambda t: t["nct_id"])],
+                    "role": t["role"], "start": t["start"], "conditions": t["conditions"]}
+                   for t in sorted(trials, key=lambda t: t["nct_id"])],
     }
 
 
@@ -488,20 +625,21 @@ ASSET_CSV_COLUMNS = ["company", "asset_id", "preferred_name", "status", "exclusi
 
 def build_all():
     sponsors = load_sponsors()
-    aliases, owned, prefixes = load_aliases(), load_owned(), load_code_prefixes()
-    all_assets, all_queue, all_stats = [], [], {}
+    aliases, owned, prefixes, veto = load_aliases(), load_owned(), load_code_prefixes(), load_veto()
+    all_assets, all_queue, all_stats, all_merges = [], [], {}, []
     for company in sponsors:
         trials = load_trials(company, sponsors)
         own, pend = prefixes.get(company, ([], []))
-        assets, queue, stats = build_company(company, trials, aliases, owned, own, pend)
+        assets, queue, stats, merges = build_company(company, trials, aliases, owned, own, pend, veto)
+        all_merges.extend(merges)
         all_assets.extend(sorted(assets.values(), key=lambda a: (-(a["highest_phase_rank"] or -1), -a["trial_count"])))
         all_queue.extend(queue)
         all_stats[company] = stats
     all_queue.sort(key=lambda r: (-r["trial_count"], r["company"], r["normalized_name"]))
-    return all_assets, all_queue, all_stats
+    return all_assets, all_queue, all_stats, all_merges
 
 
-def write_outputs(assets, queue):
+def write_outputs(assets, queue, merges=()):
     OUTPUT.mkdir(exist_ok=True)
     (OUTPUT / "assets.json").write_text(json.dumps(assets, indent=2, ensure_ascii=False), encoding="utf-8")
     with open(OUTPUT / "assets.csv", "w", newline="", encoding="utf-8") as fh:
@@ -514,20 +652,26 @@ def write_outputs(assets, queue):
         w = csv.DictWriter(fh, fieldnames=QUEUE_COLUMNS)
         w.writeheader()
         w.writerows(queue)
+    with open(MERGES_PATH, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["company", "asset_id", "status", "merged_names",
+                                           "evidence_trial_count", "evidence_trials"])
+        w.writeheader()
+        w.writerows(sorted(merges, key=lambda m: (m["company"], m["asset_id"])))
 
 
 def main():
-    assets, queue, stats = build_all()
-    write_outputs(assets, queue)
+    assets, queue, stats, merges = build_all()
+    write_outputs(assets, queue, merges)
     print("assets = counted assets; excl-dup / excl-weak = excluded as possible duplicate / weak evidence")
     print(f"{'company':<12} {'trials':>6} {'w/ drug':>7} {'w/ asset':>8} {'assets':>6} "
-          f"{'excl-dup':>8} {'excl-weak':>9} {'queue: no-owner':>15} {'combos':>6}")
+          f"{'excl-dup':>8} {'excl-weak':>9} {'queue: no-owner':>15} {'combos':>6} {'merged':>6}")
     for c, s in stats.items():
         print(f"{c:<12} {s['trial_records']:>6} {s['trials_with_drug_mentions']:>7} "
               f"{s['trials_with_owned_asset']:>8} {s['assets']:>6} {s['assets_with_possible_alias']:>8} "
               f"{s['assets_weak_evidence']:>9} "
-              f"{s['queue_no_ownership']:>15} {s['queue_combinations']:>6}")
-    print(f"\nwrote output/assets.json, output/assets.csv, {UNMATCHED_PATH.relative_to(ROOT)} ({len(queue)} rows)")
+              f"{s['queue_no_ownership']:>15} {s['queue_combinations']:>6} {s['merged_groups']:>6}")
+    print(f"\nwrote output/assets.json, output/assets.csv, {UNMATCHED_PATH.relative_to(ROOT)} ({len(queue)} rows),"
+          f" {MERGES_PATH.relative_to(ROOT)} ({len(merges)} merges)")
     return 0
 
 

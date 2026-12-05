@@ -1,63 +1,233 @@
 {
-  "_format": [
-    "Molecule identity: each entry names ONE drug and every name it is registered under.",
-    "'preferred': display name used for the asset. 'names': other names that are the same molecule (code names, older generic names). Names are matched after the same normalization assets.py applies (case, whitespace, dose, dosage form, salt suffix), so list each name once in any capitalization.",
-    "'evidence': where the equivalence was verified; for seeded entries, a trial record whose intervention states both names.",
-    "Applies across companies (molecule identity does not depend on sponsor). A name may appear in only one entry.",
-    "Ownership is separate: an alias merges names, it does not make a drug a company's asset (see code_prefixes in sponsors.json and owned_drugs.json)."
+ "_format": [
+  "Molecule identity: each entry names ONE drug and every name it is registered under.",
+  "'preferred': display name used for the asset. 'names': other names that are the same molecule (code names, older generic names). Names are matched after the same normalization assets.py applies (case, whitespace, dose, dosage form, salt suffix), so list each name once in any capitalization.",
+  "'evidence': where the equivalence was verified; for seeded entries, a trial record whose intervention states both names.",
+  "Applies across companies (molecule identity does not depend on sponsor). A name may appear in only one entry.",
+  "Ownership is separate: an alias merges names, it does not make a drug a company's asset (see code_prefixes in sponsors.json and owned_drugs.json).",
+  "\"do_not_merge\": [name, name] pairs that pipeline.assets must never join automatically (see curation/auto_merges.csv for what it joined)."
+ ],
+ "aliases": [
+  {
+   "preferred": "Retatrutide",
+   "names": [
+    "LY3437943"
+   ],
+   "evidence": "NCT06354660: intervention 'Retatrutide', otherNames ['LY3437943'] (15 interventions state both)"
+  },
+  {
+   "preferred": "Tirzepatide",
+   "names": [
+    "LY3298176"
+   ],
+   "evidence": "NCT06937086: intervention 'Tirzepatide', otherNames ['LY3298176'] (60 interventions)"
+  },
+  {
+   "preferred": "Durvalumab",
+   "names": [
+    "MEDI4736"
+   ],
+   "evidence": "NCT05137262: 'Durvalumab', otherNames ['MEDI4736']; NCT02546661: 'MEDI4736', otherNames ['Durvalumab'] (139 interventions)"
+  },
+  {
+   "preferred": "Osimertinib",
+   "names": [
+    "AZD9291"
+   ],
+   "evidence": "NCT06350097: 'Osimertinib', otherNames ['Osimertinib: Tagrisso, AZD9291'] (34 interventions)"
+  },
+  {
+   "preferred": "Atezolizumab",
+   "names": [
+    "MPDL3280A",
+    "RO5541267"
+   ],
+   "evidence": "NCT02763579: 'Atezolizumab (MPDL3280A), ...', otherNames ['MPDL3280A, RO5541267, Tecentriq'] (74 interventions)"
+  },
+  {
+   "preferred": "Dupilumab",
+   "names": [
+    "SAR231893",
+    "REGN668"
+   ],
+   "evidence": "NCT02612454: 'Dupilumab', otherNames ['DUPIXENT®', 'REGN668', 'SAR231893'] (63 interventions)"
+  },
+  {
+   "preferred": "Dostarlimab",
+   "names": [
+    "TSR-042",
+    "GSK4057190",
+    "Jemperli"
+   ],
+   "evidence": "NCT05723562: 'Dostarlimab', otherNames ['JEMPERLI', 'dostarlimab-gxly', 'TSR-042', 'GSK4057190'] (14 interventions)"
+  },
+  {
+   "preferred": "Salbutamol",
+   "names": [
+    "AH3365",
+    "Ventolin"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound AH3365 = salbutamol"
+  },
+  {
+   "preferred": "Belimumab",
+   "names": [
+    "GSK1550188",
+    "Benlysta"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK1550188 = belimumab"
+  },
+  {
+   "preferred": "Efimosfermin alfa",
+   "names": [
+    "GSK6519754"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK6519754 = efimosfermin alfa"
+  },
+  {
+   "preferred": "Depemokimab",
+   "names": [
+    "GSK3511294",
+    "Exdensur"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK3511294 = depemokimab"
+  },
+  {
+   "preferred": "Felcorekibart",
+   "names": [
+    "GSK5784283"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK5784283 = felcorekibart"
+  },
+  {
+   "preferred": "Gatuzosiran",
+   "names": [
+    "GSK4532990"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK4532990 = gatuzosiran"
+  },
+  {
+   "preferred": "Camlipixant",
+   "names": [
+    "GSK5464714"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK5464714 = camlipixant"
+  },
+  {
+   "preferred": "Ozureprubart",
+   "names": [
+    "GSK6775388"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK6775388 = ozureprubart"
+  },
+  {
+   "preferred": "Belantamab mafodotin",
+   "names": [
+    "GSK2857916",
+    "Blenrep"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK2857916 = belantamab mafodotin"
+  },
+  {
+   "preferred": "Zidesamtinib",
+   "names": [
+    "GSK6739059",
+    "Jideytro"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK6739059 = zidesamtinib"
+  },
+  {
+   "preferred": "Neladalkib",
+   "names": [
+    "GSK6739060"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK6739060 = neladalkib"
+  },
+  {
+   "preferred": "Mocertatug rezetecan",
+   "names": [
+    "GSK5733584"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK5733584 = mocertatug rezetecan"
+  },
+  {
+   "preferred": "Risvutatug rezetecan",
+   "names": [
+    "GSK5764227"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK5764227 = risvutatug rezetecan"
+  },
+  {
+   "preferred": "Velzatinib",
+   "names": [
+    "GSK6042981"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK6042981 = velzatinib"
+  },
+  {
+   "preferred": "Niraparib",
+   "names": [
+    "GSK3985771",
+    "Zejula"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK3985771 = niraparib"
+  },
+  {
+   "preferred": "Momelotinib",
+   "names": [
+    "GSK3070785"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK3070785 = momelotinib"
+  },
+  {
+   "preferred": "Belantamab",
+   "names": [
+    "GSK2857914"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK2857914 = belantamab"
+  },
+  {
+   "preferred": "Cabotegravir",
+   "names": [
+    "GSK1265744"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK1265744 = cabotegravir"
+  },
+  {
+   "preferred": "Bepirovirsen",
+   "names": [
+    "GSK3228836",
+    "Hibsago"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK3228836 = bepirovirsen"
+  },
+  {
+   "preferred": "Alpibectir",
+   "names": [
+    "GSK3729098"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound BVL-GSK3729098 = alpibectir"
+  },
+  {
+   "preferred": "Ganfeborole",
+   "names": [
+    "GSK3036656"
+   ],
+   "evidence": "GSK 3Q2026 pipeline list (gsk.com/en-gb/innovation/pipeline, downloaded 2026-12-05): compound GSK3036656 = ganfeborole"
+  }
+ ],
+ "do_not_merge": [
+  [
+   "GSK1265744",
+   "etravirine"
   ],
-  "aliases": [
-    {
-      "preferred": "Retatrutide",
-      "names": [
-        "LY3437943"
-      ],
-      "evidence": "NCT06354660: intervention 'Retatrutide', otherNames ['LY3437943'] (15 interventions state both)"
-    },
-    {
-      "preferred": "Tirzepatide",
-      "names": [
-        "LY3298176"
-      ],
-      "evidence": "NCT06937086: intervention 'Tirzepatide', otherNames ['LY3298176'] (60 interventions)"
-    },
-    {
-      "preferred": "Durvalumab",
-      "names": [
-        "MEDI4736"
-      ],
-      "evidence": "NCT05137262: 'Durvalumab', otherNames ['MEDI4736']; NCT02546661: 'MEDI4736', otherNames ['Durvalumab'] (139 interventions)"
-    },
-    {
-      "preferred": "Osimertinib",
-      "names": [
-        "AZD9291"
-      ],
-      "evidence": "NCT06350097: 'Osimertinib', otherNames ['Osimertinib: Tagrisso, AZD9291'] (34 interventions)"
-    },
-    {
-      "preferred": "Atezolizumab",
-      "names": [
-        "MPDL3280A",
-        "RO5541267"
-      ],
-      "evidence": "NCT02763579: 'Atezolizumab (MPDL3280A), ...', otherNames ['MPDL3280A, RO5541267, Tecentriq'] (74 interventions)"
-    },
-    {
-      "preferred": "Dupilumab",
-      "names": [
-        "SAR231893",
-        "REGN668"
-      ],
-      "evidence": "NCT02612454: 'Dupilumab', otherNames ['DUPIXENT®', 'REGN668', 'SAR231893'] (63 interventions)"
-    },
-    {
-      "preferred": "Dostarlimab",
-      "names": [
-        "TSR-042",
-        "GSK4057190"
-      ],
-      "evidence": "NCT05723562: 'Dostarlimab', otherNames ['JEMPERLI', 'dostarlimab-gxly', 'TSR-042', 'GSK4057190'] (14 interventions)"
-    }
+  [
+   "GW572016",
+   "midazolam"
+  ],
+  [
+   "GSK2140944",
+   "single"
   ]
+ ]
 }

@@ -13,7 +13,9 @@ asset is checked in this order and the first reason that applies excludes
 it:
 
 1. No ongoing trial: none of its trials is recruiting, active (not
-   recruiting), not yet recruiting or enrolling by invitation. Not pipeline.
+   recruiting), not yet recruiting or enrolling by invitation with the
+   company as LEAD sponsor; "active, not recruiting" trials that started
+   more than STALE_ACTIVE_YEARS (5) years ago don't count. Not pipeline.
 2. Marketed: its highest phase is Phase 4. Reported separately.
 3. No phase recorded on any of its trials.
 4. Early Phase 1: phase_success.json has no Early Phase 1 rows.
@@ -52,6 +54,26 @@ ASSET_TABLE_PATH = ROOT / "output" / "pipeline_assets.csv"
 
 PHASES = ["Phase 1", "Phase 2", "Phase 3"]
 ONGOING = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION"}
+# "Active, not recruiting" trials that started longer ago than this no longer
+# make a drug ongoing: long-running platform trials keep that status for
+# years after the sponsor has dropped a drug (decision of 2026-12-05).
+STALE_ACTIVE_YEARS = 5
+
+
+def is_ongoing(trial, today=None):
+    """A trial keeps its drug in the pipeline only if it is ongoing, the
+    company is its LEAD sponsor (collaborator-only trials don't count), and
+    it is not an "active, not recruiting" trial that started more than
+    STALE_ACTIVE_YEARS ago. Recruiting trials count whatever their age."""
+    if trial["status"] not in ONGOING or trial.get("role") != "lead":
+        return False
+    if trial["status"] == "ACTIVE_NOT_RECRUITING":
+        today = today or dt.date.today()
+        start = trial.get("start") or ""
+        cutoff = f"{today.year - STALE_ACTIVE_YEARS:04d}-{today.month:02d}"
+        if start and start[:7] < cutoff:
+            return False
+    return True
 
 EXCLUSION_ORDER = [
     "no ongoing trial",
@@ -124,7 +146,7 @@ def classify_asset(asset, area_row, cells):
     """Return (reason or None, area, phase, probability, source)."""
     area = area_row["area"] if area_row else None
     phase = asset["highest_phase"]
-    if not any(t["status"] in ONGOING for t in asset["trials"]):
+    if not any(is_ongoing(t) for t in asset["trials"]):
         return EXCLUSION_ORDER[0], area, phase, None, ""
     if phase == "Phase 4":
         return EXCLUSION_ORDER[1], area, phase, None, ""
@@ -152,7 +174,7 @@ def weight_all(cells, market_caps):
             "phase": phase or "", "area": area or "", "probability": "" if prob is None else prob,
             "source": source, "status": "weighted" if reason is None else "excluded",
             "exclusion_reason": reason or "",
-            "ongoing_trials": sum(1 for t in a["trials"] if t["status"] in ONGOING),
+            "ongoing_trials": sum(1 for t in a["trials"] if is_ongoing(t)),
             "trial_count": a["trial_count"],
         })
 

@@ -1,0 +1,63 @@
+{
+  "_format": [
+    "Molecule identity: each entry names ONE drug and every name it is registered under.",
+    "'preferred': display name used for the asset. 'names': other names that are the same molecule (code names, older generic names). Names are matched after the same normalization assets.py applies (case, whitespace, dose, dosage form, salt suffix), so list each name once in any capitalization.",
+    "'evidence': where the equivalence was verified; for seeded entries, a trial record whose intervention states both names.",
+    "Applies across companies (molecule identity does not depend on sponsor). A name may appear in only one entry.",
+    "Ownership is separate: an alias merges names, it does not make a drug a company's asset (see code_prefixes in sponsors.json and owned_drugs.json)."
+  ],
+  "aliases": [
+    {
+      "preferred": "Retatrutide",
+      "names": [
+        "LY3437943"
+      ],
+      "evidence": "NCT06354660: intervention 'Retatrutide', otherNames ['LY3437943'] (15 interventions state both)"
+    },
+    {
+      "preferred": "Tirzepatide",
+      "names": [
+        "LY3298176"
+      ],
+      "evidence": "NCT06937086: intervention 'Tirzepatide', otherNames ['LY3298176'] (60 interventions)"
+    },
+    {
+      "preferred": "Durvalumab",
+      "names": [
+        "MEDI4736"
+      ],
+      "evidence": "NCT05137262: 'Durvalumab', otherNames ['MEDI4736']; NCT02546661: 'MEDI4736', otherNames ['Durvalumab'] (139 interventions)"
+    },
+    {
+      "preferred": "Osimertinib",
+      "names": [
+        "AZD9291"
+      ],
+      "evidence": "NCT06350097: 'Osimertinib', otherNames ['Osimertinib: Tagrisso, AZD9291'] (34 interventions)"
+    },
+    {
+      "preferred": "Atezolizumab",
+      "names": [
+        "MPDL3280A",
+        "RO5541267"
+      ],
+      "evidence": "NCT02763579: 'Atezolizumab (MPDL3280A), ...', otherNames ['MPDL3280A, RO5541267, Tecentriq'] (74 interventions)"
+    },
+    {
+      "preferred": "Dupilumab",
+      "names": [
+        "SAR231893",
+        "REGN668"
+      ],
+      "evidence": "NCT02612454: 'Dupilumab', otherNames ['DUPIXENT®', 'REGN668', 'SAR231893'] (63 interventions)"
+    },
+    {
+      "preferred": "Dostarlimab",
+      "names": [
+        "TSR-042",
+        "GSK4057190"
+      ],
+      "evidence": "NCT05723562: 'Dostarlimab', otherNames ['JEMPERLI', 'dostarlimab-gxly', 'TSR-042', 'GSK4057190'] (14 interventions)"
+    }
+  ]
+}

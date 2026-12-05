@@ -6,7 +6,10 @@
     "'excluded': strings seen during discovery and deliberately left out, with the reason. Not used by code; kept so decisions are auditable.",
     "Rules applied: include the parent, its subsidiaries and acquired companies (including their pre-acquisition names) and historical parent names; exclude partners, joint strings naming other companies, foundations, unrelated name collisions. Chugai is excluded for now.",
     "To add a company: run `python -m pipeline.discover_sponsors \"<name>\" [--term <former name>]`, then add an entry below.",
-    "Discovery output behind these lists: curation/sponsor_discovery/*.csv (generated 2026-12-05, interventional trials, all site countries; variants found in the second pass came from North American trials)."
+    "Discovery output behind these lists: curation/sponsor_discovery/*.csv (generated 2026-12-05, interventional trials, all site countries; variants found in the second pass came from North American trials).",
+    "'code_prefixes': drug code-name prefixes that count as ownership evidence for this company (Stage 3). A drug is the company's asset only if one of its names carries one of these prefixes, an alias in drug_aliases.json links it to such a name, or it is listed in owned_drugs.json. Each prefix notes the approved entity it belongs to.",
+    "'pending_code_prefixes': prefixes seen in this company's lead-sponsored trials that are NOT tied to an entity in 'variants' (partners, licensors, unlisted acquisitions, or not code names at all). Ignored by code; drugs carrying them land in the review queue. Move a prefix to 'code_prefixes' to accept it.",
+    "Prefix matching: the prefix must start a word and be followed by digits (optionally after '-' or a space): at least 4 digits for 2-letter prefixes, 3 for longer ones; numbers followed by a dose unit never match (so 'metformin SR 500 mg' is not an SR code)."
   ],
   "companies": {
     "AstraZeneca": {
@@ -45,7 +48,30 @@
           "name": "Dentsply Astra tech",
           "reason": "different organisation that only shares part of the name"
         }
-      ]
+      ],
+      "code_prefixes": {
+        "AZD": "AstraZeneca",
+        "ZD": "Zeneca (historical AstraZeneca codes)",
+        "MEDI": "MedImmune",
+        "ALXN": "Alexion",
+        "ACH": "Achillion",
+        "PRT": "Portola",
+        "ACP": "Acerta"
+      },
+      "pending_code_prefixes": {
+        "BMS": "Bristol-Myers Squibb codes (partner era)",
+        "DS": "Daiichi Sankyo (partner)",
+        "CAT": "Cambridge Antibody Technology (not in variants)",
+        "AC": "Amylin codes",
+        "NKTR": "Nektar (licensor)",
+        "ARRY": "Array BioPharma (licensor)",
+        "CIN": "CinCor (not in variants)",
+        "WTX": "Wilson Therapeutics (not in variants)",
+        "TC": "Targacept (partner)",
+        "ABT": "Abbott/AbbVie",
+        "CP": "Pfizer",
+        "LY": "Eli Lilly (partner)"
+      }
     },
     "Eli Lilly": {
       "ticker": "LLY",
@@ -93,7 +119,29 @@
           "name": "Morphic Medical Inc.",
           "reason": "different organisation that only shares part of the name"
         }
-      ]
+      ],
+      "code_prefixes": {
+        "LY": "Eli Lilly",
+        "LLY": "Eli Lilly",
+        "LOXO": "Loxo Oncology",
+        "MORF": "Morphic",
+        "DC": "DICE Therapeutics",
+        "PNT": "POINT Biopharma",
+        "IC": "ICOS"
+      },
+      "pending_code_prefixes": {
+        "IMC": "ImClone (not in variants)",
+        "AMG": "Amgen",
+        "INCB": "Incyte (partner)",
+        "MK": "Merck",
+        "MEDI": "MedImmune/AstraZeneca",
+        "BMS": "Bristol-Myers Squibb",
+        "CS": "Daiichi Sankyo/Sankyo codes",
+        "STX": "Scorpion Therapeutics? (unverified)",
+        "AM": "unverified",
+        "VERVE": "Verve Therapeutics (not in variants)",
+        "COV": "unverified"
+      }
     },
     "Roche": {
       "ticker": "RHHBY",
@@ -227,7 +275,33 @@
           "name": "Sebastián Roche, MD",
           "reason": "different organisation that only shares part of the name"
         }
-      ]
+      ],
+      "code_prefixes": {
+        "RO": "Hoffmann-La Roche",
+        "RG": "Roche",
+        "GDC": "Genentech",
+        "MPDL": "Genentech",
+        "MTIG": "Genentech",
+        "DCDS": "Genentech",
+        "UTTR": "Genentech",
+        "MABT": "Genentech",
+        "MHAA": "Genentech",
+        "MEHD": "Genentech",
+        "MPSK": "Genentech",
+        "MSTT": "Genentech"
+      },
+      "pending_code_prefixes": {
+        "GA": "Glycart (not in variants)",
+        "ACE": "Chugai (excluded for now)",
+        "RVT": "Roivant (partner)",
+        "XL": "Exelixis (partner)",
+        "ABT": "AbbVie (partner)",
+        "RXDX": "Ignyta (not in variants)",
+        "PRM": "Promedior (not in variants)",
+        "ANA": "Anadys (not in variants)",
+        "PRO": "unverified",
+        "CT": "unverified"
+      }
     },
     "Sanofi": {
       "ticker": "SNY",
@@ -280,7 +354,33 @@
           "name": "Institut Pasteur",
           "reason": "different organisation that only shares part of the name"
         }
-      ]
+      ],
+      "code_prefixes": {
+        "SAR": "Sanofi",
+        "SR": "Sanofi Recherche (historical)",
+        "SSR": "Sanofi-Synthelabo",
+        "SL": "Synthelabo (historical)",
+        "AVE": "Aventis",
+        "XRP": "Aventis / Rhone-Poulenc Rorer (historical)",
+        "GZ": "Genzyme",
+        "GENZ": "Genzyme",
+        "SP": "Sanofi Pasteur",
+        "KD": "Kadmon",
+        "BIVV": "Bioverativ",
+        "PRN": "Principia"
+      },
+      "pending_code_prefixes": {
+        "HOE": "Hoechst (historical, not in variants)",
+        "HMR": "Hoechst Marion Roussel (historical, not in variants)",
+        "REGN": "Regeneron (partner, excluded)",
+        "BLU": "Blueprint Medicines (not in variants)",
+        "AMD": "AnorMED (not in variants)",
+        "GC": "unverified",
+        "BSI": "BiPar (not in variants)",
+        "XL": "Exelixis (partner)",
+        "ZD": "AstraZeneca",
+        "BIIB": "Biogen (partner)"
+      }
     },
     "GSK": {
       "ticker": "GSK",
@@ -326,7 +426,30 @@
           "name": "Bellus Medical, LLC",
           "reason": "different organisation that only shares part of the name"
         }
-      ]
+      ],
+      "code_prefixes": {
+        "GSK": "GSK",
+        "GW": "Glaxo Wellcome",
+        "GI": "Glaxo (historical)",
+        "SB": "SmithKline Beecham",
+        "VH": "ViiV Healthcare",
+        "TSR": "Tesaro",
+        "HGS": "Human Genome Sciences",
+        "SRT": "Sirtris",
+        "RPT": "RAPT Therapeutics"
+      },
+      "pending_code_prefixes": {
+        "BLU": "Bellus Health (BLU-5937)? unverified",
+        "CYT": "Cytopia/Sierra Oncology momelotinib? unverified",
+        "UK": "Pfizer UK- codes (maraviroc, now ViiV)",
+        "BMS": "Bristol-Myers Squibb",
+        "CV": "CureVac (partner)",
+        "DL": "unverified",
+        "FSC": "unverified",
+        "GS": "Gilead?",
+        "HFA": "propellant name, not a code",
+        "CRM": "CRM197 carrier protein, not a code"
+      }
     }
   }
 }

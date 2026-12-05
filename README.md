@@ -62,12 +62,20 @@ Run from the repository root:
 python -m pipeline.discover_sponsors "Eli Lilly"   # list sponsor-name strings + trial counts
 python -m pipeline.fetch                           # fetch/cache trials for curation/sponsors.json
 python -m pipeline.fetch --refresh                 # ignore the cache and re-fetch
+python -m pipeline.assets                          # trials -> assets + review queue
 ```
 
 - `curation/sponsors.json`: hand-curated map of parent company → exact
   sponsor-name strings (subsidiaries, acquired companies, historical names).
 - `cache/trials/`: raw API responses, unmodified, keyed by company,
   sponsor string and fetch date (git-ignored; about 250 MB for five companies).
+- `python -m pipeline.assets` groups trials into assets (one asset = one drug)
+  and writes `output/assets.json` / `.csv` plus the review queue
+  `curation/unmatched_drugs.csv`. A drug counts as a company's asset only
+  with ownership evidence: its code prefix (`code_prefixes` in
+  `sponsors.json`), an alias (`curation/drug_aliases.json`) or your
+  approval (`curation/owned_drugs.json`). Combination names are never
+  split automatically; mixed-phase trials count at the lower phase.
 - Scope: interventional trials with at least one site in the countries in
   `config.CTGOV_LOCATION_COUNTRIES` (US, Canada, Mexico), where a curated
   sponsor string is the lead sponsor or a collaborator. Each trial records

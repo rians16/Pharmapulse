@@ -1,0 +1,30 @@
+{
+  "_format": [
+    "Your ownership decisions for drugs with no code-name evidence (Stage 3).",
+    "'owned': drug names (any registered name, any case) to count as this company's assets even without a code prefix, e.g. marketed drugs registered only by generic name.",
+    "'not_owned': names you have reviewed and rejected (comparators, backbones, partner drugs). They are dropped from curation/unmatched_drugs.csv so the queue only holds undecided names.",
+    "A name in 'not_owned' is never counted, even if it carries a code prefix."
+  ],
+  "companies": {
+    "AstraZeneca": {
+      "owned": [],
+      "not_owned": []
+    },
+    "Eli Lilly": {
+      "owned": [],
+      "not_owned": []
+    },
+    "Roche": {
+      "owned": [],
+      "not_owned": []
+    },
+    "Sanofi": {
+      "owned": [],
+      "not_owned": []
+    },
+    "GSK": {
+      "owned": [],
+      "not_owned": []
+    }
+  }
+}

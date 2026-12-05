@@ -14,3 +14,6 @@ Figure_*.png
 
 # Raw ClinicalTrials.gov responses (large; regenerate with python -m pipeline.fetch)
 cache/
+
+# Derived pipeline outputs (regenerate with python -m pipeline.assets)
+output/

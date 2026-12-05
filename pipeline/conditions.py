@@ -55,6 +55,7 @@ AREAS = [
     "Respiratory", "Allergy", "Autoimmune/Immunology", "Gastroenterology",
     "Infectious disease", "Vaccines", "Neurology", "Psychiatry", "Ophthalmology",
     "Urology", "Dermatology", "Musculoskeletal", "Women's health",
+    "Transplant",  # added by review decision 2026-12-05
 ]
 NO_DISEASE = "No disease (healthy volunteers)"
 
@@ -93,7 +94,7 @@ AREA_RULES = {
         r"heart", r"cardiac", r"cardiovascular", r"coronary", r"myocardial", r"angina",
         r"atrial fibrillation", r"arrhythmi\w*", r"hypertension", r"atheroscler\w*",
         r"cardiomyopath\w*", r"aortic", r"peripheral arter\w*", r"acute coronary",
-        r"heart failure", r"embolism", r"thrombo(?!cytop)\w*", r"stroke", r"dyslipid\w*",
+        r"heart failure", r"embolism", r"thrombo(?!cyt)\w*", r"stroke", r"dyslipid\w*",
         r"hyperlipid\w*", r"hypercholesterol\w*", r"hypertriglycerid\w*",
     ],
     "Metabolic": [
@@ -124,7 +125,7 @@ AREA_RULES = {
         r"lupus", r"sle", r"rheumatoid", r"sj[oö]gren\w*", r"vasculitis", r"autoimmun\w*",
         r"ankylosing spondylitis", r"spondyloarthritis", r"psoria\w*", r"multiple sclerosis",
         r"myasthenia", r"crohn\w*", r"ulcerative colitis", r"inflammatory bowel",
-        r"graft[- ]versus[- ]host", r"gvhd", r"transplant\w*", r"sarcoidosis", r"uveitis",
+        r"graft[- ]versus[- ]host", r"gvhd", r"sarcoidosis", r"uveitis",
         r"atopic dermatitis", r"hidradenitis", r"neuromyelitis", r"immunodeficienc\w*",
     ],
     "Gastroenterology": [
@@ -139,7 +140,6 @@ AREA_RULES = {
         r"thrombocytop\w*", r"itp", r"neutropeni\w*", r"paroxysmal nocturnal", r"pnh",
         r"von willebrand", r"bleeding", r"coagul\w*", r"thrombo\w*", r"hemoglobin\w*",
         r"myelofibrosis", r"polycythemia", r"graft[- ]versus[- ]host", r"gvhd",
-        r"transplant\w*",  # boundary: transplantation is a procedure, not a disease
     ],
     "Neurology": [
         r"alzheimer\w*", r"parkinson\w*", r"epilep\w*", r"seizures?", r"migraine\w*",
@@ -179,7 +179,38 @@ AREA_RULES = {
         r"leiomyoma", r"polycystic ovary", r"pcos", r"postpartum", r"preterm", r"infertility",
         r"pregnan\w*", r"dysmenorrh\w*", r"heavy menstrual",
     ],
+    "Transplant": [
+        r"transplant\w*",
+    ],
 }
+
+# Review decisions for boundary diseases (made by the user, 2026-12-05).
+# Each is (pattern, winning area, areas it beats; "*" = every other area).
+# A decision applies when its pattern matches: the winner is added (it may
+# have no keyword of its own, e.g. "Pulmonary Embolism") and the beaten
+# areas are dropped. The condition is mapped
+# only if exactly one area is left, so a string naming two diseases
+# (e.g. "Type 2 Diabetes and Chronic Kidney Disease") stays unmapped.
+# Oncology and infectious precedence still apply first.
+DECISIONS = [
+    (r"diabet\w*|obes\w*|overweight", "Metabolic", {"Endocrine"}),
+    (r"asthma\w*", "Respiratory", {"Allergy"}),
+    (r"rheumatoid", "Musculoskeletal", {"Autoimmune/Immunology"}),
+    (r"osteoporosis", "Musculoskeletal", {"Endocrine"}),
+    (r"psoria\w*|atopic dermatitis|dermatitis,? atopic", "Dermatology",
+     {"Autoimmune/Immunology", "Allergy"}),
+    (r"multiple sclerosis", "Neurology", {"Autoimmune/Immunology"}),
+    (r"crohn\w*|ulcerative colitis|inflammatory bowel|ibd", "Gastroenterology",
+     {"Autoimmune/Immunology"}),
+    (r"dyslipid\w*|hyperlipid\w*|hypercholesterol\w*|hypertriglycerid\w*", "Cardiovascular",
+     {"Metabolic"}),
+    (r"venous thrombo\w*|thrombosis,? venous|thromboembol\w*|deep vein thrombosis|pulmonary embolism", "Hematology",
+     {"Cardiovascular", "Respiratory"}),
+    (r"diabetic macular (?:o)?edema", "Ophthalmology", {"Metabolic", "Endocrine"}),
+    (r"transplant\w*", "Transplant", "*"),
+]
+_DECISIONS = [(re.compile(r"(?<![\w-])(?:" + pat + r")(?![\w-])", re.I), win, lose)
+              for pat, win, lose in DECISIONS]
 
 _COMPILED = {area: re.compile(r"(?<![\w-])(?:" + "|".join(terms) + r")(?![\w-])", re.I)
              for area, terms in AREA_RULES.items()}
@@ -205,6 +236,17 @@ def classify(condition):
     for area in PRECEDENCE:
         if area in matched:
             return area, f"rule: {area} term '{matched[area]}' (takes precedence)", sorted(matched)
+    remaining, applied = dict(matched), []
+    for pattern, winner, losers in _DECISIONS:
+        m = pattern.search(key)
+        if m:
+            remaining = {a: t for a, t in remaining.items()
+                         if losers != "*" and a not in losers and a != winner}
+            remaining[winner] = m.group(0)
+            applied.append(f"'{m.group(0)}' -> {winner}")
+    if applied and len(remaining) == 1:
+        (area,) = remaining
+        return area, f"rule: review decision {'; '.join(applied)}", sorted(matched)
     if len(matched) == 1:
         (area, term), = matched.items()
         return area, f"rule: keyword '{term}'", [area]

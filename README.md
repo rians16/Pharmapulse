@@ -80,9 +80,11 @@ python -m pipeline.conditions                      # condition strings -> therap
 - `python -m pipeline.conditions` maps the condition strings found in the
   cache to therapeutic areas (`curation/conditions.json`, most frequent
   first) using keyword rules in `pipeline/conditions.py`. Cancer terms win
-  over organ terms, then infection terms. Diseases that sit on an area
-  boundary (diabetes, asthma, rheumatoid arthritis, psoriasis, MS, IBD...)
-  and anything no rule matches are left unmapped and listed in
+  over organ terms, then infection terms. Boundary diseases are settled by
+  the review decisions in `DECISIONS` (e.g. diabetes and obesity are
+  Metabolic, asthma Respiratory, transplantation its own Transplant area).
+  Remaining boundary diseases and anything no rule matches are left
+  unmapped and listed in
   `curation/unmapped_conditions.csv`. Entries you edit with a basis other
   than `rule: ...` survive regeneration. The Vaccines area cannot be read
   from condition text.

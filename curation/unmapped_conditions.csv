@@ -1,84 +1,38 @@
 condition,trial_count,companies,reason,candidate_areas
-Asthma,302,GSK (123) | AstraZeneca (118) | Sanofi (31) | Roche (29) | Eli Lilly (2),matched several areas,Allergy | Respiratory
-"Diabetes Mellitus, Type 2",258,Eli Lilly (111) | GSK (75) | Sanofi (39) | AstraZeneca (33) | Roche (3),matched several areas,Endocrine | Metabolic
-Type 2 Diabetes Mellitus,175,AstraZeneca (79) | Eli Lilly (48) | Sanofi (46) | GSK (21) | Roche (4),matched several areas,Endocrine | Metabolic
-Obesity,133,Eli Lilly (95) | AstraZeneca (17) | Sanofi (11) | Roche (6) | GSK (5),matched several areas,Endocrine | Metabolic
-Rheumatoid Arthritis,129,Roche (58) | AstraZeneca (24) | Eli Lilly (23) | Sanofi (21) | GSK (3),matched several areas,Autoimmune/Immunology | Musculoskeletal
-Type 2 Diabetes,117,AstraZeneca (53) | Eli Lilly (50) | Sanofi (15) | Roche (2) | GSK (2),matched several areas,Endocrine | Metabolic
-Overweight,79,Eli Lilly (68) | AstraZeneca (5) | Roche (3) | GSK (2) | Sanofi (1),matched several areas,Endocrine | Metabolic
-Multiple Sclerosis,60,Roche (26) | Sanofi (26) | Eli Lilly (4) | GSK (3) | AstraZeneca (1),matched several areas,Autoimmune/Immunology | Neurology
-Atopic Dermatitis,58,Eli Lilly (25) | Sanofi (17) | AstraZeneca (6) | Roche (5) | GSK (5),matched several areas,Allergy | Autoimmune/Immunology | Dermatology
-Psoriasis,45,Eli Lilly (23) | GSK (15) | Roche (4) | AstraZeneca (2) | Sanofi (1),matched several areas,Autoimmune/Immunology | Dermatology
-Diabetes Mellitus Type 2,43,Roche (38) | Eli Lilly (3) | AstraZeneca (1) | Sanofi (1),matched several areas,Endocrine | Metabolic
-Hypercholesterolemia,42,Sanofi (30) | Eli Lilly (6) | AstraZeneca (5) | GSK (1),matched several areas,Cardiovascular | Metabolic
-Type 1 Diabetes Mellitus,41,Sanofi (20) | Eli Lilly (15) | AstraZeneca (6),matched several areas,Endocrine | Metabolic
-"Diabetes Mellitus, Type 1",40,Eli Lilly (23) | Sanofi (9) | AstraZeneca (3) | GSK (3) | Roche (2),matched several areas,Endocrine | Metabolic
-Osteoporosis,34,Eli Lilly (15) | Sanofi (9) | GSK (9) | Roche (3),matched several areas,Endocrine | Musculoskeletal
-Ulcerative Colitis,33,Roche (13) | Eli Lilly (11) | Sanofi (6) | AstraZeneca (2) | GSK (1),matched several areas,Autoimmune/Immunology | Gastroenterology
-Diabetes Mellitus,32,Eli Lilly (11) | Sanofi (9) | AstraZeneca (7) | GSK (4) | Roche (2),matched several areas,Endocrine | Metabolic
-Diabetic Macular Edema,31,Roche (31),matched several areas,Endocrine | Metabolic | Ophthalmology
-Diabetes,29,Sanofi (11) | AstraZeneca (6) | Eli Lilly (5) | Roche (5) | GSK (3),matched several areas,Endocrine | Metabolic
-Crohn's Disease,28,Eli Lilly (8) | GSK (8) | AstraZeneca (5) | Sanofi (5) | Roche (2),matched several areas,Autoimmune/Immunology | Gastroenterology
 Pain,25,GSK (10) | AstraZeneca (6) | Eli Lilly (3) | Roche (3) | Sanofi (3),no rule matched,
 Hepatic Impairment,22,AstraZeneca (15) | Eli Lilly (2) | Roche (2) | Sanofi (2) | GSK (2),"population descriptor (pharmacology study), not a disease",
 Renal Impairment,21,AstraZeneca (11) | Sanofi (5) | Roche (3) | Eli Lilly (2),"population descriptor (pharmacology study), not a disease",
-Dyslipidemia,20,AstraZeneca (10) | Eli Lilly (4) | Sanofi (4) | Roche (1) | GSK (1),matched several areas,Cardiovascular | Metabolic
-"Dermatitis, Atopic",19,GSK (8) | Sanofi (5) | Eli Lilly (3) | Roche (2) | AstraZeneca (1),matched several areas,Allergy | Dermatology
-Hypertriglyceridemia,18,GSK (11) | AstraZeneca (6) | Eli Lilly (1),matched several areas,Cardiovascular | Metabolic
-Kidney Transplantation,17,Roche (10) | Sanofi (3) | AstraZeneca (2) | GSK (2),matched several areas,Autoimmune/Immunology | Hematology | Renal
-Venous Thromboembolism,17,Sanofi (11) | GSK (4) | AstraZeneca (1) | Roche (1),matched several areas,Cardiovascular | Hematology
-"Arthritis, Rheumatoid",17,GSK (14) | Eli Lilly (3),matched several areas,Autoimmune/Immunology | Musculoskeletal
-Type 1 Diabetes,16,Eli Lilly (9) | Sanofi (4) | AstraZeneca (2) | Roche (1),matched several areas,Endocrine | Metabolic
 Renal Insufficiency,16,Eli Lilly (13) | GSK (2) | AstraZeneca (1) | Sanofi (1),"population descriptor (pharmacology study), not a disease",
-Obesity or Overweight,15,Roche (7) | AstraZeneca (6) | Eli Lilly (2),matched several areas,Endocrine | Metabolic
 Pharmacokinetics,15,AstraZeneca (15),"population descriptor (pharmacology study), not a disease",
 Hepatic Insufficiency,14,Eli Lilly (11) | AstraZeneca (2) | Roche (1),"population descriptor (pharmacology study), not a disease",
-Plaque Psoriasis,14,Eli Lilly (9) | Roche (3) | AstraZeneca (1) | GSK (1),matched several areas,Autoimmune/Immunology | Dermatology
-"Osteoporosis, Postmenopausal",14,Eli Lilly (11) | Sanofi (3),matched several areas,Endocrine | Musculoskeletal
-Relapsing Multiple Sclerosis,14,Roche (8) | Sanofi (5) | Eli Lilly (1),matched several areas,Autoimmune/Immunology | Neurology
 Sleep Initiation and Maintenance Disorders,14,Sanofi (9) | GSK (4) | Eli Lilly (1),no rule matched,
 Hyperglycemia,13,Sanofi (9) | Eli Lilly (4),no rule matched,
 Systemic Sclerosis,12,Sanofi (4) | Roche (3) | AstraZeneca (2) | GSK (2) | Eli Lilly (1),no rule matched,
 Juvenile Idiopathic Arthritis,12,Roche (7) | Eli Lilly (2) | Sanofi (2) | AstraZeneca (1),no rule matched,
-Crohn Disease,12,Sanofi (7) | Eli Lilly (2) | Roche (2) | GSK (1),matched several areas,Autoimmune/Immunology | Gastroenterology
-Dermatitis Atopic,12,Sanofi (12),matched several areas,Allergy | Dermatology
 "Nausea and Vomiting, Chemotherapy-Induced",12,GSK (12),no rule matched,
 Lupus Nephritis,11,Roche (6) | AstraZeneca (4) | GSK (1),matched several areas,Autoimmune/Immunology | Renal
-Overweight or Obesity,11,Eli Lilly (10) | Roche (1),matched several areas,Endocrine | Metabolic
-"Multiple Sclerosis, Relapsing-Remitting",11,Roche (6) | Sanofi (4) | GSK (1),matched several areas,Autoimmune/Immunology | Neurology
 Dentin Sensitivity,11,GSK (11),no rule matched,
 "Obstetric Labour, Premature",11,GSK (11),no rule matched,
-"Diabetes Mellitus, Non-Insulin-Dependent",10,AstraZeneca (5) | Sanofi (3) | Eli Lilly (2),matched several areas,Endocrine | Metabolic
 Eosinophilic Esophagitis,10,AstraZeneca (4) | Sanofi (4) | Roche (1) | GSK (1),matched several areas,Allergy | Gastroenterology
 Stroke,10,Roche (5) | AstraZeneca (2) | GSK (2) | Sanofi (1),matched several areas,Cardiovascular | Neurology
 Chronic Rhinosinusitis With Nasal Polyps,10,Sanofi (6) | AstraZeneca (2) | Roche (1) | GSK (1),no rule matched,
-Allergic Asthma,10,Roche (5) | AstraZeneca (3) | GSK (2),matched several areas,Allergy | Respiratory
 Neuromyelitis Optica Spectrum Disorder,10,AstraZeneca (6) | Roche (4),matched several areas,Autoimmune/Immunology | Neurology
 Nasal Polyps,10,Roche (5) | GSK (4) | Sanofi (1),no rule matched,
-Pulmonary Embolism,10,GSK (5) | Sanofi (4) | Roche (1),matched several areas,Cardiovascular | Respiratory
 Hidradenitis Suppurativa,9,Sanofi (4) | AstraZeneca (2) | Eli Lilly (2) | Roche (1),matched several areas,Autoimmune/Immunology | Dermatology
 "Muscular Atrophy, Spinal",9,Roche (9),no rule matched,
 Duchenne Muscular Dystrophy,9,Roche (6) | Sanofi (3),matched several areas,Musculoskeletal | Neurology
 Diabetic Retinopathy,9,Roche (9),matched several areas,Endocrine | Metabolic | Ophthalmology
 Neisseria Meningitidis,9,GSK (7) | Sanofi (2),no rule matched,
 Glycogen Storage Disease Type II,9,Sanofi (9),no rule matched,
-Hypercholesterolaemia,8,Sanofi (5) | AstraZeneca (3),matched several areas,Cardiovascular | Metabolic
-Dyslipidemias,8,Eli Lilly (5) | GSK (2) | AstraZeneca (1),matched several areas,Cardiovascular | Metabolic
 Generalized Myasthenia Gravis,8,AstraZeneca (7) | Roche (1),matched several areas,Autoimmune/Immunology | Neurology
-Kidney Transplant,8,AstraZeneca (4) | Roche (3) | Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
-Dyslipidaemias,8,GSK (8),matched several areas,Cardiovascular | Metabolic
 Chemotherapy-induced Nausea and Vomiting,8,GSK (8),no rule matched,
 Hypereosinophilic Syndrome,7,GSK (6) | AstraZeneca (1),no rule matched,
 Scleroderma,7,AstraZeneca (3) | Sanofi (3) | Roche (1),no rule matched,
 Chronic Spontaneous Urticaria,7,Sanofi (4) | AstraZeneca (1) | Eli Lilly (1) | GSK (1),matched several areas,Allergy | Dermatology
 AL Amyloidosis,7,AstraZeneca (4) | Roche (1) | Sanofi (1) | GSK (1),no rule matched,
 Neuromyelitis Optica,7,AstraZeneca (5) | Roche (2),matched several areas,Autoimmune/Immunology | Neurology
-Psoriatic Arthritis,7,Eli Lilly (6) | Roche (1),matched several areas,Autoimmune/Immunology | Dermatology
-Postmenopausal Osteoporosis,7,Eli Lilly (3) | Roche (3) | Sanofi (1),matched several areas,Endocrine | Musculoskeletal
 "Hypertension, Pulmonary",7,GSK (5) | Eli Lilly (2),matched several areas,Cardiovascular | Respiratory
-Post-Essential Thrombocythemia Myelofibrosis,7,GSK (6) | Roche (1),matched several areas,Cardiovascular | Hematology
 Proliferative Diabetic Retinopathy,7,Roche (7),matched several areas,Endocrine | Metabolic | Ophthalmology
-Deep Vein Thrombosis,7,Sanofi (4) | GSK (2) | Roche (1),matched several areas,Cardiovascular | Hematology
 Ascites,7,Sanofi (7),no rule matched,
 Denture Retention,7,GSK (7),no rule matched,
 Chickenpox,7,GSK (7),no rule matched,
@@ -97,30 +51,23 @@ HIV-1,6,GSK (5) | Roche (1),no rule matched,
 Polypoidal Choroidal Vasculopathy,6,Roche (6),no rule matched,
 Sinusitis,6,Roche (3) | Sanofi (2) | GSK (1),no rule matched,
 Urticaria,6,Roche (6),matched several areas,Allergy | Dermatology
-Venous Thrombosis,6,GSK (3) | Sanofi (2) | Roche (1),matched several areas,Cardiovascular | Hematology
 Chronic Graft Versus Host Disease,6,Sanofi (5) | Roche (1),matched several areas,Autoimmune/Immunology | Hematology
 Glycogenosis 2,6,Sanofi (6),no rule matched,
 Dentine Hypersensitivity,6,GSK (6),no rule matched,
 Dental Caries,6,GSK (6),no rule matched,
-Type II Diabetes,5,AstraZeneca (3) | Eli Lilly (1) | Sanofi (1),matched several areas,Endocrine | Metabolic
 Nausea,5,Eli Lilly (2) | GSK (2) | AstraZeneca (1),no rule matched,
 Hyperkalemia,5,AstraZeneca (5),no rule matched,
 EGFR Gene Mutation,5,AstraZeneca (2) | Sanofi (2) | Eli Lilly (1),no rule matched,
 Pulmonary Arterial Hypertension,5,Eli Lilly (2) | GSK (2) | AstraZeneca (1),matched several areas,Cardiovascular | Respiratory
-Hyperlipidemia,5,Eli Lilly (3) | AstraZeneca (2),matched several areas,Cardiovascular | Metabolic
 Bioavailability,5,AstraZeneca (4) | Sanofi (1),"population descriptor (pharmacology study), not a disease",
-Overweight and Obesity,5,Eli Lilly (3) | AstraZeneca (1) | GSK (1),matched several areas,Endocrine | Metabolic
 Safety,5,AstraZeneca (4) | Sanofi (1),no rule matched,
 Chronic Idiopathic Urticaria,5,Roche (4) | AstraZeneca (1),matched several areas,Allergy | Dermatology
 "Diabetic Neuropathy, Painful",5,Eli Lilly (5),matched several areas,Endocrine | Metabolic | Neurology
 Turner Syndrome,5,Eli Lilly (4) | Roche (1),no rule matched,
-Obese,5,Eli Lilly (5),matched several areas,Endocrine | Metabolic
 Weight Gain,5,Eli Lilly (5),no rule matched,
-Inflammatory Bowel Diseases,5,Eli Lilly (4) | GSK (1),matched several areas,Autoimmune/Immunology | Gastroenterology
 Diabetic Peripheral Neuropathic Pain,5,Eli Lilly (5),matched several areas,Endocrine | Metabolic | Neurology
 Chronic Low-back Pain,5,Eli Lilly (5),no rule matched,
 Hypoglycemia,5,Eli Lilly (4) | Roche (1),no rule matched,
-Essential Thrombocythemia,5,Eli Lilly (2) | GSK (2) | Roche (1),matched several areas,Cardiovascular | Hematology
 Post Menopausal Osteoporosis,5,Roche (5),matched several areas,Endocrine | Musculoskeletal | Women's health
 Choroidal Neovascularization,5,Roche (5),no rule matched,
 Thrombosis,5,Roche (2) | Sanofi (2) | GSK (1),matched several areas,Cardiovascular | Hematology
@@ -137,10 +84,7 @@ Inadequate Glycaemic Control,4,AstraZeneca (4),no rule matched,
 Hypersensitivity,4,AstraZeneca (2) | GSK (2),no rule matched,
 Immune System Diseases,4,AstraZeneca (2) | Eli Lilly (1) | GSK (1),no rule matched,
 Hyperkalaemia,4,AstraZeneca (4),no rule matched,
-Severe Hypertriglyceridemia,4,AstraZeneca (3) | Eli Lilly (1),matched several areas,Cardiovascular | Metabolic
 Non-alcoholic Steatohepatitis (NASH),4,AstraZeneca (4),matched several areas,Gastroenterology | Metabolic
-Type2 Diabetes,4,AstraZeneca (2) | Eli Lilly (2),matched several areas,Endocrine | Metabolic
-Thromboembolism,4,AstraZeneca (2) | Roche (1) | GSK (1),matched several areas,Cardiovascular | Hematology
 Meningioma,4,AstraZeneca (3) | Eli Lilly (1),no rule matched,
 Alcoholism,4,AstraZeneca (2) | Eli Lilly (1) | GSK (1),no rule matched,
 Hypopituitarism,4,Roche (3) | AstraZeneca (1) | Eli Lilly (1),no rule matched,
@@ -159,16 +103,11 @@ GBM,4,GSK (3) | Eli Lilly (1),no rule matched,
 Antineoplastic Agents,4,Sanofi (3) | Eli Lilly (1),no rule matched,
 Amyloid,4,Eli Lilly (4),no rule matched,
 "Plaque, Amyloid",4,Eli Lilly (4),no rule matched,
-Relapsing-remitting Multiple Sclerosis,4,Sanofi (2) | Eli Lilly (1) | Roche (1),matched several areas,Autoimmune/Immunology | Neurology
 Ischemia,4,Eli Lilly (3) | Roche (1),no rule matched,
 Medication Adherence,4,Sanofi (2) | Eli Lilly (1) | GSK (1),no rule matched,
-Heterozygous Familial Hypercholesterolemia,4,Sanofi (3) | Eli Lilly (1),matched several areas,Cardiovascular | Metabolic
 Anorexia Nervosa,4,Eli Lilly (3) | Roche (1),no rule matched,
 Common Cold,4,GSK (3) | Eli Lilly (1),no rule matched,
 Chronic Rhinosinusitis,4,Roche (4),no rule matched,
-Heart Transplantation,4,Roche (2) | Sanofi (2),matched several areas,Autoimmune/Immunology | Cardiovascular | Hematology
-Moderately to Severely Active Ulcerative Colitis,4,Roche (4),matched several areas,Autoimmune/Immunology | Gastroenterology
-"Multiple Sclerosis, Primary Progressive",4,Roche (4),matched several areas,Autoimmune/Immunology | Neurology
 Acute Ischemic Stroke,4,Roche (3) | Sanofi (1),matched several areas,Cardiovascular | Neurology
 Giant Cell Arteritis,4,Roche (2) | Sanofi (1) | GSK (1),no rule matched,
 Thrombotic Thrombocytopenic Purpura,4,Roche (3) | Sanofi (1),matched several areas,Cardiovascular | Hematology
@@ -191,10 +130,8 @@ Postoperative Nausea and Vomiting,4,GSK (4),no rule matched,
 Embryo Transfer,4,GSK (4),no rule matched,
 Intracerebral Hemorrhage,3,Roche (2) | AstraZeneca (1),no rule matched,
 Prostate,3,AstraZeneca (2) | Eli Lilly (1),no rule matched,
-Severe Asthma,3,AstraZeneca (3),matched several areas,Allergy | Respiratory
 Non-alcoholic Steatohepatitis,3,AstraZeneca (1) | Roche (1) | GSK (1),matched several areas,Gastroenterology | Metabolic
 "Hypersensitivity, Immediate",3,AstraZeneca (2) | Sanofi (1),no rule matched,
-Type 2 Diabetes Mellitus (T2DM),3,AstraZeneca (1) | Eli Lilly (1) | Roche (1),matched several areas,Endocrine | Metabolic
 Chronic Kidney Disease and Hypertension,3,AstraZeneca (3),matched several areas,Cardiovascular | Renal
 Proteinuria,3,AstraZeneca (2) | Roche (1),no rule matched,
 Protein Kinase Inhibitors,3,Sanofi (2) | AstraZeneca (1),no rule matched,
@@ -202,7 +139,6 @@ Diabetic Kidney Disease,3,Eli Lilly (2) | AstraZeneca (1),matched several areas,
 Hidradenitis,3,Sanofi (2) | AstraZeneca (1),matched several areas,Autoimmune/Immunology | Dermatology
 Psychotic Disorders,3,AstraZeneca (2) | Eli Lilly (1),no rule matched,
 Nonalcoholic Steatohepatitis,3,AstraZeneca (2) | Eli Lilly (1),matched several areas,Gastroenterology | Metabolic
-Type II Diabetes Mellitus,3,AstraZeneca (3),matched several areas,Endocrine | Metabolic
 Weight Loss,3,AstraZeneca (2) | Sanofi (1),no rule matched,
 Tolerability,3,AstraZeneca (3),no rule matched,
 Social Phobia,3,AstraZeneca (1) | Eli Lilly (1) | GSK (1),no rule matched,
@@ -222,34 +158,24 @@ IgAN,3,AstraZeneca (3),no rule matched,
 Impotence,3,Eli Lilly (3),no rule matched,
 Attention-Deficit/Hyperactivity Disorder,3,Eli Lilly (3),no rule matched,
 "Spondylitis, Ankylosing",3,Roche (2) | Eli Lilly (1),no rule matched,
-Ulcerative Colitis Chronic,3,Eli Lilly (3),matched several areas,Autoimmune/Immunology | Gastroenterology
 Impaired Glucose Tolerance,3,Eli Lilly (2) | GSK (1),no rule matched,
 Diabetic Neuropathies,3,Eli Lilly (2) | Sanofi (1),matched several areas,Endocrine | Metabolic | Neurology
-Ulcerative Colitis (UC),3,Eli Lilly (3),matched several areas,Autoimmune/Immunology | Gastroenterology
 Dysthymic Disorder,3,Eli Lilly (2) | GSK (1),no rule matched,
 Chronic Pain,3,Eli Lilly (2) | Sanofi (1),no rule matched,
 Low Back Pain,3,Eli Lilly (2) | Sanofi (1),no rule matched,
 Obstructive Sleep Apnea,3,Eli Lilly (3),no rule matched,
 Brain Diseases,3,Eli Lilly (2) | Roche (1),no rule matched,
 Central Nervous System Diseases,3,Eli Lilly (2) | Roche (1),no rule matched,
-Secondary Progressive Multiple Sclerosis,3,Eli Lilly (2) | Sanofi (1),matched several areas,Autoimmune/Immunology | Neurology
-Inflammatory Bowel Disease,3,Eli Lilly (1) | Sanofi (1) | GSK (1),matched several areas,Autoimmune/Immunology | Gastroenterology
 Richter's Transformation,3,Eli Lilly (1) | Roche (1) | Sanofi (1) | GSK (1),no rule matched,
 T2D,3,Eli Lilly (3),no rule matched,
 Postmenopausal,3,Sanofi (2) | Eli Lilly (1),no rule matched,
-"Osteoporosis, Post-Menopausal",3,Eli Lilly (3),matched several areas,Endocrine | Musculoskeletal
 Vascular Disease,3,Eli Lilly (1) | Roche (1) | GSK (1),no rule matched,
 Down Syndrome,3,Roche (3),no rule matched,
-Moderately to Severely Active Crohns Disease,3,Roche (3),matched several areas,Autoimmune/Immunology | Gastroenterology
-Post-Menopausal Osteoporosis,3,Roche (3),matched several areas,Endocrine | Musculoskeletal
 Clinically Isolated Syndrome,3,Roche (3),no rule matched,
-Liver Transplantation,3,Sanofi (2) | Roche (1),matched several areas,Autoimmune/Immunology | Gastroenterology | Hematology
 Fragile X Syndrome,3,Roche (3),no rule matched,
 Immunosuppression,3,Sanofi (2) | Roche (1),no rule matched,
-Renal Transplantation,3,Sanofi (2) | Roche (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Granulomatosis With Polyangiitis,3,Roche (3),no rule matched,
 Uveitis,3,Roche (2) | Sanofi (1),matched several areas,Autoimmune/Immunology | Ophthalmology
-Renal Transplant Rejection,3,Roche (1) | Sanofi (1) | GSK (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Osteopenia,3,Roche (2) | Sanofi (1),no rule matched,
 Churg-Strauss Syndrome,3,GSK (2) | Roche (1),no rule matched,
 Ischemic Stroke,3,Roche (3),matched several areas,Cardiovascular | Neurology
@@ -276,7 +202,6 @@ Premature Ejaculation,3,GSK (3),no rule matched,
 Caries,3,GSK (3),no rule matched,
 "Congestion, Nasal",3,GSK (3),no rule matched,
 Endothelial Dysfunction,3,GSK (3),no rule matched,
-Non-Insulin-Dependent Diabetes Mellitus,3,GSK (3),matched several areas,Endocrine | Metabolic
 Metabolic Dysfunction-associated Steatohepatitis,3,GSK (3),matched several areas,Gastroenterology | Metabolic
 Tobacco Use Disorder,3,GSK (3),no rule matched,
 "Toxoplasmosis, Cerebral",3,GSK (3),no rule matched,
@@ -285,7 +210,6 @@ Healthy Male and Female Subjects,2,AstraZeneca (2),no rule matched,
 Head Injury,2,AstraZeneca (2),no rule matched,
 Regurgitation,2,AstraZeneca (2),no rule matched,
 Polycystic Ovary Syndrome,2,AstraZeneca (2),matched several areas,Endocrine | Women's health
-Uncontrolled Asthma,2,AstraZeneca (2),matched several areas,Allergy | Respiratory
 PD-L1 Gene Mutation,2,AstraZeneca (2),no rule matched,
 Healthy Participants Study,2,AstraZeneca (2),no rule matched,
 Fatigue,2,AstraZeneca (1) | Sanofi (1),no rule matched,
@@ -294,7 +218,6 @@ Fatigue,2,AstraZeneca (1) | Sanofi (1),no rule matched,
 Relative Bioavailability,2,AstraZeneca (2),"population descriptor (pharmacology study), not a disease",
 BRCA1 Gene Mutation,2,AstraZeneca (1) | GSK (1),no rule matched,
 BRCA2 Gene Mutation,2,AstraZeneca (1) | GSK (1),no rule matched,
-Homozygous Familial Hypercholesterolemia (HoFH),2,AstraZeneca (2),matched several areas,Cardiovascular | Metabolic
 Adverse Events,2,AstraZeneca (2),no rule matched,
 Pharmacologic Action,2,AstraZeneca (2),no rule matched,
 Pharmacokinetic Variables,2,AstraZeneca (2),"population descriptor (pharmacology study), not a disease",
@@ -306,7 +229,6 @@ Mania,2,AstraZeneca (2),no rule matched,
 Manic Disorder,2,AstraZeneca (2),no rule matched,
 Manic State,2,AstraZeneca (2),no rule matched,
 Healthy Elderly Volunteers,2,AstraZeneca (2),no rule matched,
-Eosinophilic Asthma,2,AstraZeneca (2),matched several areas,Allergy | Respiratory
 Multiple Chronic Conditions,2,AstraZeneca (2),no rule matched,
 Idiopathic Inflammatory Myopathies,2,AstraZeneca (2),no rule matched,
 Enzyme Inhibitors,2,AstraZeneca (1) | Eli Lilly (1),no rule matched,
@@ -329,7 +251,6 @@ Healthy Male Subjects,2,AstraZeneca (1) | GSK (1),no rule matched,
 Ovarian,2,AstraZeneca (2),no rule matched,
 Breast,2,AstraZeneca (2),no rule matched,
 Nasal Polyposis,2,AstraZeneca (2),no rule matched,
-Dyslipidaemia,2,AstraZeneca (2),matched several areas,Cardiovascular | Metabolic
 NHL,2,AstraZeneca (2),no rule matched,
 Acute Ischaemic Stroke,2,AstraZeneca (2),matched several areas,Cardiovascular | Neurology
 Transient Ischaemic Attack,2,AstraZeneca (2),no rule matched,
@@ -340,14 +261,11 @@ Precancerous Condition,2,AstraZeneca (1) | Roche (1),no rule matched,
 Diabetic Neuropathy,2,AstraZeneca (1) | GSK (1),matched several areas,Endocrine | Metabolic | Neurology
 Hematologic Diseases,2,AstraZeneca (1) | GSK (1),no rule matched,
 Hypereosinophilia,2,AstraZeneca (1) | GSK (1),no rule matched,
-Morbid Obesity,2,AstraZeneca (1) | Roche (1),matched several areas,Endocrine | Metabolic
 "Signs and Symptoms, Digestive",2,AstraZeneca (2),no rule matched,
-Diabetes Type 2,2,AstraZeneca (1) | Eli Lilly (1),matched several areas,Endocrine | Metabolic
 Hypocalcemia,2,AstraZeneca (1) | Eli Lilly (1),no rule matched,
 Graft-Versus-Host Disease,2,AstraZeneca (2),matched several areas,Autoimmune/Immunology | Hematology
 Healthy or Stable Underlying Chronic Medical Condition,2,AstraZeneca (2),no rule matched,
 Estrogen Receptor Positive,2,AstraZeneca (1) | Roche (1),no rule matched,
-Chronic Plaque Psoriasis,2,AstraZeneca (1) | Sanofi (1),matched several areas,Autoimmune/Immunology | Dermatology
 Unresectable,2,AstraZeneca (1) | Roche (1),no rule matched,
 Refractory Generalized Myasthenia Gravis,2,AstraZeneca (2),matched several areas,Autoimmune/Immunology | Neurology
 Atypical Hemolytic-Uremic Syndrome,2,AstraZeneca (2),no rule matched,
@@ -356,16 +274,12 @@ Atypical Hemolytic Uremic Syndrome (aHUS),2,AstraZeneca (2),no rule matched,
 LAL-Deficiency,2,AstraZeneca (2),no rule matched,
 "Myasthenia Gravis, Generalized",2,AstraZeneca (1) | Roche (1),matched several areas,Autoimmune/Immunology | Neurology
 Thymoma,2,Eli Lilly (1) | Roche (1),no rule matched,
-Type1 Diabetes Mellitus,2,Eli Lilly (2),matched several areas,Endocrine | Metabolic
 Myeloproliferative Disorders,2,Eli Lilly (1) | Sanofi (1),no rule matched,
 Osteo Arthritis Knee,2,Eli Lilly (2),no rule matched,
 Lipoprotein Disorder,2,Eli Lilly (2),no rule matched,
 Prediabetic State,2,Eli Lilly (1) | Sanofi (1),no rule matched,
-Crohn Disease (CD),2,Eli Lilly (2),matched several areas,Autoimmune/Immunology | Gastroenterology
-Crohns Disease,2,Eli Lilly (1) | Roche (1),matched several areas,Autoimmune/Immunology | Gastroenterology
 Diabetic Peripheral Neuropathy,2,Eli Lilly (2),matched several areas,Endocrine | Metabolic | Neurology
 Synucleinopathies,2,Eli Lilly (1) | Roche (1),no rule matched,
-"Diabetes Mellitus, Insulin-Dependent",2,Eli Lilly (1) | Sanofi (1),matched several areas,Endocrine | Metabolic
 C-Reactive Protein,2,Eli Lilly (2),no rule matched,
 Elevated Lp(a),2,Eli Lilly (2),no rule matched,
 Back Pain,2,Eli Lilly (2),no rule matched,
@@ -382,27 +296,19 @@ Axial Spondyloarthritis,2,Eli Lilly (2),matched several areas,Autoimmune/Immunol
 Nervous System Diseases,2,Eli Lilly (1) | Roche (1),no rule matched,
 Acute Pain,2,Eli Lilly (2),no rule matched,
 Connective Tissue Diseases,2,Eli Lilly (1) | GSK (1),no rule matched,
-Type 2 Diabetes Treated With Insulin,2,Eli Lilly (2),matched several areas,Endocrine | Metabolic
-"Diabetes Mellitus, Type II",2,Eli Lilly (1) | Sanofi (1),matched several areas,Endocrine | Metabolic
 Spinal Cord Injury,2,Eli Lilly (1) | Sanofi (1),no rule matched,
 HNSCC,2,Eli Lilly (1) | Roche (1),no rule matched,
 Dyslexia,2,Eli Lilly (2),no rule matched,
 Glucose Metabolism Disorders,2,Eli Lilly (1) | GSK (1),no rule matched,
 Post-Traumatic Headache,2,Eli Lilly (1) | GSK (1),matched several areas,Neurology | Psychiatry
 SARS-CoV2,2,Eli Lilly (1) | Roche (1),no rule matched,
-Rheumatoid Arthritis (RA),2,Eli Lilly (1) | Roche (1),matched several areas,Autoimmune/Immunology | Musculoskeletal
 Thyroid Eye Disease,2,Roche (2),matched several areas,Endocrine | Ophthalmology
 Angelman Syndrome,2,Roche (2),no rule matched,
-Multiple Sclerosis (MS),2,Roche (1) | Sanofi (1),matched several areas,Autoimmune/Immunology | Neurology
-"Transplantation, Liver",2,Roche (1) | Sanofi (1),matched several areas,Autoimmune/Immunology | Gastroenterology | Hematology
-Primary Progressive Multiple Sclerosis,2,Roche (1) | Sanofi (1),matched several areas,Autoimmune/Immunology | Neurology
 Colonic Diseases,2,Roche (2),no rule matched,
 Neuromyelitis Optica (NMO),2,Roche (2),matched several areas,Autoimmune/Immunology | Neurology
 NMO Spectrum Disorder (NMOSD),2,Roche (2),no rule matched,
-Renal Transplant,2,Roche (2),matched several areas,Autoimmune/Immunology | Hematology | Renal
 NMOSD,2,Roche (2),no rule matched,
 Digestive System Disease,2,Roche (1) | GSK (1),no rule matched,
-High Risk Essential Thrombocythemia,2,Roche (2),matched several areas,Cardiovascular | Hematology
 "Knowledge, Attitudes, Practice",2,Roche (1) | GSK (1),no rule matched,
 Otitis Media,2,Roche (1) | Sanofi (1),no rule matched,
 Anaplastic Astrocytoma,2,Roche (1) | GSK (1),no rule matched,
@@ -418,7 +324,6 @@ Inflammation,2,Roche (1) | GSK (1),no rule matched,
 Progesterone Receptor Negative,2,Roche (1) | GSK (1),no rule matched,
 Delayed Cerebral Ischemia,2,Roche (1) | GSK (1),no rule matched,
 Eating Disorders,2,Roche (1) | Sanofi (1),no rule matched,
-Lung Transplant Rejection,2,Roche (1) | Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology | Respiratory
 Prurigo Nodularis,2,Roche (1) | Sanofi (1),no rule matched,
 Anaplastic Astrocytoma (AA),2,Roche (1) | Sanofi (1),no rule matched,
 Anaplastic Oligodendroglioma (AO),2,Roche (1) | Sanofi (1),no rule matched,
@@ -436,7 +341,6 @@ Polymyalgia Rheumatica,2,Sanofi (2),no rule matched,
 Glucocerebrosidase Deficiency Disease,2,Sanofi (2),no rule matched,
 Advanced Systemic Mastocytosis,2,Sanofi (2),no rule matched,
 Aggressive Systemic Mastocytosis,2,Sanofi (2),no rule matched,
-Moderate-to-Severe Atopic Dermatitis,2,Sanofi (2),matched several areas,Allergy | Autoimmune/Immunology | Dermatology
 EGFR C797S,2,Sanofi (2),no rule matched,
 EGFR L858R,2,Sanofi (2),no rule matched,
 EGFR Exon 19 Deletion,2,Sanofi (2),no rule matched,
@@ -446,19 +350,14 @@ Chronic Inflammatory Demyelinating Polyradiculoneuropathy,2,Sanofi (2),no rule m
 Chronic Rhinosinusitis Phenotype With Nasal Polyps (CRSwNP),2,Sanofi (2),no rule matched,
 EoE,2,Sanofi (1) | GSK (1),no rule matched,
 Antibiotic-associated Diarrhea,2,Sanofi (2),no rule matched,
-Atopic Dermatitis (AD),2,Sanofi (2),matched several areas,Allergy | Autoimmune/Immunology | Dermatology
 Factor VIII Deficiency,2,Sanofi (2),no rule matched,
-Relapsing Remitting Multiple Sclerosis,2,Sanofi (2),matched several areas,Autoimmune/Immunology | Neurology
 Alpha 1-Antitrypsin Deficiency,2,Sanofi (2),no rule matched,
 Scheie Syndrome,2,Sanofi (2),no rule matched,
-Type 1 Diabetes (T1D),2,Sanofi (2),matched several areas,Endocrine | Metabolic
 Ankylosing Spondylitis,2,Sanofi (2),matched several areas,Autoimmune/Immunology | Musculoskeletal
 Neurodermatitis,2,Sanofi (2),no rule matched,
 Immune System Disorder,2,Sanofi (2),no rule matched,
 Vascular Risk,2,Sanofi (2),no rule matched,
-Deep Venous Thrombosis,2,Sanofi (1) | GSK (1),matched several areas,Cardiovascular | Hematology
 Yellow Fever Immunization,2,Sanofi (2),no rule matched,
-Transplants and Implants,2,Sanofi (2),matched several areas,Autoimmune/Immunology | Hematology
 Maxillary Sinusitis,2,Sanofi (2),no rule matched,
 Tobacco Use Cessation,2,Sanofi (1) | GSK (1),no rule matched,
 Diffuse Cutaneous Systemic Sclerosis,2,Sanofi (2),no rule matched,
@@ -473,9 +372,7 @@ West Nile Fever,2,Sanofi (2),no rule matched,
 Yellow Fever,2,Sanofi (2),no rule matched,
 Warm Autoimmune Hemolytic Anemia (wAIHA),2,Sanofi (2),matched several areas,Autoimmune/Immunology | Hematology
 Microsatellite Stable,2,Sanofi (1) | GSK (1),no rule matched,
-Asthma Control,2,Sanofi (2),matched several areas,Allergy | Respiratory
 Langerhans Cell Histiocytosis,2,Sanofi (1) | GSK (1),no rule matched,
-Psoriasis Vulgaris,2,Sanofi (2),matched several areas,Autoimmune/Immunology | Dermatology
 Dentinal Hypersensitivity,2,GSK (2),no rule matched,
 Measles-Mumps-Rubella+Chickenpox Vaccine,2,GSK (2),no rule matched,
 Folliculitis,2,GSK (2),no rule matched,
@@ -486,7 +383,6 @@ Cholestasis,2,GSK (2),no rule matched,
 Nausea and Vomiting,2,GSK (2),no rule matched,
 "Rhinitis, Vasomotor",2,GSK (2),matched several areas,Allergy | Women's health
 Tobacco Dependence,2,GSK (2),no rule matched,
-Asthma and Rhinitis,2,GSK (2),matched several areas,Allergy | Respiratory
 Post-surgical Dental Pain,2,GSK (2),no rule matched,
 Nutritional Status,2,GSK (2),no rule matched,
 Diphtheria-Tetanus-aPertussis-Hepatitis B-Poliomyelitis-Haemophilus Influenzae Type b Vaccines,2,GSK (2),no rule matched,
@@ -508,9 +404,7 @@ Coping Skills,1,AstraZeneca (1),no rule matched,
 KRAS Activating Mutation,1,AstraZeneca (1),no rule matched,
 Amount of NKTR-118 in Blood,1,AstraZeneca (1),no rule matched,
 Stroke Prevention in Patients With Atrial Fibrillation,1,AstraZeneca (1),matched several areas,Cardiovascular | Neurology
-Hyperlipidaemia,1,AstraZeneca (1),matched several areas,Cardiovascular | Metabolic
 Interventional Cardiology,1,AstraZeneca (1),no rule matched,
-Mild Asthma,1,AstraZeneca (1),matched several areas,Allergy | Respiratory
 Cocaine-Related Disorders,1,AstraZeneca (1),no rule matched,
 Substance-Related Disorders,1,AstraZeneca (1),no rule matched,
 Pharmacokinetic,1,AstraZeneca (1),"population descriptor (pharmacology study), not a disease",
@@ -541,12 +435,10 @@ Anemia Associated With Chronic Kidney Disease,1,AstraZeneca (1),matched several 
 HR Positive,1,AstraZeneca (1),no rule matched,
 Lesion,1,AstraZeneca (1),no rule matched,
 Post-Polycythaemia Vera,1,AstraZeneca (1),no rule matched,
-Essential Thrombocythaemia Myelofibrosis,1,AstraZeneca (1),matched several areas,Cardiovascular | Hematology
 PIK3CA,1,AstraZeneca (1),no rule matched,
 AKT1,1,AstraZeneca (1),no rule matched,
 PTEN,1,AstraZeneca (1),no rule matched,
 ER Positive,1,AstraZeneca (1),no rule matched,
-Diabetes Prevention in Women After GDM Who Are at High-risk,1,AstraZeneca (1),matched several areas,Endocrine | Metabolic
 Hypereosinophilic Syndrome (HES),1,AstraZeneca (1),no rule matched,
 Thrombin Inhibition,1,AstraZeneca (1),no rule matched,
 Elevated High-sensitivity C-Reactive Protein (hsCRP),1,AstraZeneca (1),no rule matched,
@@ -557,7 +449,6 @@ Cerebral Stroke,1,AstraZeneca (1),matched several areas,Cardiovascular | Neurolo
 Cerebrovascular Stroke,1,AstraZeneca (1),matched several areas,Cardiovascular | Neurology
 "Ischemic Attack, Transient",1,AstraZeneca (1),no rule matched,
 Additional Indications Below for Module 4 and 5,1,AstraZeneca (1),no rule matched,
-Severe Eosinophilic Asthma,1,AstraZeneca (1),matched several areas,Allergy | Respiratory
 Newly Diagnosed,1,AstraZeneca (1),no rule matched,
 FIGO Stage III-IV,1,AstraZeneca (1),no rule matched,
 BRCA Mutation,1,AstraZeneca (1),no rule matched,
@@ -571,7 +462,6 @@ Brain Injuries,1,AstraZeneca (1),no rule matched,
 Healthy Young Adults,1,AstraZeneca (1),no rule matched,
 Pulmonary Hypertension (World Health Organization Group 2),1,AstraZeneca (1),matched several areas,Cardiovascular | Respiratory
 Endocrinology,1,AstraZeneca (1),no rule matched,
-"Diabetes, Type II",1,AstraZeneca (1),matched several areas,Endocrine | Metabolic
 Extravascular Hemolysis,1,AstraZeneca (1),no rule matched,
 Heathy Participants,1,AstraZeneca (1),no rule matched,
 Amount of R406 in Blood,1,AstraZeneca (1),no rule matched,
@@ -585,7 +475,6 @@ Primary Hyperaldosteronism,1,AstraZeneca (1),no rule matched,
 Mass Balance Study,1,AstraZeneca (1),no rule matched,
 Multiple System Atrophy,1,AstraZeneca (1),no rule matched,
 Steatohepatitis,1,AstraZeneca (1),matched several areas,Gastroenterology | Metabolic
-Moderate to Severe Crohn's Disease,1,AstraZeneca (1),matched several areas,Autoimmune/Immunology | Gastroenterology
 Aggressive B-cell NHL,1,AstraZeneca (1),no rule matched,
 Leptomeningeal Disease (LMD),1,AstraZeneca (1),no rule matched,
 "Diabetic Neuropathy, Painful; Diabetic Neuropathies",1,AstraZeneca (1),matched several areas,Endocrine | Metabolic | Neurology
@@ -607,7 +496,6 @@ Mitral Regurgitation,1,AstraZeneca (1),no rule matched,
 ESRD,1,AstraZeneca (1),no rule matched,
 NAFLD,1,AstraZeneca (1),matched several areas,Gastroenterology | Metabolic
 NASH,1,AstraZeneca (1),matched several areas,Gastroenterology | Metabolic
-Severe Uncontrolled Asthma,1,AstraZeneca (1),matched several areas,Allergy | Respiratory
 Combat Disorders,1,AstraZeneca (1),no rule matched,
 p16 Positive Neoplastic Cells Present,1,AstraZeneca (1),no rule matched,
 Recreational CNS Depressant Use,1,AstraZeneca (1),no rule matched,
@@ -623,8 +511,6 @@ Pioglitazone,1,AstraZeneca (1),no rule matched,
 Drug-drug Interaction,1,AstraZeneca (1),"population descriptor (pharmacology study), not a disease",
 Amount of Pioglitazone in Blood,1,AstraZeneca (1),no rule matched,
 Supportive Care,1,AstraZeneca (1),no rule matched,
-"Diabetes, NOS",1,AstraZeneca (1),matched several areas,Endocrine | Metabolic
-"Dyslipidemia, Hypercholesterolemia, Hypertriglyceridemia",1,AstraZeneca (1),matched several areas,Cardiovascular | Metabolic
 AUC,1,AstraZeneca (1),no rule matched,
 Cmax,1,AstraZeneca (1),no rule matched,
 Plexiform Neurofibroma (PN),1,AstraZeneca (1),no rule matched,
@@ -635,13 +521,9 @@ Drug Drug Interaction,1,AstraZeneca (1),"population descriptor (pharmacology stu
 McCune-Albright Syndrome,1,AstraZeneca (1),no rule matched,
 Type 2 Diabetes With Chronic Kidney Disease,1,AstraZeneca (1),matched several areas,Endocrine | Metabolic | Renal
 Platelet Inhibition,1,AstraZeneca (1),no rule matched,
-Exercise Triggered Asthma,1,AstraZeneca (1),matched several areas,Allergy | Respiratory
-Children and Adolescent With Type 2 Diabetes,1,AstraZeneca (1),matched several areas,Endocrine | Metabolic
 Critical Illness,1,AstraZeneca (1),no rule matched,
 "Type 2 Diabetes Mellitus, CKD and Albuminuria",1,AstraZeneca (1),matched several areas,Endocrine | Metabolic | Renal
 Saphenous Vein Graft Disease,1,AstraZeneca (1),no rule matched,
-Severe Prednisone Dependent Eosinophilic Asthma,1,AstraZeneca (1),matched several areas,Allergy | Respiratory
-Mild Intermittent Asthma,1,AstraZeneca (1),matched several areas,Allergy | Respiratory
 Rare Disease,1,AstraZeneca (1),no rule matched,
 Doctor-patient Communication Improvement,1,AstraZeneca (1),no rule matched,
 Anemia Associated With End Stage Renal Disease (ESRD),1,AstraZeneca (1),matched several areas,Hematology | Renal
@@ -654,7 +536,6 @@ Cocaine Addiction,1,AstraZeneca (1),no rule matched,
 Drug Abuse,1,AstraZeneca (1),no rule matched,
 Heart Failure and Impaired Kidney Function,1,AstraZeneca (1),"population descriptor (pharmacology study), not a disease",
 "Polymyositis, Dermatomyositis",1,AstraZeneca (1),no rule matched,
-Asthma Patients,1,AstraZeneca (1),matched several areas,Allergy | Respiratory
 IgM MGUS,1,AstraZeneca (1),no rule matched,
 Larynx,1,AstraZeneca (1),no rule matched,
 Lip,1,AstraZeneca (1),no rule matched,
@@ -668,10 +549,8 @@ Inhibition on Platelet Aggregation,1,AstraZeneca (1),no rule matched,
 Mucositis,1,AstraZeneca (1),no rule matched,
 Radiation Toxicity,1,AstraZeneca (1),no rule matched,
 Hypereosinophilia Syndrome (HES),1,AstraZeneca (1),no rule matched,
-Moderate to Severe Asthma,1,AstraZeneca (1),matched several areas,Allergy | Respiratory
 Indigestion,1,AstraZeneca (1),no rule matched,
 Weight-Related Comorbidity,1,AstraZeneca (1),no rule matched,
-"With/Without Diabetes Mellitus, Type 2",1,AstraZeneca (1),matched several areas,Endocrine | Metabolic
 Nonalcoholic Steatohapatitis,1,AstraZeneca (1),no rule matched,
 Weight Management,1,AstraZeneca (1),no rule matched,
 Anemia Associated With End Stage Renal Disease,1,AstraZeneca (1),matched several areas,Hematology | Renal
@@ -683,7 +562,6 @@ Disorder of Glucose Regulation,1,AstraZeneca (1),no rule matched,
 Zollinger-Ellison Syndrome,1,AstraZeneca (1),no rule matched,
 Patients,1,AstraZeneca (1),no rule matched,
 Chest Pain,1,AstraZeneca (1),no rule matched,
-Heterozygous Familial Hypercholesterolaemia,1,AstraZeneca (1),matched several areas,Cardiovascular | Metabolic
 EGFR Gene Amplification,1,AstraZeneca (1),no rule matched,
 TP53 Wt Allele,1,AstraZeneca (1),no rule matched,
 Platinum Sensitive,1,AstraZeneca (1),no rule matched,
@@ -698,21 +576,16 @@ Anti-Asthmatic Agents,1,AstraZeneca (1),no rule matched,
 Leukocyte Disorders,1,AstraZeneca (1),no rule matched,
 "Dyslipidemia, Renal Insufficiency",1,AstraZeneca (1),"population descriptor (pharmacology study), not a disease",
 Anastomotic Stricture,1,AstraZeneca (1),no rule matched,
-Familial Hypercholesterolemia,1,AstraZeneca (1),matched several areas,Cardiovascular | Metabolic
 Idiopathic Short Stature,1,AstraZeneca (1) | Roche (1),no rule matched,
-Type-2 Diabetes Mellitus,1,AstraZeneca (1),matched several areas,Endocrine | Metabolic
 Healthy Young Volunteers,1,AstraZeneca (1),no rule matched,
 Pancreatic,1,AstraZeneca (1),no rule matched,
-Asthma; Eosinophilic,1,AstraZeneca (1),matched several areas,Allergy | Respiratory
 Elderly,1,AstraZeneca (1),no rule matched,
 Raised Intraocular Pressure,1,AstraZeneca (1),no rule matched,
-Familial Hypercholesterolaemia,1,AstraZeneca (1),matched several areas,Cardiovascular | Metabolic
 CKD Anemia in Stable Dialysis Patients,1,AstraZeneca (1),matched several areas,Hematology | Renal
 Glucose Lowering,1,AstraZeneca (1),no rule matched,
 Lymphoproliferative Disorders,1,AstraZeneca (1),no rule matched,
 Healthy or Stable Chronic Illness,1,AstraZeneca (1),no rule matched,
 DERMATOMYOSITIS OR POLYMYOSITIS,1,AstraZeneca (1),no rule matched,
-"Multiple Sclerosis, Relapsing Forms",1,AstraZeneca (1),matched several areas,Autoimmune/Immunology | Neurology
 Resectable,1,AstraZeneca (1),no rule matched,
 Early-stage,1,AstraZeneca (1),no rule matched,
 -Unhealthy Children With a History of Prematurity,1,AstraZeneca (1),no rule matched,
@@ -743,7 +616,6 @@ Light Chain Amyloidosis,1,AstraZeneca (1),no rule matched,
 Cholesterol Ester Storage Disease,1,AstraZeneca (1),no rule matched,
 Impaired Hepatic Function,1,AstraZeneca (1),"population descriptor (pharmacology study), not a disease",
 Cardio-pulmonary Bypass,1,AstraZeneca (1),no rule matched,
-Delayed Function of Renal Transplant,1,AstraZeneca (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Cholesterol Ester Storage Disease(CESD),1,AstraZeneca (1),no rule matched,
 NMO Spectrum Disorder,1,AstraZeneca (1),no rule matched,
 Antibody Mediated Rejection,1,AstraZeneca (1),no rule matched,
@@ -752,7 +624,6 @@ DGF,1,AstraZeneca (1),no rule matched,
 Ocular Myasthenia Gravis,1,AstraZeneca (1),matched several areas,Autoimmune/Immunology | Neurology | Ophthalmology
 IC-MPGN,1,AstraZeneca (1),no rule matched,
 "Myasthenia Gravis, Juvenile Form",1,AstraZeneca (1),matched several areas,Autoimmune/Immunology | Neurology
-Hyperacute Rejection of Cardiac Transplant,1,AstraZeneca (1),matched several areas,Autoimmune/Immunology | Cardiovascular | Hematology
 Left Ventricular Dysfunction,1,AstraZeneca (1),no rule matched,
 Humoral Rejection,1,AstraZeneca (1),no rule matched,
 IgAVN,1,AstraZeneca (1),no rule matched,
@@ -767,11 +638,9 @@ Aggressive NHL (a NHL),1,AstraZeneca (1),no rule matched,
 Acute Intracranial Hemorrhage,1,AstraZeneca (1),no rule matched,
 VTE Prophylaxis,1,AstraZeneca (1),no rule matched,
 Methylmalonic Acidemia,1,AstraZeneca (1),no rule matched,
-Venous Thromboembolism (VTE),1,AstraZeneca (1),matched several areas,Cardiovascular | Hematology
 Pathological Gambling,1,Eli Lilly (1),no rule matched,
 Clinical Masaoka Stage II to IVA,1,Eli Lilly (1),no rule matched,
 Hypotension,1,Eli Lilly (1),no rule matched,
-"Thrombocythemia, Essential",1,Eli Lilly (1),matched several areas,Cardiovascular | Hematology
 "Fatigue Syndrome, Chronic",1,Eli Lilly (1),no rule matched,
 CDK Gene Mutation,1,Eli Lilly (1) | Roche (1),no rule matched,
 NTRK Family Gene Mutation,1,Eli Lilly (1) | Roche (1),no rule matched,
@@ -780,7 +649,6 @@ ROS1 Gene Mutation,1,Eli Lilly (1) | Roche (1),no rule matched,
 KRAS G12C Mutation,1,Eli Lilly (1) | Roche (1),no rule matched,
 Comorbid Dyslexia,1,Eli Lilly (1),no rule matched,
 "Sleep Apnea, Obstructive",1,Eli Lilly (1),no rule matched,
-"Psoriasis, Arthritic",1,Eli Lilly (1),matched several areas,Autoimmune/Immunology | Dermatology
 Metabolic Dysfunction-Associated Steatohepatitis (MASH),1,Eli Lilly (1),matched several areas,Gastroenterology | Metabolic
 Metabolic Dysfunction-associated Steatotic Liver Disease (MASLD),1,Eli Lilly (1),matched several areas,Gastroenterology | Metabolic
 Recurrent Low Back Pain,1,Eli Lilly (1),no rule matched,
@@ -808,11 +676,9 @@ Drug-Related Side Effects and Adverse Reactions,1,Eli Lilly (1),no rule matched,
 Lipid Metabolism Disorders,1,Eli Lilly (1),no rule matched,
 Hyperlipoproteinemia,1,Eli Lilly (1),no rule matched,
 Prehypertension,1,Eli Lilly (1),no rule matched,
-"Obesity, Abdominal",1,Eli Lilly (1),matched several areas,Endocrine | Metabolic
 Hypotrichosis,1,Eli Lilly (1),no rule matched,
 Hair Diseases,1,Eli Lilly (1),no rule matched,
 "Pathological Conditions, Anatomical",1,Eli Lilly (1),no rule matched,
-Hematopoietic Stem Cell Transplantation,1,Eli Lilly (1),matched several areas,Autoimmune/Immunology | Hematology
 Spondylarthritis,1,Eli Lilly (1),no rule matched,
 Systemic Juvenile Idiopathic Arthritis,1,Eli Lilly (1),no rule matched,
 Lewy Body Disease,1,Eli Lilly (1),no rule matched,
@@ -820,20 +686,15 @@ Distal Sensory Polyneuropathy,1,Eli Lilly (1),no rule matched,
 Recurrent,1,Eli Lilly (1),no rule matched,
 Carotid Stenosis,1,Eli Lilly (1),no rule matched,
 Spinal Cord Injuries,1,Eli Lilly (1),no rule matched,
-Juvenile Psoriatic Arthritis,1,Eli Lilly (1),matched several areas,Autoimmune/Immunology | Dermatology
 Enthesitis Related Arthritis,1,Eli Lilly (1),no rule matched,
 Scleroderma Spectrum of Diseases,1,Eli Lilly (1),no rule matched,
 Muscle Weakness,1,Eli Lilly (1),no rule matched,
 Aged,1,Eli Lilly (1),no rule matched,
 Priapism,1,Eli Lilly (1),no rule matched,
-Obesity and Overweight,1,Eli Lilly (1),matched several areas,Endocrine | Metabolic
-"Ulcerative Colitis, Active Moderate",1,Eli Lilly (1),matched several areas,Autoimmune/Immunology | Gastroenterology
-"Ulcerative Colitis, Active Severe",1,Eli Lilly (1),matched several areas,Autoimmune/Immunology | Gastroenterology
 Healthy Male Volunteers,1,Eli Lilly (1),no rule matched,
 Pelvis Pain Chronic,1,Eli Lilly (1),no rule matched,
 Comorbid Alcohol Abuse,1,Eli Lilly (1),no rule matched,
 Bariatric Surgery,1,Eli Lilly (1),no rule matched,
-"Osteoporosis, Osteopenia",1,Eli Lilly (1),matched several areas,Endocrine | Musculoskeletal
 Lipoprotein(a),1,Eli Lilly (1),no rule matched,
 Prurigo Nodularis (PN),1,Eli Lilly (1),no rule matched,
 Hydatidiform Mole,1,Eli Lilly (1),no rule matched,
@@ -852,10 +713,8 @@ Cardiac Sarcoidosis,1,Eli Lilly (1),matched several areas,Autoimmune/Immunology 
 Lactation,1,Eli Lilly (1),no rule matched,
 Pyoderma Gangrenosum,1,Eli Lilly (1),no rule matched,
 Pouchitis,1,Eli Lilly (1),no rule matched,
-Obesity and Obesity-related Medical Conditions,1,Eli Lilly (1),matched several areas,Endocrine | Metabolic
 Neurocognitive Disorders,1,Eli Lilly (1),no rule matched,
 OSA,1,Eli Lilly (1),no rule matched,
-Diabetes Type 1,1,Eli Lilly (1),matched several areas,Endocrine | Metabolic
 Aicardi Goutieres Syndrome,1,Eli Lilly (1),no rule matched,
 "Receptor, Fibroblast Growth Factor, Type 3",1,Eli Lilly (1),no rule matched,
 Chronic Rhinosinusitis With Nasal Polyps (CRSwNP),1,Eli Lilly (1),no rule matched,
@@ -884,7 +743,6 @@ Chorea,1,Eli Lilly (1),no rule matched,
 Bereavement,1,Eli Lilly (1),no rule matched,
 KRAS Protein Variant,1,Eli Lilly (1),no rule matched,
 Renal Insufficiency Chronic,1,Eli Lilly (1),"population descriptor (pharmacology study), not a disease",
-Refractory Hyperlipidemia,1,Eli Lilly (1),matched several areas,Cardiovascular | Metabolic
 Growth Disorder,1,Eli Lilly (1),no rule matched,
 "Uveitis, Posterior",1,Eli Lilly (1),matched several areas,Autoimmune/Immunology | Ophthalmology
 "Uveitis, Anterior",1,Eli Lilly (1),matched several areas,Autoimmune/Immunology | Ophthalmology
@@ -898,7 +756,6 @@ ERK Mutation,1,Eli Lilly (1),no rule matched,
 RAF1 Gene Mutation,1,Eli Lilly (1),no rule matched,
 Adolescent Behavior,1,Eli Lilly (1),no rule matched,
 Cognition Disorders,1,Eli Lilly (1),no rule matched,
-T2DM (Type 2 Diabetes Mellitus),1,Eli Lilly (1),matched several areas,Endocrine | Metabolic
 Chronic Low Back Pain,1,Eli Lilly (1),no rule matched,
 Periodontitis,1,Eli Lilly (1),no rule matched,
 High Insulin Requirements,1,Eli Lilly (1),no rule matched,
@@ -906,14 +763,12 @@ High Insulin Requirements,1,Eli Lilly (1),no rule matched,
 Metabolic Dysfunction-Associated Steatotic Liver Disease,1,Eli Lilly (1),matched several areas,Gastroenterology | Metabolic
 Normal Pressure Hydrocephalus,1,Eli Lilly (1),no rule matched,
 Trichotillomania,1,Eli Lilly (1),no rule matched,
-Diabetes Complications,1,Eli Lilly (1),matched several areas,Endocrine | Metabolic
 Recreational Drug Use,1,Eli Lilly (1),no rule matched,
 Prescription Drug Abuse (Not Dependent),1,Eli Lilly (1),no rule matched,
 Lumbar Spondylosis,1,Eli Lilly (1),no rule matched,
 Lumbar Spondylolisthesis,1,Eli Lilly (1),no rule matched,
 Adult Degenerative Lumbar Scoliosis,1,Eli Lilly (1),no rule matched,
 Chordoma,1,Eli Lilly (1),no rule matched,
-Genital Psoriasis,1,Eli Lilly (1),matched several areas,Autoimmune/Immunology | Dermatology
 Child,1,Eli Lilly (1),no rule matched,
 Adolescent,1,Eli Lilly (1),no rule matched,
 Fetal Alcohol Syndrome,1,Eli Lilly (1),no rule matched,
@@ -926,31 +781,20 @@ Idiopathic Subglottic Stenosis,1,Eli Lilly (1),no rule matched,
 "Renal Anemia, Chronic",1,Roche (1),matched several areas,Hematology | Renal
 Mild Hereditary Factor VIII Deficiency Disease Without Inhibitor,1,Roche (1),no rule matched,
 Moderate Hereditary Factor VIII Deficiency Disease Without Inhibitor,1,Roche (1),no rule matched,
-Overweight or Obese,1,Roche (1),matched several areas,Endocrine | Metabolic
 Metabolic Dysfunction-Associated Steatohepatitis (MASH) / Nonalcoholic Steatohepatitis (NASH) With Compensated Cirrhosis,1,Roche (1),matched several areas,Gastroenterology | Metabolic
-Living-Donor Kidney Transplant,1,Roche (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Myasthenia Gravis Generalised,1,Roche (1),matched several areas,Autoimmune/Immunology | Neurology
-Active Ulcerative Colitis,1,Roche (1),matched several areas,Autoimmune/Immunology | Gastroenterology
 Cancer-Neoplasms,1,Roche (1),no rule matched,
 "Sclerosis, Systemic",1,Roche (1),no rule matched,
 Hemiretinal Vein Occlusion,1,Roche (1),no rule matched,
-Kidney Transplant Recipient,1,Roche (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
-Heart Transplant Recipient,1,Roche (1),matched several areas,Autoimmune/Immunology | Cardiovascular | Hematology
-Diabetes Type II,1,Roche (1),matched several areas,Endocrine | Metabolic
-"Arthritis, Psoriatic",1,Roche (1),matched several areas,Autoimmune/Immunology | Dermatology
-Male Osteoporosis,1,Roche (1) | GSK (1),matched several areas,Endocrine | Musculoskeletal
 Prodromal Stage,1,Roche (1),no rule matched,
 Basal Ganglia Diseases,1,Roche (1),no rule matched,
 Cerebral Disorder,1,Roche (1),no rule matched,
 Genetic Predisposition,1,Roche (1),no rule matched,
-"Transplant, Kidney",1,Roche (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Neurosyphilis,1,Roche (1),no rule matched,
 Facioscapulohumeral Muscular Dystrophy (FSHD),1,Roche (1),matched several areas,Musculoskeletal | Neurology
 Chronic Renal Anemia,1,Roche (1),matched several areas,Hematology | Renal
 Pulmonary Sarcoidosis,1,Roche (1),matched several areas,Autoimmune/Immunology | Respiratory
-1. Obesity,1,Roche (1),matched several areas,Endocrine | Metabolic
 Palmar-plantar Erythrodysesthesia,1,Roche (1),no rule matched,
-"Cardiovascular Disease, Coronary Heart Disease, Dyslipidemia, Peripheral Arterial Disease (PAD)",1,Roche (1),matched several areas,Cardiovascular | Metabolic
 Directly Observed Therapy,1,Roche (1),no rule matched,
 Metabolic Dysfunction-Associated Steatotic Liver Disease (MASH) / Nonalcoholic Steatohepatitis (NASH) With Fibrosis,1,Roche (1),matched several areas,Gastroenterology | Metabolic
 Congenital Urological Abnormalities,1,Roche (1),no rule matched,
@@ -958,7 +802,6 @@ Dup15q Syndrome,1,Roche (1),no rule matched,
 "Anemia, Kidney Disease, Chronic",1,Roche (1),matched several areas,Hematology | Renal
 Post-Operative Nausea and Vomiting,1,Roche (1),no rule matched,
 "Neovascularization, Choroidal",1,Roche (1),no rule matched,
-Moderate to Severe Ulcerative Colitis,1,Roche (1),matched several areas,Autoimmune/Immunology | Gastroenterology
 Myelin Oligodendrocyte Glycoprotein Antibody-Associated Disease (MOGAD),1,Roche (1),no rule matched,
 TED,1,Roche (1),no rule matched,
 "Cardiovascular Disease, Diabetes Mellitus Type 2",1,Roche (1),matched several areas,Cardiovascular | Endocrine | Metabolic
@@ -966,24 +809,18 @@ Ocular Hypertension,1,Roche (1),matched several areas,Cardiovascular | Ophthalmo
 "Cervix, Dysplasia",1,Roche (1),no rule matched,
 Human Herpesvirus 8,1,Roche (1),no rule matched,
 MASH,1,Roche (1),matched several areas,Gastroenterology | Metabolic
-Pediatric Liver Transplantation,1,Roche (1),matched several areas,Autoimmune/Immunology | Gastroenterology | Hematology
 Castleman's Disease,1,Roche (1),no rule matched,
 Digestive System Diseases,1,Roche (1),no rule matched,
 Intestinal Diseases,1,Roche (1),no rule matched,
 Central Nervous System,1,Roche (1),no rule matched,
-Overweight With One Weight Related Comorbidity,1,Roche (1),matched several areas,Endocrine | Metabolic
-"Arthritis, Juvenile Rheumatoid",1,Roche (1),matched several areas,Autoimmune/Immunology | Musculoskeletal
 "Still's Disease, Juvenile Onset",1,Roche (1),no rule matched,
-Progressive Multiple Sclerosis (PMS),1,Roche (1),matched several areas,Autoimmune/Immunology | Neurology
 Muscular Dystrophy (DMD),1,Roche (1),matched several areas,Musculoskeletal | Neurology
 Asian Americans,1,Roche (1),no rule matched,
 Novel Genotypes,1,Roche (1),no rule matched,
 Treatment,1,Roche (1),no rule matched,
-"Transplantation, Renal",1,Roche (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Follicular NHL Grade 3b,1,Roche (1),no rule matched,
 Hemolytic Uremic Syndrome,1,Roche (1),no rule matched,
 Post-Menopausal Osteopenia,1,Roche (1),no rule matched,
-De Novo Renal Transplant Recipient.,1,Roche (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Living Donors,1,Roche (1),no rule matched,
 Healthy Volunteers Study,1,Roche (1),no rule matched,
 Immunosuppressant Associated Diarrhea,1,Roche (1),no rule matched,
@@ -992,14 +829,10 @@ Diabetic Nephropathies,1,Roche (1),matched several areas,Endocrine | Metabolic |
 "Hypertension, Renal",1,Roche (1),matched several areas,Cardiovascular | Renal
 Rash,1,Roche (1),no rule matched,
 Defibrillators,1,Roche (1),no rule matched,
-Liver Transplant,1,Roche (1),matched several areas,Autoimmune/Immunology | Gastroenterology | Hematology
 Fibrosis,1,Roche (1),no rule matched,
 Sleep Apnea Syndrome,1,Roche (1),no rule matched,
 CNI Side Effects,1,Roche (1) | Sanofi (1),no rule matched,
 Mental Disorder,1,Roche (1),no rule matched,
-Cardiac Transplantation,1,Roche (1),matched several areas,Autoimmune/Immunology | Cardiovascular | Hematology
-Bone Marrow Stem Cell Transplant,1,Roche (1),matched several areas,Autoimmune/Immunology | Hematology | Musculoskeletal
-Kidney Transplant Failure and Rejection,1,Roche (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Dyspnea,1,Roche (1),no rule matched,
 Shortness of Breath,1,Roche (1),no rule matched,
 Critically Ill Requiring ECMO and Oseltamivir,1,Roche (1),no rule matched,
@@ -1008,11 +841,9 @@ Patient Empowerment,1,Roche (1),no rule matched,
 Patient Satisfaction,1,Roche (1),no rule matched,
 pMMR,1,Roche (1),no rule matched,
 MSS,1,Roche (1),no rule matched,
-Newly Diagnosed With Type 1 Diabetes,1,Roche (1),matched several areas,Endocrine | Metabolic
 Wegener Granulomatosis,1,Roche (1),no rule matched,
 ALK Gene Rearrangement Positive,1,Roche (1),no rule matched,
 Granulomatosis With Polyangiitis (Wegener's Granulomatosis),1,Roche (1),no rule matched,
-Acute Allograft Rejection in Simultaneous Kidney/Pancreas Transplant Recipients,1,Roche (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Graft vs. Host Disease,1,Roche (1),no rule matched,
 SMA,1,Roche (1),no rule matched,
 PCV,1,Roche (1),no rule matched,
@@ -1023,7 +854,6 @@ CCND1 Positive,1,Roche (1),no rule matched,
 t(11;14) Positive,1,Roche (1),no rule matched,
 Radionecrosis,1,Roche (1),no rule matched,
 Peanut Hypersensitivity,1,Roche (1),no rule matched,
-Atopic Asthma,1,Roche (1),matched several areas,Allergy | Respiratory
 Primary Disease,1,Roche (1),no rule matched,
 Recurrent/Refractory CNS,1,Roche (1),no rule matched,
 Non-Proliferative Diabetic Retinopathy,1,Roche (1),matched several areas,Endocrine | Metabolic | Ophthalmology
@@ -1033,7 +863,6 @@ Acute Ischemic Stroke From Large Vessel Occlusion,1,Roche (1),matched several ar
 Refractory Myasthenia Gravis,1,Roche (1),matched several areas,Autoimmune/Immunology | Neurology
 Ocular Cicatricial Pemphigoid,1,Roche (1),matched several areas,Dermatology | Ophthalmology
 THROMBOLYSIS,1,Roche (1),matched several areas,Cardiovascular | Hematology
-Mild Atopic Asthma,1,Roche (1),matched several areas,Allergy | Respiratory
 Septo-Optic Dysplasia,1,Roche (1),no rule matched,
 Neurofibromatosis Type 2,1,Roche (1),no rule matched,
 Progressive Vestibular Schwannomas,1,Roche (1),no rule matched,
@@ -1065,7 +894,6 @@ Trisomy 7,1,Roche (1),no rule matched,
 Chemoprevention,1,Roche (1),no rule matched,
 FSGS,1,Roche (1),no rule matched,
 Radiation Necrosis,1,Roche (1),no rule matched,
-"Multiple Sclerosis, Relapsing",1,Roche (1),matched several areas,Autoimmune/Immunology | Neurology
 Coats' Disease,1,Roche (1),no rule matched,
 Pseudoxanthoma Elasticum,1,Roche (1),no rule matched,
 Multi-focal Choroiditis,1,Roche (1),no rule matched,
@@ -1119,10 +947,8 @@ Recurrent Meningioma,1,Roche (1) | GSK (1),no rule matched,
 NF2 Gene Mutation,1,Roche (1) | GSK (1),no rule matched,
 Gorlin Syndrome,1,Roche (1),no rule matched,
 FGFR2 Fusion,1,Roche (1),no rule matched,
-Heart Transplant Recipients,1,Roche (1),matched several areas,Autoimmune/Immunology | Cardiovascular | Hematology
 Protein-Losing Enteropathies,1,Roche (1),no rule matched,
 Aneurysmal Subarachnoid Hemorrhage,1,Roche (1),no rule matched,
-Disorder Related to Lung Transplantation,1,Roche (1),matched several areas,Autoimmune/Immunology | Hematology | Respiratory
 Postphlebitic Syndrome,1,Roche (1),no rule matched,
 Post Thrombotic Syndrome,1,Roche (1),matched several areas,Cardiovascular | Hematology
 Chronic Urticaria,1,Roche (1),matched several areas,Allergy | Dermatology
@@ -1133,14 +959,12 @@ Hedgehog Inhibitor,1,Roche (1),no rule matched,
 Histiocytic Disorders,1,Roche (1),no rule matched,
 Left Ventricular Function Systolic Dysfunction,1,Roche (1),no rule matched,
 Pathologic Processes,1,Roche (1),no rule matched,
-Persistent Allergic Asthma,1,Roche (1),matched several areas,Allergy | Respiratory
 Histiocytoma,1,Roche (1),no rule matched,
 Arteriovenous Malformations (Extracranial),1,Roche (1),no rule matched,
 Relapsing Multiple Sclerorsis,1,Roche (1),no rule matched,
 Eales' Disease,1,Roche (1),no rule matched,
 Acute Stroke,1,Roche (1),matched several areas,Cardiovascular | Neurology
 Hermansky Pudlak Syndrome,1,Roche (1),no rule matched,
-Moderate-to-severe Allergic Asthma,1,Roche (1),matched several areas,Allergy | Respiratory
 Neoplastic Syndrome,1,Roche (1) | Sanofi (1),no rule matched,
 Caregiver,1,Roche (1),no rule matched,
 Prostatic Disease,1,Roche (1),no rule matched,
@@ -1152,7 +976,6 @@ Rasmussen's Encephalitis,1,Roche (1),no rule matched,
 Empyema,1,Roche (1),no rule matched,
 Anaplastic Oligo-astrocytoma (AOA),1,Roche (1),no rule matched,
 Telangiectasia,1,Roche (1),no rule matched,
-Transplant,1,Roche (1),matched several areas,Autoimmune/Immunology | Hematology
 Pterygium,1,Roche (1),no rule matched,
 Posterior Vitreous Detachment,1,Roche (1),no rule matched,
 Coal Workers' Pneumoconiosis (Complicated),1,Roche (1),no rule matched,
@@ -1162,15 +985,9 @@ Graft vs. Host Disease (GvHD),1,Sanofi (1),matched several areas,Autoimmune/Immu
 Acute Illness,1,Sanofi (1),no rule matched,
 Facial Wrinkles at the Nasolabial Folds,1,Sanofi (1),no rule matched,
 cGVHD,1,Sanofi (1),no rule matched,
-Osteoporosis Postmenopausal,1,Sanofi (1),matched several areas,Endocrine | Musculoskeletal
-Transplant Rejection,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology
 Optic Nerve,1,Sanofi (1),no rule matched,
 Neuritis,1,Sanofi (1),no rule matched,
-Diabetic Ketoacidosis,1,Sanofi (1),matched several areas,Endocrine | Metabolic
-Atopic Dermatitis Eczema,1,Sanofi (1),matched several areas,Allergy | Autoimmune/Immunology | Dermatology
-Atopic Dermatitis and Related Conditions,1,Sanofi (1),matched several areas,Allergy | Autoimmune/Immunology | Dermatology
 Ischemia Reperfusion Injury,1,Sanofi (1),no rule matched,
-Homozygous Familial Hypercholesterolemia,1,Sanofi (1),matched several areas,Cardiovascular | Metabolic
 Drug Interaction,1,Sanofi (1),no rule matched,
 Myotonic Dystrophy,1,Sanofi (1),no rule matched,
 Multinodular Goiter,1,Sanofi (1),no rule matched,
@@ -1182,8 +999,6 @@ Glycogenesis Type II,1,Sanofi (1),no rule matched,
 Acid Maltase Deficiency (AMD),1,Sanofi (1),no rule matched,
 RA,1,Sanofi (1),no rule matched,
 Hyperparathyroidism,1,Sanofi (1),no rule matched,
-Diabetes or With New Hyperglycemia,1,Sanofi (1),matched several areas,Endocrine | Metabolic
-Other Osteoporosis,1,Sanofi (1),matched several areas,Endocrine | Musculoskeletal
 "Tachycardia, Ventricular",1,Sanofi (1),no rule matched,
 Ventricular Fibrillation,1,Sanofi (1),no rule matched,
 Open Angle Glaucoma -Ocular Hypertension,1,Sanofi (1),matched several areas,Cardiovascular | Ophthalmology
@@ -1205,8 +1020,6 @@ Usher Syndrome,1,Sanofi (1),no rule matched,
 Retinitis Pigmentosa,1,Sanofi (1),no rule matched,
 Graves' Disease,1,Sanofi (1),no rule matched,
 Chronic Inducible Urticaria,1,Sanofi (1),matched several areas,Allergy | Dermatology
-Diabetes Mellitus Type 2 - Insulin-Treated,1,Sanofi (1),matched several areas,Endocrine | Metabolic
-Autologous Stem Cell Transplant,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology
 Keloid,1,Sanofi (1),no rule matched,
 Viremia,1,Sanofi (1),no rule matched,
 Minimal Residual Disease,1,Sanofi (1),no rule matched,
@@ -1217,9 +1030,7 @@ Usher's Syndrome,1,Sanofi (1),no rule matched,
 "Burnout, Professional",1,Sanofi (1),no rule matched,
 "Stress, Psychological",1,Sanofi (1),no rule matched,
 Non-Hodgkin,1,Sanofi (1),no rule matched,
-Multiple Sclerosis Relapse,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Neurology
 CCNE1 Amplification,1,Sanofi (1),no rule matched,
-Lung Transplant,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology | Respiratory
 Osteochondrodysplasia,1,Sanofi (1),no rule matched,
 Chronic Graft-vs.-Host Disease,1,Sanofi (1),no rule matched,
 ICI-refractory,1,Sanofi (1),no rule matched,
@@ -1228,7 +1039,6 @@ Hyperphosphatemia,1,Sanofi (1),no rule matched,
 "Enterocolitis, Pseudomembranous",1,Sanofi (1),no rule matched,
 Laparoscopic Myomectomy,1,Sanofi (1),no rule matched,
 Human Metapneumovirus,1,Sanofi (1),no rule matched,
-Non-familial Hypercholesterolemia,1,Sanofi (1),matched several areas,Cardiovascular | Metabolic
 Periodontal Disease,1,Sanofi (1),no rule matched,
 Wheezing,1,Sanofi (1),no rule matched,
 "Eczema, Atopic",1,Sanofi (1),matched several areas,Allergy | Dermatology
@@ -1238,8 +1048,6 @@ Sedentary Lifestyle,1,Sanofi (1),no rule matched,
 Clucocerebrosidase Deficiency Disease,1,Sanofi (1),no rule matched,
 "Otitis Media, Suppurative",1,Sanofi (1),no rule matched,
 "Otitis Media, Purulent",1,Sanofi (1),no rule matched,
-Progressive Relapsing Multiple Sclerosis,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Neurology
-Non-relapsing Secondary Progressive Multiple Sclerosis,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Neurology
 Chronic Inflammatory Demyelinating Polyneuropathy,1,Sanofi (1),no rule matched,
 Glycogen Storage Disease Type II GSD II,1,Sanofi (1),no rule matched,
 Mixed Anaplastic Oligoastrocytoma (AOA),1,Sanofi (1),no rule matched,
@@ -1251,13 +1059,11 @@ Acid Sphingomyelinase Deficiency,1,Sanofi (1),no rule matched,
 Niemann-Pick Disease,1,Sanofi (1),no rule matched,
 "Astrocytoma, Grade IV",1,Sanofi (1),no rule matched,
 Scheie's Syndrome,1,Sanofi (1),no rule matched,
-Stem Cell Transplantation,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology
 Hurlers Syndrome,1,Sanofi (1),no rule matched,
 Intestinal Obstruction,1,Sanofi (1),no rule matched,
 Digestive System Surgical Procedures,1,Sanofi (1),no rule matched,
 Tay-Sachs Disease,1,Sanofi (1),no rule matched,
 Sandhoff Disease,1,Sanofi (1),no rule matched,
-Autologous Stem Cell Transplantation,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology
 Sinus Disorder,1,Sanofi (1),no rule matched,
 Peripheral Vascular Disease,1,Sanofi (1),no rule matched,
 Prophylaxis,1,Sanofi (1),no rule matched,
@@ -1265,17 +1071,13 @@ Prevention,1,Sanofi (1),no rule matched,
 Inpatient Hyperglycemia,1,Sanofi (1),no rule matched,
 Teriflunomide Elimination,1,Sanofi (1),no rule matched,
 System; Sclerosis,1,Sanofi (1),no rule matched,
-Disorder Related to Bone Marrow Transplantation,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology | Musculoskeletal
 Sciatica,1,Sanofi (1),no rule matched,
-Kidney Transplant Rejection,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Myelodysplasia,1,Sanofi (1),no rule matched,
 Open Abdomen,1,Sanofi (1),no rule matched,
 Blood Platelets,1,Sanofi (1),no rule matched,
 Clopidogrel,1,Sanofi (1),no rule matched,
-Type 1 Diabetes Mellitus (T1DM),1,Sanofi (1),matched several areas,Endocrine | Metabolic
 High Level of Sugar (Glucose) in the Blood,1,Sanofi (1),no rule matched,
 Arthralgia,1,Sanofi (1),no rule matched,
-"Rejection, Transplant",1,Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology
 Hygiene,1,Sanofi (1),no rule matched,
 Alpha Galactosidase A Deficiency,1,Sanofi (1),no rule matched,
 Thermal Injury Pain,1,Sanofi (1),no rule matched,
@@ -1294,9 +1096,7 @@ SAR445877,1,Sanofi (1),no rule matched,
 FOlfox6,1,Sanofi (1),no rule matched,
 Bevacizimab,1,Sanofi (1),no rule matched,
 First Line Treatment,1,Sanofi (1),no rule matched,
-Autologous Transplantation,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology
 Vaccination Site Reactions (HT),1,Sanofi (1),no rule matched,
-Obesity in Diabetes,1,Sanofi (1),matched several areas,Endocrine | Metabolic
 Mucosal Congestion,1,Sanofi (1),no rule matched,
 Cold Agglutinin Disease,1,Sanofi (1),no rule matched,
 Portal Vein Thrombosis,1,Sanofi (1),matched several areas,Cardiovascular | Hematology
@@ -1306,30 +1106,22 @@ Non-lactating,1,Sanofi (1),no rule matched,
 Surgically Sterile,1,Sanofi (1),no rule matched,
 Monoclonal Gammopathy,1,Sanofi (1),no rule matched,
 Circadian Dysregulation,1,Sanofi (1),no rule matched,
-"Dermatitis, Dermatitis Atopic",1,Sanofi (1),matched several areas,Allergy | Dermatology
 "Diseases Genetic, Genetic",1,Sanofi (1),no rule matched,
 "Hypersensitivity, Immune System Diseases",1,Sanofi (1),no rule matched,
 Cystic Fibrosis Related Diabetes,1,Sanofi (1),matched several areas,Endocrine | Metabolic | Respiratory
-Cadaveric Donor Renal Transplantation,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Induction Therapy,1,Sanofi (1),no rule matched,
 Moderate to Severe Atopic Hand and Foot Dermatitis,1,Sanofi (1),matched several areas,Allergy | Dermatology
 Blood Platelet Disorders,1,Sanofi (1),no rule matched,
 Emaciation,1,Sanofi (1),no rule matched,
 Systemic Mastocytosis-associated Hematologic Non-mast Cell Disease,1,Sanofi (1),no rule matched,
-Moderate to Severe Chronic Plaque Psoriasis,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Dermatology
-Asthma Attack,1,Sanofi (1),matched several areas,Allergy | Respiratory
-Asthma Exacerbations,1,Sanofi (1),matched several areas,Allergy | Respiratory
-Type 1 Diabetes Mellitus-Type 2 Diabetes Mellitus,1,Sanofi (1),matched several areas,Endocrine | Metabolic
 Eosinophilic Duodenitis (EoD),1,Sanofi (1),no rule matched,
 Acute ST-Segment Elevation,1,Sanofi (1),no rule matched,
 AMI,1,Sanofi (1),no rule matched,
 Yellow Fever (Healthy Volunteers),1,Sanofi (1),no rule matched,
 Phenylketonuria,1,Sanofi (1),no rule matched,
-"Asthma, Allergic",1,Sanofi (1),matched several areas,Allergy | Respiratory
 Orthomyxoviruses,1,Sanofi (1),no rule matched,
 Urinary Retention,1,Sanofi (1),no rule matched,
 Benign Prostatic Hypertrophy,1,Sanofi (1),no rule matched,
-Active Rheumatoid Arthritis,1,Sanofi (1),matched several areas,Autoimmune/Immunology | Musculoskeletal
 Refractory Immune Cytopenias,1,Sanofi (1),no rule matched,
 Peripheral Vascular Diseases,1,Sanofi (1),no rule matched,
 Joint Pain,1,Sanofi (1),no rule matched,
@@ -1342,9 +1134,7 @@ Otitis Media With Effusion,1,Sanofi (1),no rule matched,
 Brain Injury,1,Sanofi (1),no rule matched,
 Menstrual Flow Excessive,1,Sanofi (1),no rule matched,
 Dental Plaque,1,GSK (1),no rule matched,
-"Thrombosis, Venous",1,GSK (1),matched several areas,Cardiovascular | Hematology
 Adult Erythroleukemia (M6a),1,GSK (1),no rule matched,
-Myelofibrosis; Primary Myelofibrosis; Post-polycythemia Vera Myelofibrosis; Post-essential Thrombocythemia Myelofibrosis,1,GSK (1),matched several areas,Cardiovascular | Hematology
 Plasmodium Vivax,1,GSK (1),no rule matched,
 SLL,1,GSK (1),no rule matched,
 Abscesses,1,GSK (1),no rule matched,
@@ -1352,7 +1142,6 @@ Cellulitis,1,GSK (1),no rule matched,
 Surgical Procedures,1,GSK (1),no rule matched,
 "Sinusitis, Acute",1,GSK (1),no rule matched,
 Vaccine,1,GSK (1),no rule matched,
-Plaque-Type Psoriasis,1,GSK (1),matched several areas,Autoimmune/Immunology | Dermatology
 Orgasmic Disorder,1,GSK (1),no rule matched,
 Germline BRCA1 Gene Mutation,1,GSK (1),no rule matched,
 Germline BRCA2 Gene Mutation,1,GSK (1),no rule matched,
@@ -1360,7 +1149,6 @@ Deleterious PALB2 Gene Mutation,1,GSK (1),no rule matched,
 Drug Interactions,1,GSK (1),no rule matched,
 Recurrent Astrocytoma,1,GSK (1),no rule matched,
 Recurrent Oligodendroglioma,1,GSK (1),no rule matched,
-Primary Hypercholesterolemia,1,GSK (1),matched several areas,Cardiovascular | Metabolic
 Measles-Mumps-Rubella,1,GSK (1),no rule matched,
 Chemotherapy-Induced,1,GSK (1),no rule matched,
 Tinea Pedis,1,GSK (1),no rule matched,
@@ -1390,7 +1178,6 @@ Pre-eclampsia,1,GSK (1),no rule matched,
 Graft-versus-host-disease,1,GSK (1),no rule matched,
 Nasal Congestion Associated With the Common Cold,1,GSK (1),no rule matched,
 Premature Labor,1,GSK (1),no rule matched,
-"Transplantation, Stem Cell",1,GSK (1),matched several areas,Autoimmune/Immunology | Hematology
 "Hypertrophy, Left Ventricular",1,GSK (1),no rule matched,
 NASH - Nonalcoholic Steatohepatitis,1,GSK (1),matched several areas,Gastroenterology | Metabolic
 Childhood Obstructive Sleep Apnea Syndrome (OSAS),1,GSK (1),no rule matched,
@@ -1416,7 +1203,6 @@ BRAF Gene Mutation,1,GSK (1),no rule matched,
 Chronic Rhinosinusitis (Diagnosis),1,GSK (1),no rule matched,
 Survivorship,1,GSK (1),no rule matched,
 Dentinal Sensitivity,1,GSK (1),no rule matched,
-Bone Marrow Transplantation,1,GSK (1),matched several areas,Autoimmune/Immunology | Hematology | Musculoskeletal
 Tendon Injuries,1,GSK (1),no rule matched,
 Analgesia,1,GSK (1),no rule matched,
 Bulimia,1,GSK (1),no rule matched,
@@ -1426,29 +1212,21 @@ Cardiomyocyte Apoptosis,1,GSK (1),no rule matched,
 High Triglycerides,1,GSK (1),no rule matched,
 Sexually Transmitted Diseases,1,GSK (1),no rule matched,
 HIV-associated Lipodystrophy Syndrome,1,GSK (1),no rule matched,
-Mild Asthma and Allergic Rhinitis,1,GSK (1),matched several areas,Allergy | Respiratory
-Hypertriglyceridemia in Type 4 Hyperlipidemia,1,GSK (1),matched several areas,Cardiovascular | Metabolic
-Non Diabetic Subjects With Normoglycemia,1,GSK (1),matched several areas,Endocrine | Metabolic
 Upper Back Pain,1,GSK (1),no rule matched,
 Wound Healing,1,GSK (1),no rule matched,
-Abdominal Obesity,1,GSK (1),matched several areas,Endocrine | Metabolic
 "Acidosis, Lactic",1,GSK (1),no rule matched,
 Androgen Deficiency,1,GSK (1),no rule matched,
 "Dysentery, Bacillary",1,GSK (1),no rule matched,
 HER2/Neu Positive,1,GSK (1),no rule matched,
 Geriatric Health Services,1,GSK (1),no rule matched,
-Kidney Transplant Recipient Response to Shingrix Vaccine,1,GSK (1),matched several areas,Autoimmune/Immunology | Hematology | Renal
 Muscle Damage,1,GSK (1),no rule matched,
 Muscle Inflammation,1,GSK (1),no rule matched,
 Pre-diabetes,1,GSK (1),no rule matched,
 Presence of Heparin/Platelet Factor 4 Antibody,1,GSK (1),no rule matched,
 Dentin Hypersensitivity,1,GSK (1),no rule matched,
 Adenomyosis,1,GSK (1),no rule matched,
-Hematopoietic Cell Transplantation (HCT),1,GSK (1),matched several areas,Autoimmune/Immunology | Hematology
 Quality of Life,1,GSK (1),no rule matched,
 Renal Anemia,1,GSK (1),matched several areas,Hematology | Renal
-Bone Marrow Transplant,1,GSK (1),matched several areas,Autoimmune/Immunology | Hematology | Musculoskeletal
-Stem Cell Transplant,1,GSK (1),matched several areas,Autoimmune/Immunology | Hematology
 Motion Sickness,1,GSK (1),no rule matched,
 Extrinsic Dental Stain,1,GSK (1),no rule matched,
 Acute Pyelonephritis,1,GSK (1),no rule matched,
@@ -1458,7 +1236,6 @@ Protein Metabolism,1,GSK (1),no rule matched,
 Energy Metabolism,1,GSK (1),no rule matched,
 Allergic Conjunctivitis to Tree Pollen or Grass Pollen,1,GSK (1),matched several areas,Allergy | Ophthalmology
 RAS Wild Type,1,GSK (1),no rule matched,
-Moderate Hypertriglyceridemia.,1,GSK (1),matched several areas,Cardiovascular | Metabolic
 Lymphatic Disease,1,GSK (1),no rule matched,
 Neuromuscular Diseases,1,GSK (1),no rule matched,
 "Leukoplakia, Hairy",1,GSK (1),no rule matched,
@@ -1473,8 +1250,6 @@ Desensitization,1,GSK (1),no rule matched,
 "Clinical Stage: Stage II (T3-4, N-)",1,GSK (1),no rule matched,
 "Stage III (Any T, N+)",1,GSK (1),no rule matched,
 Post-polycythemia Vera (Post-PV),1,GSK (1),no rule matched,
-Post-essential Thrombocythemia Myelofibrosis (Post-ET MF),1,GSK (1),matched several areas,Cardiovascular | Hematology
-Postessential Thrombocythemia (Post-ET) Myelofibrosis,1,GSK (1),matched several areas,Cardiovascular | Hematology
 Post-Polycythemia Vera,1,GSK (1),no rule matched,
 Secondary (AA) Amyloidosis,1,GSK (1),no rule matched,
 Familial Mediterranean Syndrome,1,GSK (1),no rule matched,
